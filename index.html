@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Hu Di Artworks – Contemporary Digital &amp; Mixed Media Artist</title>
+<title>Hu Di – Cross-disciplinary artist and researcher making situations where invisible structures become touchable</title>
 <link rel="icon" href="images/favicon.png" type="image/png"/>
-<meta name="description" content="Interactive artist exploring AI installations, immersive experiences, and contemporary digital art in Los Angeles, Bay Area, and beyond. Workshop facilitator and creative technologist."/>
-<meta name="keywords" content="contemporary art, digital art, AI installation, creative code, workshop, art & technology, performance art, immersive experience, interactive installation, mixed media, Los Angeles, Bay Area, Silicon Valley"/>
+<meta name="description" content="Hu Di is an LA-based cross-disciplinary artist and researcher staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory."/>
+<meta name="keywords" content="contemporary art, participatory art, interactive installation, miniatures, performance art, art and research, art and technology, AI installation, social practice, Los Angeles artist"/>
 <meta name="author" content="Hu Di"/>
-<meta property="og:title" content="Hu Di – Contemporary Digital &amp; Mixed Media Artist"/>
-<meta property="og:description" content="Interactive artist exploring AI installations, immersive experiences, and contemporary digital art in Los Angeles and Bay Area."/>
+<meta property="og:title" content="Hu Di – Cross-disciplinary artist and researcher"/>
+<meta property="og:description" content="Staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory."/>
 <meta property="og:image" content="https://hudiart.com/images/favicon.png"/>
 <meta property="og:url" content="https://hudiart.com"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Hu Di – Contemporary Digital &amp; Mixed Media Artist"/>
-<meta name="twitter:description" content="Interactive artist exploring AI installations, immersive experiences, and contemporary digital art."/>
+<meta name="twitter:title" content="Hu Di – Cross-disciplinary artist and researcher"/>
+<meta name="twitter:description" content="Staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory."/>
 <meta name="twitter:creator" content="@hudi_la_"/>
 <meta name="twitter:image" content="https://hudiart.com/images/favicon.png"/>
 <meta name="geo.placename" content="Los Angeles, California; San Francisco, California; New York"/>
@@ -28,8 +28,8 @@
   "name": "Hu Di",
   "url": "https://hudiart.com",
   "image": "https://hudiart.com/images/favicon.png",
-  "jobTitle": "Contemporary Digital & Mixed Media Artist",
-  "description": "Interactive artist exploring AI installations, immersive experiences, and contemporary digital art in Los Angeles, Bay Area, and New York.",
+  "jobTitle": "Cross-disciplinary Artist and Researcher",
+  "description": "LA-based cross-disciplinary artist and researcher staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory.",
   "areaServed": [
     {"@type": "City", "name": "Los Angeles"},
     {"@type": "City", "name": "San Francisco"},
@@ -52,6 +52,11 @@
   --g-dim:rgba(42,223,81,0.75);
   --nav-w:31%;
   --f:'MG','Helvetica Neue',Arial,sans-serif;
+  --page-pad:2.2rem;     /* minimum left/right gutter on narrow screens */
+  --body-font:1rem;      /* unified body font size (matches workshop body) */
+  --content-max:960px;   /* max width for text AND images — they stay aligned */
+  /* centers content at --content-max, never letting the gutter drop below --page-pad */
+  --gutter:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
 }
 html,body{
   width:100%;min-height:100vh;
@@ -67,98 +72,132 @@ html,body{
 body.nav-open{overflow:hidden;position:fixed;width:100%}
 a{color:inherit;text-decoration:none;cursor:pointer}
 
-/* ── SIDEBAR ── */
-#sidebar{
-  position:fixed;top:0;left:0;
-  width:var(--nav-w);height:100vh;
-  overflow-y:auto;scrollbar-width:none;
-  padding:22px 22px 32px 26px;
-  display:flex;flex-direction:column;
-  z-index:10;
+/* ── TOP NAV BAR (horizontal, full-width) ── */
+:root{ --essay-thumb-h:56px; --topbar-h:3.55rem; }
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:baseline;justify-content:space-between;gap:2rem;
+  padding:1.05rem 0;
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+  padding-top:max(1.05rem,env(safe-area-inset-top));
   background:#fff;
-  transition:background .3s;
-}
-body.at-home #sidebar{background:transparent;}
-#sidebar::-webkit-scrollbar{display:none}
-
-/* Kaleidoscope canvas — homepage only, full screen bg */
-#kCanvas{
-  position:fixed;top:0;left:0;
-  width:100vw;height:100vh;
-  z-index:0;
-  pointer-events:none;
-  display:none; /* shown on homepage only */
+  border-bottom:1px solid rgba(0,0,0,.08);
 }
 
+/* ── SUB-NAV (work list — shown on Selected Works + each project page) ── */
+#subnav{
+  display:none;
+  position:fixed;top:var(--topbar-h);left:0;right:0;z-index:60;
+  background:#fff;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  padding:.62rem var(--gutter);
+  overflow-x:auto;white-space:nowrap;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+/* when the sub-nav is showing, push content below both bars */
+body.subnav-on #main{padding-top:calc(var(--topbar-h) + var(--subnav-h,2.5rem) + env(safe-area-inset-top))}
+#subnav::-webkit-scrollbar{display:none}
+#subnav a{
+  display:inline-block;
+  font-size:.82rem;color:rgba(0,0,0,.5);
+  margin-right:1.5rem;line-height:1.4;
+  transition:color .15s;white-space:nowrap;cursor:pointer;
+}
+#subnav a:last-child{margin-right:0}
+#subnav a:hover{color:var(--g)}
+#subnav a.active{color:var(--g);font-weight:700}
 .brand{
-  font-size:24px;
-  font-weight:700;
-  color:var(--g);
-  line-height:1.32;
-  margin-bottom:71px;
-  cursor:pointer;
+  font-size:1.02rem;font-weight:700;color:var(--g);
+  cursor:pointer;letter-spacing:-.01em;white-space:nowrap;line-height:1;
 }
 .brand:hover{opacity:.8}
-
-.nav-section{margin-bottom:0.3rem}
-.nav-label{
-  font-size:14.62px;
-  font-weight:700;
-  color:var(--g);
-  margin-bottom:34px;
-  display:block;
-  line-height:19px;
+.nav-top{display:flex;flex-direction:row;gap:1.9rem;align-items:baseline;}
+.nav-top a{
+  font-size:.9rem;font-weight:600;color:var(--g);
+  cursor:pointer;transition:opacity .15s;white-space:nowrap;line-height:1;
 }
-.nav-ul{
-  list-style:none;
-  padding-left:0;
-  margin-bottom:0;
-}
-.nav-ul li{line-height:19px;margin:0;}
-.nav-ul li a{
-  font-size:14.62px;
-  color:var(--g);
-  transition:opacity .15s;
-  display:block;
-  line-height:19px;
-}
-.nav-ul li a:hover{opacity:.6}
-.nav-ul li a.active{opacity:1;text-decoration:underline;text-underline-offset:2px}
+.nav-top a:hover{opacity:.55}
+.nav-top a.active{text-decoration:underline;text-underline-offset:4px}
 
-.nav-gap{display:none}
-#nav-works{margin-bottom:40px;}
+/* Kaleidoscope canvas — parked for now (JS commented out); see note in script */
+#kCanvas{display:none!important}
 
-.nav-extras{margin-top:71px;padding-top:0;}
-.nav-extras a{
-  display:block;
-  font-size:14.62px;
-  color:var(--g);
-  line-height:19px;
-}
-.nav-extras a+a{margin-top:12px;}
-.nav-extras a:hover{opacity:.6}
-
-/* ── MAIN ── */
+/* ── MAIN (full-width, top-to-bottom layout) ── */
 #main{
-  margin-left:var(--nav-w);
+  width:100%;
+  padding-top:var(--topbar-h);   /* clear the fixed top bar */
   min-height:100vh;
-  width:calc(100% - var(--nav-w));
   position:relative;
   z-index:1;
 }
 
-/* ── HOMEPAGE GALLERY ── */
-#home{
-  margin-left:26%;
-  width:74%;
-  max-width:none;
-  padding:0;
+/* ── HOMEPAGE ESSAY (staggered rhythm) ── */
+#home{width:100%;background:#fff;}
+.essay-wrap{
+  width:100%;
+  padding:3.2rem var(--gutter) 5.5rem;
+}
+/* Reduced base line spacing — only lines holding a thumb or an enlarged work
+   title grow, because the tall inline box expands its own line box. That uneven
+   growth is what gives the essay its staggered, "错落有致" rhythm. */
+.essay-para{
+  font-size:var(--body-font);
+  line-height:1.6;
+  color:rgba(0,0,0,.82);
+  margin-bottom:2rem;
+  letter-spacing:-.003em;
+}
+.essay-para:last-child{margin-bottom:0}
+.ework .ethumb{
+  display:inline-block;
+  height:var(--essay-thumb-h);
+  width:auto;
+  vertical-align:middle;
+  margin:0 .42em 0 .3em;
+  border-radius:3px;
+  background:#eee;
+  object-fit:cover;
+  box-shadow:0 2px 12px rgba(0,0,0,.14);
+  transition:opacity .2s,transform .2s;
+}
+/* the work name itself: bold + theme color (same size as body text) */
+.ework .elink,.ework-plain{
+  font-weight:700;
+  color:var(--g);
+}
+.ework .elink{cursor:pointer;}
+.ework .elink:hover{text-decoration:underline;text-underline-offset:3px}
+.ework:hover .ethumb{opacity:.85;transform:translateY(-1px)}
+
+/* ── SELECTED WORKS: vertical index + grid ── */
+#works-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
+.works-layout{display:flex;gap:2.4rem;align-items:flex-start;}
+#works-index{
+  flex:0 0 200px;
+  display:flex;flex-direction:column;
+  position:sticky;top:calc(var(--topbar-h) + 1rem);
+}
+#works-index a{
+  font-size:.86rem;color:rgba(0,0,0,.55);
+  line-height:1.45;padding:.2rem 0;
+  transition:color .15s;cursor:pointer;
+}
+#works-index a:hover{color:var(--g)}
+.works-grids{flex:1 1 auto;min-width:0;}
+.works-section-label{
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,.38);
+  margin:2rem 0 .6rem;
 }
 .g-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:.5rem;
-  padding:.5rem;
+  padding:0;
 }
 .g-cell{
   position:relative;
@@ -188,9 +227,9 @@ body.at-home #sidebar{background:transparent;}
 .g-overlay-year{font-size:.65rem;opacity:.78;display:block;margin-top:.12rem}
 
 /* ── PROJECT PAGE ── */
-#proj-view{display:none}
+#proj-view{display:none;width:100%;}
 .proj-header{
-  padding:2.2rem 2.4rem 0 2.4rem;
+  padding:2.2rem var(--gutter) 0;
   border-bottom:1px solid rgba(0,0,0,.09);
   margin-bottom:2rem;
 }
@@ -208,10 +247,9 @@ body.at-home #sidebar{background:transparent;}
   line-height:1.6;
   font-weight:400;
   padding-bottom:1.5rem;
-  max-width:780px;
 }
 .proj-body{
-  padding:0 2.4rem 5rem 2.4rem;
+  padding:0 var(--gutter) 5rem;
 }
 /* blocks */
 .block-img{margin-bottom:.45rem}
@@ -238,12 +276,10 @@ body.at-home #sidebar{background:transparent;}
   color:rgba(0,0,0,.5);
   line-height:1.55;
   margin-bottom:2.4rem;
-  max-width:780px;
 }
 /* text block: wrap + paragraphs */
 .text-block-wrap{
   margin-bottom:2.4rem;
-  max-width:780px;
 }
 .text-meta{
   font-size:.85rem;
@@ -266,7 +302,6 @@ body.at-home #sidebar{background:transparent;}
   line-height:1.78;
   color:rgba(0,0,0,.76);
   margin-bottom:.85em;
-  max-width:780px;
 }
 .block-video{
   margin-bottom:2.4rem;
@@ -283,12 +318,11 @@ body.at-home #sidebar{background:transparent;}
 }
 
 /* ── INFO/WORKSHOP PAGE ── */
-#info-view{display:none}
-.info-header{padding:2.2rem 2.4rem 0 2.4rem;border-bottom:1px solid rgba(0,0,0,.09);margin-bottom:2rem}
+#info-view{display:none;width:100%}
+.info-header{padding:2.2rem var(--gutter) 0;border-bottom:1px solid rgba(0,0,0,.09);margin-bottom:2rem}
 .info-title{font-size:1.5rem;font-weight:400;color:var(--g);line-height:1.25;letter-spacing:-.01em;padding-bottom:1.5rem}
 .info-body{
-  padding:0 2.4rem 5rem 2.4rem;
-  max-width:780px;
+  padding:0 var(--gutter) 5rem;
 }
 .info-body .text-para,.info-body .block-text{font-size:1rem;line-height:1.8;color:rgba(0,0,0,.76);margin-bottom:.85em}
 .info-body .block-img{margin-bottom:1.4rem}
@@ -493,22 +527,13 @@ body.at-home #sidebar{background:transparent;}
 }
 .page-enter{animation:pageFadeIn .2s ease both}
 
-/* ── MOBILE ── */
-#m-header{
-  display:none;position:fixed;top:0;left:0;right:0;z-index:300;
-  background:#fff;
-  padding:.85rem 1.1rem;
-  padding-top:max(.85rem,env(safe-area-inset-top));
-  padding-left:max(1.1rem,env(safe-area-inset-left));
-  padding-right:max(1.1rem,env(safe-area-inset-right));
-  border-bottom:1px solid rgba(0,0,0,.08);
-  align-items:center;justify-content:space-between;
-}
-.m-logo{font-size:.95rem;font-weight:700;color:var(--g);cursor:pointer;letter-spacing:-.005em}
+/* ── MOBILE NAV (burger lives inside the top bar) ── */
 .burger{
+  display:none;
   background:none;border:none;cursor:pointer;
-  display:flex;flex-direction:column;gap:5px;
-  padding:10px;margin:-10px;
+  flex-direction:column;gap:5px;
+  padding:10px;margin:-10px -6px;
+  align-self:center;
   -webkit-tap-highlight-color:transparent;
 }
 .burger span{display:block;width:22px;height:1.5px;background:var(--g);transition:transform .22s,opacity .22s}
@@ -517,7 +542,7 @@ body.at-home #sidebar{background:transparent;}
 .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
 #m-backdrop{
-  display:none;position:fixed;inset:0;z-index:298;
+  display:none;position:fixed;inset:0;z-index:150;
   background:rgba(0,0,0,.32);
   opacity:0;transition:opacity .22s;
   pointer-events:none;
@@ -526,7 +551,7 @@ body.at-home #sidebar{background:transparent;}
 
 #m-nav{
   display:none;position:fixed;top:0;left:0;bottom:0;
-  width:min(82vw,320px);z-index:299;
+  width:min(82vw,320px);z-index:200;
   background:#fff;
   padding:4.4rem 1.5rem 2rem;
   padding-top:calc(4.4rem + env(safe-area-inset-top));
@@ -537,26 +562,24 @@ body.at-home #sidebar{background:transparent;}
   box-shadow:2px 0 28px rgba(0,0,0,.08);
 }
 #m-nav.open{transform:translateX(0)}
-#m-nav .nav-ul{list-style:none;padding-left:0;margin-bottom:1.1rem}
-#m-nav .nav-ul li{margin:0}
-#m-nav .nav-ul li a{color:var(--g);font-size:.95rem;line-height:2.15;display:block;-webkit-tap-highlight-color:transparent}
-#m-nav .nav-ul li a:active{opacity:.55}
-#m-nav .nav-label{color:var(--g);font-weight:700;font-size:.95rem;margin-bottom:.3rem;display:block}
-#m-nav .nav-extras{margin-top:.6rem}
-#m-nav .nav-extras a{color:var(--g);font-size:.95rem;line-height:2.4;display:block;-webkit-tap-highlight-color:transparent}
-#m-nav .nav-extras a+a{margin-top:0}
+#m-nav .nav-top{flex-direction:column;gap:0;align-items:flex-start}
+#m-nav .nav-top a{font-size:1.08rem;line-height:2.45;font-weight:600;-webkit-tap-highlight-color:transparent}
+#m-nav .nav-top a:active{opacity:.55}
 
 @media(max-width:900px){
-  #sidebar,#kCanvas{display:none!important}
-  #m-header{display:flex}
+  :root{--page-pad:1.2rem;--essay-thumb-h:46px;}
+  .nav-top{display:none}          /* hide horizontal nav — use the burger drawer */
+  .burger{display:flex}
   #m-nav,#m-backdrop{display:block}
-  #main{
-    margin-left:0;width:100%;
-    padding-top:3.4rem;
-    padding-top:calc(3.4rem + env(safe-area-inset-top));
-  }
-  #home{max-width:100%;padding:.4rem;margin-left:0;width:100%}
-  .g-grid{grid-template-columns:repeat(2,1fr);gap:.4rem;padding:.4rem}
+  #main{padding-top:calc(var(--topbar-h) + env(safe-area-inset-top))}
+  #topbar{padding-top:max(.85rem,env(safe-area-inset-top));padding-bottom:.85rem}
+  #subnav{padding-top:.55rem;padding-bottom:.55rem;top:calc(var(--topbar-h) + env(safe-area-inset-top))}
+  .essay-wrap{padding:2.4rem var(--gutter) 3.8rem}
+  .essay-para{font-size:var(--body-font);line-height:1.6;margin-bottom:1.6rem}
+  .works-section-label{margin:1.4rem 0 .5rem}
+  .works-layout{display:block}
+  #works-index{display:none}      /* on mobile the grid itself is the list */
+  .g-grid{grid-template-columns:repeat(2,1fr);gap:.4rem;padding:0}
   /* on touch, overlay always visible (no hover) */
   .g-overlay{
     opacity:1;transform:translateY(0);
@@ -566,29 +589,29 @@ body.at-home #sidebar{background:transparent;}
   .g-cell:hover img{transform:none;opacity:1}
   .g-overlay-title{font-size:.68rem}
   .g-overlay-year{font-size:.6rem}
-  .proj-header,.info-header{padding:1.6rem 1.2rem 0 1.2rem;margin-bottom:1.4rem}
+  .proj-header,.info-header{padding:1.6rem var(--gutter) 0;margin-bottom:1.4rem}
   .proj-title,.info-title{font-size:1.3rem;line-height:1.25;word-break:break-word}
-  .proj-info{font-size:.8rem;line-height:1.55;padding-bottom:1.1rem;max-width:100%}
-  .proj-body,.info-body{padding:0 1.2rem 3.5rem 1.2rem;max-width:100%}
+  .proj-info{font-size:.8rem;line-height:1.55;padding-bottom:1.1rem}
+  .proj-body,.info-body{padding:0 var(--gutter) 3.5rem}
   .text-para,.block-text{font-size:.95rem;line-height:1.75}
   .text-meta{font-size:.82rem}
-  .text-block-wrap{max-width:100%;margin-bottom:1.9rem}
-  .block-caption{font-size:.78rem;margin-bottom:1.9rem;max-width:100%}
+  .text-block-wrap{margin-bottom:1.9rem}
+  .block-caption{font-size:.78rem;margin-bottom:1.9rem}
   .block-img--portrait-hero img{max-height:calc(100vh - 8rem)}
   /* JS sets grid-template-columns inline; cap at 2 on tablet, override at phone */
   .block-grid{gap:.4rem}
   .block-video{margin-bottom:1.8rem}
-  .info-body{padding:0 1.2rem 3.5rem 1.2rem}
 }
 @media(max-width:480px){
-  .g-grid{grid-template-columns:1fr;gap:.35rem;padding:.35rem}
+  :root{--page-pad:1.05rem;--essay-thumb-h:40px;}
+  .g-grid{grid-template-columns:1fr;gap:.35rem;padding:0}
+  .essay-wrap{padding:1.8rem var(--gutter) 3rem}
   .proj-title,.info-title{font-size:1.15rem}
   .proj-info{font-size:.76rem}
   .text-para,.block-text{font-size:.92rem;line-height:1.7}
   .text-meta{font-size:.78rem}
-  .proj-body,.info-body{padding:0 1.05rem 3rem 1.05rem}
-  .proj-header,.info-header{padding:1.4rem 1.05rem 0 1.05rem}
-  .m-logo{font-size:.9rem}
+  .proj-body,.info-body{padding:0 var(--gutter) 3rem}
+  .proj-header,.info-header{padding:1.4rem var(--gutter) 0}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
@@ -596,12 +619,13 @@ body.at-home #sidebar{background:transparent;}
 </head>
 <body>
 
-<!-- Kaleidoscope (left sidebar bg, homepage only) -->
+<!-- Kaleidoscope (parked — effect disabled for now, see commented script) -->
 <canvas id="kCanvas"></canvas>
 
-<!-- Mobile header -->
-<header id="m-header">
-  <span class="m-logo" onclick="goHome()">Hu Di's Portfolio</span>
+<!-- Top bar: brand + horizontal nav (desktop) / burger (mobile) -->
+<header id="topbar">
+  <span class="brand" onclick="goHome()">Hu Di's Portfolio</span>
+  <nav class="nav-top" id="nav-top"></nav>
   <button class="burger" id="burger" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
@@ -610,42 +634,32 @@ body.at-home #sidebar{background:transparent;}
 <!-- Mobile nav backdrop -->
 <div id="m-backdrop" onclick="closeMobileNav()"></div>
 
-<!-- Mobile nav -->
+<!-- Mobile nav drawer -->
 <div id="m-nav">
-  <span class="nav-label">Projects</span>
-  <ul class="nav-ul" id="m-nav-works"></ul>
-  <div style="height:.7rem"></div>
-  <span class="nav-label">Curations</span>
-  <ul class="nav-ul" id="m-nav-curations"></ul>
-  <div style="height:.7rem"></div>
-  <div class="nav-extras" id="m-nav-extras" style="margin-top:.5rem"></div>
+  <div class="nav-top" id="m-nav-top"></div>
 </div>
-
-<!-- Sidebar -->
-<nav id="sidebar">
-  <div class="brand" onclick="goHome()">Hu Di's Portfolio</div>
-
-  <div class="nav-section">
-    <span class="nav-label">Projects</span>
-    <ul class="nav-ul" id="nav-works"></ul>
-  </div>
-
-  <div class="nav-gap"></div>
-
-  <div class="nav-section">
-    <span class="nav-label">Curations</span>
-    <ul class="nav-ul" id="nav-curations"></ul>
-  </div>
-
-  <div class="nav-extras" id="nav-extras"></div>
-</nav>
 
 <!-- Main area -->
 <main id="main">
 
-  <!-- Homepage gallery -->
+  <!-- Work-list sub-nav (Selected Works + project pages; sticky under top bar) -->
+  <nav id="subnav"></nav>
+
+  <!-- Homepage essay -->
   <div id="home">
-    <div class="g-grid" id="gallery"></div>
+    <div class="essay-wrap" id="essay-wrap"></div>
+  </div>
+
+  <!-- Selected Works: vertical work-list index + thumbnail grid -->
+  <div id="works-view">
+    <div class="works-layout">
+      <nav id="works-index"></nav>
+      <div class="works-grids">
+        <div class="g-grid" id="gallery"></div>
+        <h2 class="works-section-label">Curatorial</h2>
+        <div class="g-grid" id="gallery-cur"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Project view -->
@@ -923,12 +937,12 @@ Interestingly, contrasting views from my peers transformed into a kind of palind
 
 // ─── The Wheels Never Go Backward ────────────────────────────────────
 const PAGE_THE_WHEELS_NEVER_GOES_BACKWARD = {
-  purl:  "the-wheels-never-goes-backward",
+  purl:  "the-wheels-never-go-backward",
   title: "The Wheels Never Go Backward",
-  thumb: "images/the-wheels-never-goes-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg",
+  thumb: "images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg",
   blocks: [
     { type:"title", content:"The Wheels Never Go Backward" },
-    { type:"image", url:"images/the-wheels-never-goes-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg", thumb:"images/the-wheels-never-goes-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", w:7127, h:4757, name:"Copy-of-_DSC3965.jpg" },
+    { type:"image", url:"images/the-wheels-never-go-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg", thumb:"images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", w:7127, h:4757, name:"Copy-of-_DSC3965.jpg" },
     { type:"info", content:"2023  ·  California Institute of the Arts, Valencia; Cervera Yoon Gallery, Los Angeles  ·  Toy train, farm animal figurines, miniature city, found materials, light" },
     { type:"text", content:`A toy train moves along a circular track laid through a miniature city. It pushes a cluster of farm animal figurines as it goes. Around the track, tiny human figures have been arranged in formations—rows, clusters, patterns—suggesting ceremony or governance, though what they are doing remains unclear. The sense of purpose accumulates, then disperses.
 
@@ -937,35 +951,35 @@ When the gallery lights dim, the train's headlight throws the city's silhouette 
 The work has been shown twice. At CalArts, it occupied a corner of the gallery. At Cervera Yoon Gallery, it was installed in the bathroom—placed where visitors would encounter it while sitting on the toilet, alone, without the expectation of encountering art. There, an immersive, absurd experience unfolded.` },
     { type:"video", url:"https://www.youtube.com/embed/QcO-RzPfh78" },
     { type:"grid", cols:1, images:[
-      { url:"images/the-wheels-never-goes-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", thumb:"images/the-wheels-never-goes-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", w:6000, h:4004 },
-      { url:"images/the-wheels-never-goes-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg", thumb:"images/the-wheels-never-goes-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg", w:6000, h:4005 },
-      { url:"images/the-wheels-never-goes-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg", thumb:"images/the-wheels-never-goes-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg", w:6000, h:4004 },
-      { url:"images/the-wheels-never-goes-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg", thumb:"images/the-wheels-never-goes-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg", w:6000, h:4004 },
-      { url:"images/the-wheels-never-goes-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg", thumb:"images/the-wheels-never-goes-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg", w:7360, h:4912 },
-      { url:"images/the-wheels-never-goes-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg", thumb:"images/the-wheels-never-goes-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg", w:6000, h:4005 },
-      { url:"images/the-wheels-never-goes-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg", thumb:"images/the-wheels-never-goes-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg", w:6000, h:4004 },
-      { url:"images/the-wheels-never-goes-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg", thumb:"images/the-wheels-never-goes-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg", w:5400, h:3604 }
+      { url:"images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", thumb:"images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", w:6000, h:4004 },
+      { url:"images/the-wheels-never-go-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg", thumb:"images/the-wheels-never-go-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg", w:6000, h:4005 },
+      { url:"images/the-wheels-never-go-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg", thumb:"images/the-wheels-never-go-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg", w:6000, h:4004 },
+      { url:"images/the-wheels-never-go-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg", thumb:"images/the-wheels-never-go-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg", w:6000, h:4004 },
+      { url:"images/the-wheels-never-go-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg", thumb:"images/the-wheels-never-go-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg", w:7360, h:4912 },
+      { url:"images/the-wheels-never-go-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg", thumb:"images/the-wheels-never-go-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg", w:6000, h:4005 },
+      { url:"images/the-wheels-never-go-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg", thumb:"images/the-wheels-never-go-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg", w:6000, h:4004 },
+      { url:"images/the-wheels-never-go-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg", thumb:"images/the-wheels-never-go-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg", w:5400, h:3604 }
     ] },
     { type:"grid", cols:1, images:[
-      { url:"images/the-wheels-never-goes-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg", thumb:"images/the-wheels-never-goes-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg", thumb:"images/the-wheels-never-goes-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg", thumb:"images/the-wheels-never-goes-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/A1473985180306743829451696396359_Copy-of-_DSC3978.jpg", thumb:"images/the-wheels-never-goes-backward/A1473985180306743829451696396359_Copy-of-_DSC3978.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg", thumb:"images/the-wheels-never-goes-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg", thumb:"images/the-wheels-never-goes-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg", w:7193, h:4801 },
-      { url:"images/the-wheels-never-goes-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg", thumb:"images/the-wheels-never-goes-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg", w:7193, h:4801 }
+      { url:"images/the-wheels-never-go-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg", thumb:"images/the-wheels-never-go-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg", thumb:"images/the-wheels-never-go-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg", thumb:"images/the-wheels-never-go-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/A1473985180306743829451696396359_Copy-of-_DSC3978.jpg", thumb:"images/the-wheels-never-go-backward/A1473985180306743829451696396359_Copy-of-_DSC3978.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg", thumb:"images/the-wheels-never-go-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg", thumb:"images/the-wheels-never-go-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg", w:7193, h:4801 },
+      { url:"images/the-wheels-never-go-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg", thumb:"images/the-wheels-never-go-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg", w:7193, h:4801 }
     ] },
   ]
 };
 
 // ─── Beloved Charlie ─────────────────────────────────────────────────
 const PAGE_BELOVED_CHALIE = {
-  purl:  "beloved-chalie",
+  purl:  "beloved-charlie",
   title: "Beloved Charlie",
-  thumb: "images/beloved-chalie/W1473958394213949509507114489927_IMG_2650.JPG",
+  thumb: "images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG",
   blocks: [
     { type:"title", content:"Beloved Charlie" },
-    { type:"image", url:"images/beloved-chalie/L1473969774360856718329987881031_IMG_2915.jpg", thumb:"images/beloved-chalie/W1473958394213949509507114489927_IMG_2650.JPG", w:5472, h:3072 },
+    { type:"image", url:"images/beloved-charlie/L1473969774360856718329987881031_IMG_2915.jpg", thumb:"images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG", w:5472, h:3072 },
     { type:"info", content:"2023  ·  HomeLA Venice; Human Resource, Los Angeles; CalArts, Los Angeles  ·  Puppet, interactive performance" },
     { type:"text", content:`Charlie first appeared in Matrilineal Ambivalences, an interactive theater production, as the family dog. The puppet moved through the domestic performance space, receiving affection from actors and audience members who tended to reach down without deciding to. Charlie accepted this. Charlie was difficult not to touch.
 
@@ -975,23 +989,23 @@ After the production, Charlie didn't stop working. The puppet appeared at partie
 
 Charlie later became the central puppet in Echo Chamber Realms, now mechanized and running an AI personality modeled on the original character. The new Charlie holds the same quality: perceptive, affectionate, and slightly too honest about what it notices.` },
     { type:"grid", cols:1, images:[
-      { url:"images/beloved-chalie/X1473969774139495789445473261639_IMG_2914-1.jpg", thumb:"images/beloved-chalie/X1473969774139495789445473261639_IMG_2914-1.jpg", w:5472, h:3072 },
-      { url:"images/beloved-chalie/N1473969774379303462403697432647_IMG_2983.jpg", thumb:"images/beloved-chalie/N1473969774379303462403697432647_IMG_2983.jpg", w:5472, h:3072 },
-      { url:"images/beloved-chalie/G1473969774416196950551116535879_IMG_3093.jpg", thumb:"images/beloved-chalie/G1473969774416196950551116535879_IMG_3093.jpg", w:5472, h:3072 }
+      { url:"images/beloved-charlie/X1473969774139495789445473261639_IMG_2914-1.jpg", thumb:"images/beloved-charlie/X1473969774139495789445473261639_IMG_2914-1.jpg", w:5472, h:3072 },
+      { url:"images/beloved-charlie/N1473969774379303462403697432647_IMG_2983.jpg", thumb:"images/beloved-charlie/N1473969774379303462403697432647_IMG_2983.jpg", w:5472, h:3072 },
+      { url:"images/beloved-charlie/G1473969774416196950551116535879_IMG_3093.jpg", thumb:"images/beloved-charlie/G1473969774416196950551116535879_IMG_3093.jpg", w:5472, h:3072 }
     ] },
     { type:"grid", cols:1, images:[
-      { url:"images/beloved-chalie/R1473976144150712578754127747143_Hu-Di_Beloved-CharliePuppet_flexible-size.JPG", thumb:"images/beloved-chalie/R1473976144150712578754127747143_Hu-Di_Beloved-CharliePuppet_flexible-size.JPG", w:6000, h:4000 },
-      { url:"images/beloved-chalie/O1473976862171778903824714848327_DSCF9651-copy.jpg", thumb:"images/beloved-chalie/O1473976862171778903824714848327_DSCF9651-copy.jpg", w:6000, h:4000 }
+      { url:"images/beloved-charlie/R1473976144150712578754127747143_Hu-Di_Beloved-CharliePuppet_flexible-size.JPG", thumb:"images/beloved-charlie/R1473976144150712578754127747143_Hu-Di_Beloved-CharliePuppet_flexible-size.JPG", w:6000, h:4000 },
+      { url:"images/beloved-charlie/O1473976862171778903824714848327_DSCF9651-copy.jpg", thumb:"images/beloved-charlie/O1473976862171778903824714848327_DSCF9651-copy.jpg", w:6000, h:4000 }
     ] },
     { type:"grid", cols:1, images:[
-      { url:"images/beloved-chalie/G1474521957556198917487911131207_IMG_2649.JPG", thumb:"images/beloved-chalie/G1474521957556198917487911131207_IMG_2649.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/X1473958394343076718023081351239_IMG_2657.JPG", thumb:"images/beloved-chalie/X1473958394343076718023081351239_IMG_2657.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/J1473958394140162533212276283463_IMG_2645.JPG", thumb:"images/beloved-chalie/J1473958394140162533212276283463_IMG_2645.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG", thumb:"images/beloved-chalie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/W1473958394232396253580824041543_IMG_2651.JPG", thumb:"images/beloved-chalie/W1473958394232396253580824041543_IMG_2651.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/W1473958394213949509507114489927_IMG_2650.JPG", thumb:"images/beloved-chalie/W1473958394213949509507114489927_IMG_2650.JPG", w:4032, h:2688 },
-      { url:"images/beloved-chalie/R1473962289188620441057809553479_Hu-Di_Beloved-Charliekennel_4-4-6-.jpg", thumb:"images/beloved-chalie/R1473962289188620441057809553479_Hu-Di_Beloved-Charliekennel_4-4-6-.jpg", w:989, h:659 },
-      { url:"images/beloved-chalie/K1473968216957594807253673596999_IMG_2655.JPG", thumb:"images/beloved-chalie/K1473968216957594807253673596999_IMG_2655.JPG", w:4032, h:2688 }
+      { url:"images/beloved-charlie/G1474521957556198917487911131207_IMG_2649.JPG", thumb:"images/beloved-charlie/G1474521957556198917487911131207_IMG_2649.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/X1473958394343076718023081351239_IMG_2657.JPG", thumb:"images/beloved-charlie/X1473958394343076718023081351239_IMG_2657.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/J1473958394140162533212276283463_IMG_2645.JPG", thumb:"images/beloved-charlie/J1473958394140162533212276283463_IMG_2645.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG", thumb:"images/beloved-charlie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/W1473958394232396253580824041543_IMG_2651.JPG", thumb:"images/beloved-charlie/W1473958394232396253580824041543_IMG_2651.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG", thumb:"images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG", w:4032, h:2688 },
+      { url:"images/beloved-charlie/R1473962289188620441057809553479_Hu-Di_Beloved-Charliekennel_4-4-6-.jpg", thumb:"images/beloved-charlie/R1473962289188620441057809553479_Hu-Di_Beloved-Charliekennel_4-4-6-.jpg", w:989, h:659 },
+      { url:"images/beloved-charlie/K1473968216957594807253673596999_IMG_2655.JPG", thumb:"images/beloved-charlie/K1473968216957594807253673596999_IMG_2655.JPG", w:4032, h:2688 }
     ] },
   ]
 };
@@ -1238,13 +1252,13 @@ const NAV_NAMES = {
   "moon-and-60-thousand-dollars": "Moon and 60 thousand dollars",
   "find-hu-di": "Find Hu Di",
   "too-on-the-nose-": "Too on the Nose",
-  "the-wheels-never-goes-backward": "The Wheels Never Go Backward",
-  "beloved-chalie": "Beloved Charlie",
+  "the-wheels-never-go-backward": "The Wheels Never Go Backward",
+  "beloved-charlie": "Beloved Charlie",
   "three-rooms": "Three Rooms",
   "abyss": "Abyss",
   "late-to-the-party": "Late to the Party",
-  "workshop": "Workshops Provide",
-  "information": "About Artist"
+  "workshop": "Workshops",
+  "information": "About"
 };
 
 // ─── 首页画廊顺序（调整顺序即可改变画廊排列）─────────────────────────
@@ -1258,8 +1272,8 @@ const WORKS     = [
   "moon-and-60-thousand-dollars",
   "find-hu-di",
   "too-on-the-nose-",
-  "the-wheels-never-goes-backward",
-  "beloved-chalie",
+  "the-wheels-never-go-backward",
+  "beloved-charlie",
   "three-rooms",
 ];
 const CURATIONS = [
@@ -1295,33 +1309,21 @@ const PAGES = [
 const pageMap = {};
 PAGES.forEach(p => pageMap[p.purl] = p);
 
-// Build nav
-function addNavLinks(ulId, purls) {
-  const ul = document.getElementById(ulId);
-  purls.forEach(purl => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = '#/' + purl;
-    a.textContent = NAV_NAMES[purl] || purl;
-    a.dataset.purl = purl;
-    a.onclick = e => { e.preventDefault(); navigate(purl); closeMobileNav(); };
-    li.appendChild(a); ul.appendChild(li);
-  });
-}
-addNavLinks('nav-works', WORKS);
-addNavLinks('nav-curations', CURATIONS);
-addNavLinks('m-nav-works', WORKS);
-addNavLinks('m-nav-curations', CURATIONS);
-
-// Extra links (workshop, about)
-['nav-extras','m-nav-extras'].forEach(id => {
+// ─── TOP-LEVEL NAV (Home / Selected Works / Workshops / About) ────────
+const TOP_NAV = [
+  { key:'home',        label:'Home',           hash:'#',       action:() => goHome() },
+  { key:'works',       label:'Selected Works', hash:'#/works', action:() => showWorks() },
+  { key:'workshop',    label:'Workshops',      hash:'#/workshop',    action:() => navigate('workshop') },
+  { key:'information', label:'About',          hash:'#/information', action:() => navigate('information') },
+];
+['nav-top','m-nav-top'].forEach(id => {
   const el = document.getElementById(id);
-  EXTRAS.forEach(purl => {
+  TOP_NAV.forEach(item => {
     const a = document.createElement('a');
-    a.href = '#/' + purl;
-    a.textContent = EXTRA_LABELS[purl];
-    a.dataset.purl = purl;
-    a.onclick = e => { e.preventDefault(); navigate(purl); closeMobileNav(); };
+    a.href = item.hash;
+    a.textContent = item.label;
+    a.dataset.nav = item.key;
+    a.onclick = e => { e.preventDefault(); item.action(); closeMobileNav(); };
     el.appendChild(a);
   });
 });
@@ -1337,36 +1339,144 @@ function pageYear(p) {
   return '';
 }
 
-// Build homepage gallery (works + curations)
-const galleryPurls = [...WORKS, ...CURATIONS];
-const grid = document.getElementById('gallery');
-galleryPurls.forEach(purl => {
-  const p = pageMap[purl];
-  if (!p || !p.thumb) return;
-  const cell = document.createElement('div');
-  cell.className = 'g-cell';
-  const img = document.createElement('img');
-  img.src = p.thumb;
-  img.alt = NAV_NAMES[purl] || p.title;
-  img.loading = 'lazy';
-  cell.appendChild(img);
-  // Hover overlay
-  const overlay = document.createElement('div');
-  overlay.className = 'g-overlay';
-  const titleEl = document.createElement('span');
-  titleEl.className = 'g-overlay-title';
-  titleEl.textContent = NAV_NAMES[purl] || p.title;
-  overlay.appendChild(titleEl);
-  const yr = pageYear(p);
-  if (yr) {
-    const yearEl = document.createElement('span');
-    yearEl.className = 'g-overlay-year';
-    yearEl.textContent = yr;
-    overlay.appendChild(yearEl);
+// ─── HOMEPAGE ESSAY ──────────────────────────────────────────────────
+// Inline work references use the token [[purl|Label]] → small thumb + italic link.
+// An empty purl (e.g. [[|The Persona Commodity]]) renders as italic text only — no
+// thumb, no link — for work that doesn't yet have its own page.
+const ESSAY = `My work stages situations in which structures that usually stay invisible — relational, social, psychological — become locally visible, touchable, participatory. I work at the scale of miniatures and ordinary objects, building not objects but small worlds: the viewer can lean over them, step into them, reach into them, and what she does becomes part of the work. The audience isn't a witness but a co-author.
+
+A recurring thread across these situations is the longing to be seen, loved, understood. It shows up in the three attachment strategies that drive the puppets in [[echo-chamber-realms|Echo Chamber Realms]]; in the dog puppet in [[beloved-charlie|Beloved Charlie]], whose too-eager "good" behavior keeps asking for affection; in [[find-hu-di|Find Hu Di]], a hundred-day broadcast of my own location; in [[too-on-the-nose-|Too on the Nose]], a meditation on the fear of not being understood; in the shared-eating posture the bodies fall into at [[make-a-friend-and-have-hotpot|Make a Friend and Have Hotpot]].
+
+I use installation to attend to social structures too. [[on-the-back-of-silver-dragon|On the Back of Silver Dragon]] reflects on the alienation produced by technology and class hierarchy; [[peace-talk|Peace Talk]] sits with the failure of democratic procedure; [[the-wheels-never-go-backward|The Wheels Never Go Backward]] takes up technological development and social change; and [[|The Persona Commodity]], a writing project in progress, asks what AI is doing to the ordinary person's chances and value.
+
+Experimenting in artistic methodology, [[the-garden-of-digital-delights|The Garden of Digital Delights]] is concerned with how scale and space pull the body in; [[pi|PI]] takes up presence and site through asynchronous collaboration.`;
+
+function makeWorkRef(purl, label) {
+  const page = purl ? pageMap[purl] : null;
+  if (!page) {
+    // no page yet → italic text only
+    const em = document.createElement('em');
+    em.className = 'ework-plain';
+    em.textContent = label;
+    return em;
   }
-  cell.appendChild(overlay);
-  cell.onclick = () => navigate(purl);
-  grid.appendChild(cell);
+  const span = document.createElement('span');
+  span.className = 'ework';
+  if (page.thumb) {
+    const img = document.createElement('img');
+    img.className = 'ethumb';
+    img.src = page.thumb;
+    img.alt = '';
+    img.loading = 'lazy';
+    span.appendChild(img);
+  }
+  const a = document.createElement('a');
+  a.className = 'elink';
+  a.href = '#/' + purl;
+  a.textContent = label;
+  a.onclick = e => { e.preventDefault(); navigate(purl); };
+  span.appendChild(a);
+  return span;
+}
+
+function buildEssay() {
+  const wrap = document.getElementById('essay-wrap');
+  wrap.innerHTML = '';
+  const tokenRe = /\[\[([^\]|]*)\|([^\]]*)\]\]/g;
+  ESSAY.trim().split(/\n\n+/).forEach(paraText => {
+    const p = document.createElement('p');
+    p.className = 'essay-para';
+    let last = 0, m;
+    tokenRe.lastIndex = 0;
+    while ((m = tokenRe.exec(paraText)) !== null) {
+      if (m.index > last) p.appendChild(document.createTextNode(paraText.slice(last, m.index)));
+      p.appendChild(makeWorkRef(m[1].trim(), m[2]));
+      last = m.index + m[0].length;
+    }
+    if (last < paraText.length) p.appendChild(document.createTextNode(paraText.slice(last)));
+    wrap.appendChild(p);
+  });
+}
+buildEssay();
+
+// ─── SELECTED WORKS GALLERY ──────────────────────────────────────────
+function buildGallery(targetId, purls) {
+  const grid = document.getElementById(targetId);
+  purls.forEach(purl => {
+    const p = pageMap[purl];
+    if (!p || !p.thumb) return;
+    const cell = document.createElement('div');
+    cell.className = 'g-cell';
+    const img = document.createElement('img');
+    img.src = p.thumb;
+    img.alt = NAV_NAMES[purl] || p.title;
+    img.loading = 'lazy';
+    cell.appendChild(img);
+    // Hover overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'g-overlay';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'g-overlay-title';
+    titleEl.textContent = NAV_NAMES[purl] || p.title;
+    overlay.appendChild(titleEl);
+    const yr = pageYear(p);
+    if (yr) {
+      const yearEl = document.createElement('span');
+      yearEl.className = 'g-overlay-year';
+      yearEl.textContent = yr;
+      overlay.appendChild(yearEl);
+    }
+    cell.appendChild(overlay);
+    cell.onclick = () => navigate(purl);
+    grid.appendChild(cell);
+  });
+}
+buildGallery('gallery', WORKS);
+buildGallery('gallery-cur', CURATIONS);
+
+// ─── WORK-LIST SUB-NAV ───────────────────────────────────────────────
+// A horizontal, scrollable list of every work. Shown on Selected Works and on
+// each project page so a reader can jump straight from one work to another.
+const subnavEl = document.getElementById('subnav');
+[...WORKS, ...CURATIONS].forEach(purl => {
+  const p = pageMap[purl];
+  if (!p) return;
+  const a = document.createElement('a');
+  a.textContent = NAV_NAMES[purl] || p.title;
+  a.href = '#/' + purl;
+  a.dataset.sub = purl;
+  a.onclick = e => { e.preventDefault(); navigate(purl); closeMobileNav(); };
+  subnavEl.appendChild(a);
+});
+// Vertical work-list index shown on the Selected Works page
+const worksIndexEl = document.getElementById('works-index');
+[...WORKS, ...CURATIONS].forEach(purl => {
+  const p = pageMap[purl];
+  if (!p) return;
+  const a = document.createElement('a');
+  a.textContent = NAV_NAMES[purl] || p.title;
+  a.href = '#/' + purl;
+  a.onclick = e => { e.preventDefault(); navigate(purl); closeMobileNav(); };
+  worksIndexEl.appendChild(a);
+});
+
+function setSubnav(visible, activePurl) {
+  subnavEl.style.display = visible ? 'block' : 'none';
+  document.body.classList.toggle('subnav-on', visible);
+  subnavEl.querySelectorAll('[data-sub]').forEach(a =>
+    a.classList.toggle('active', a.dataset.sub === activePurl));
+  if (visible) {
+    // measure actual bar height so #main reserves the right amount of space
+    document.documentElement.style.setProperty('--subnav-h', subnavEl.offsetHeight + 'px');
+    const cur = activePurl && subnavEl.querySelector('[data-sub="' + activePurl + '"]');
+    if (cur) cur.scrollIntoView({inline:'center', block:'nearest'});
+    else subnavEl.scrollLeft = 0;
+  }
+}
+// keep the reserved space correct if the bar reflows on resize
+window.addEventListener('resize', () => {
+  if (document.body.classList.contains('subnav-on'))
+    document.documentElement.style.setProperty('--subnav-h', subnavEl.offsetHeight + 'px');
 });
 
 // Render blocks for a page
@@ -1530,19 +1640,23 @@ function renderBlocks(blocks, container) {
 }
 
 // Navigation
+function hideAllViews() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('works-view').style.display = 'none';
+  document.getElementById('proj-view').style.display = 'none';
+  document.getElementById('info-view').style.display = 'none';
+}
+
 function navigate(purl) {
   const page = pageMap[purl];
   if (!page) { goHome(); return; }
   window.location.hash = '/' + purl;
-  setActiveNav(purl);
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('proj-view').style.display = 'none';
-  document.getElementById('info-view').style.display = 'none';
-  // Stop kaleidoscope on subpages
-  document.getElementById('kCanvas').style.display = 'none';
-  document.body.classList.remove('at-home');
-
+  // Workshops / About highlight themselves; any work/curation page highlights "Selected Works"
   const isExtra = EXTRAS.includes(purl);
+  setActiveNav(isExtra ? purl : 'works');
+  setSubnav(!isExtra, isExtra ? null : purl);
+  hideAllViews();
+
   if (isExtra) {
     const v = document.getElementById('info-view');
     document.getElementById('info-title').textContent = NAV_NAMES[purl] || page.title;
@@ -1567,34 +1681,43 @@ function navigate(purl) {
 
 function goHome() {
   window.location.hash = '';
-  setActiveNav(null);
-  const h = document.getElementById('home');
-  document.getElementById('proj-view').style.display = 'none';
-  document.getElementById('info-view').style.display = 'none';
-  document.getElementById('kCanvas').style.display = 'block';
-  document.body.classList.add('at-home');
-  h.style.display = 'block';
+  setActiveNav('home');
+  setSubnav(false, null);
+  hideAllViews();
+  document.getElementById('home').style.display = 'block';
   window.scrollTo(0, 0);
 }
 
-function setActiveNav(purl) {
-  document.querySelectorAll('[data-purl]').forEach(a => {
-    a.classList.toggle('active', a.dataset.purl === purl);
+function showWorks() {
+  window.location.hash = '/works';
+  setActiveNav('works');
+  setSubnav(false, null);   // Works page uses its own vertical index, not the top sub-nav
+  hideAllViews();
+  const v = document.getElementById('works-view');
+  v.style.display = 'block';
+  v.classList.remove('page-enter');
+  void v.offsetWidth;
+  v.classList.add('page-enter');
+  window.scrollTo(0, 0);
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === key);
   });
+}
+
+function route(h) {
+  if (!h) goHome();
+  else if (h === 'works') showWorks();
+  else navigate(h);
 }
 
 window.addEventListener('hashchange', () => {
   closeMobileNav();
-  const h = window.location.hash.replace('#/','');
-  if (!h) goHome(); else navigate(h);
+  route(window.location.hash.replace('#/','').replace(/^#$/,''));
 });
-(function() {
-  const h = window.location.hash.replace('#/','');
-  if (h) navigate(h); else {
-    document.body.classList.add('at-home');
-    document.getElementById('kCanvas').style.display = 'block';
-  }
-})();
+route(window.location.hash.replace('#/','').replace(/^#$/,''));
 
 // Mobile nav
 let _navScrollY = 0;
@@ -1628,11 +1751,10 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 900) closeMobileNav();
 });
 
-// ── KALEIDOSCOPE ── full-screen, mouse interactive, tiling
-// Interaction model matches original Cargo:
-//   • Rotation: constant speed, purely time-driven — mouse has NO effect on speed
-//   • Mouse: controls texture pan offset (X+Y), smoothed with 0.20/0.80 lerp
-//   • Mouse stops → pan freezes at last position, rotation continues
+// ── KALEIDOSCOPE ── PARKED for now (per request). The effect is disabled; we'll
+// decide later where to reuse it. To re-enable: remove the /* */ wrapper below and
+// drop the `#kCanvas{display:none!important}` rule + re-add the show/hide calls.
+/* KALEIDOSCOPE-DISABLED
 (function() {
   const canvas = document.getElementById('kCanvas');
   const SLICES = 6;
@@ -1747,6 +1869,7 @@ window.addEventListener('resize', () => {
   window.addEventListener('resize', resize);
   animate();
 })();
+KALEIDOSCOPE-DISABLED */
 </script>
 </body>
 </html>
