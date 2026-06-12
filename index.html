@@ -167,6 +167,13 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   box-shadow:0 2px 12px rgba(0,0,0,.14);
   transition:opacity .2s,transform .2s;
 }
+/* circular avatar variant (used for the "Hu Di" → About link) — a bit larger than work thumbs */
+.ework .ethumb.eavatar{
+  height:calc(var(--essay-thumb-h) * 1.2);
+  width:calc(var(--essay-thumb-h) * 1.2);   /* square, then clipped to a circle */
+  border-radius:50%;
+  margin:0 .2em 0 .4em;
+}
 /* the work name itself: bold + theme color (same size as body text) */
 .ework .elink,.ework-plain{
   font-weight:700;
@@ -1349,7 +1356,7 @@ function pageYear(p) {
 //                          mention up top so its thumb only appears once, below)
 //   [[|Label]]           → bold italic text only — no link — for work without a page
 //   {{term}}             → highlighted key term (.essay-term); hover hook for later
-const ESSAY = `Hi, I'm [[information|Hu Di|nothumb]] — an artist and researcher trained in {{physics and computer science}}. I build participatory installations that double as experiments. In [[echo-chamber-realms|Echo Chamber Realms]], multi-agent AI systems converse until recognizable patterns of attachment, competition, and care emerge on their own — staged so a viewer can witness them and meet them in herself. Technology is both my method and my object of study, and a way into a larger question: how do behavior, language, and connection arise?
+const ESSAY = `Hi, I'm [[information|Hu Di|avatar]] — an artist and researcher trained in {{physics and computer science}}. I build participatory installations that double as experiments. In [[echo-chamber-realms|Echo Chamber Realms]], multi-agent AI systems converse until recognizable patterns of attachment, competition, and care emerge on their own — staged so a viewer can witness them and meet them in herself. Technology is both my method and my object of study, and a way into a larger question: how do behavior, language, and connection arise?
 
 My work stages situations where structures that usually stay invisible — psychological, social, relational — become visible, touchable, and participatory. The viewer can lean over a piece, step inside it, wave a friend over, nudge where it's going — and what they do becomes part of the work. The viewer isn't a witness but a co-author.
 
@@ -1367,7 +1374,13 @@ It surfaces in the three never-quite-working intimacy strategies of [[echo-chamb
 
 [[the-garden-of-digital-delights|The Garden of Digital Delights]] is curious about the bodily participation that scale and space provoke; [[pi|PI]] takes up presence and place.`;
 
-function makeWorkRef(purl, label, noThumb) {
+// Dedicated avatar for the "Hi, I'm Hu Di" line. Swap to 'images/artist2.JPG'
+// to try the other photo (garden smile); 'images/artist.jpg' is the glasses one.
+const AVATAR_SRC = 'images/artist.jpg';
+
+function makeWorkRef(purl, label, flag) {
+  const noThumb  = flag === 'nothumb';
+  const isAvatar = flag === 'avatar';
   const page = purl ? pageMap[purl] : null;
   if (!page) {
     // no page yet → italic text only
@@ -1378,20 +1391,20 @@ function makeWorkRef(purl, label, noThumb) {
   }
   const span = document.createElement('span');
   span.className = 'ework';
-  if (page.thumb && !noThumb) {
-    const img = document.createElement('img');
-    img.className = 'ethumb';
-    img.src = page.thumb;
-    img.alt = '';
-    img.loading = 'lazy';
-    span.appendChild(img);
-  }
   const a = document.createElement('a');
   a.className = 'elink';
   a.href = '#/' + purl;
   a.textContent = label;
   a.onclick = e => { e.preventDefault(); navigate(purl); };
   span.appendChild(a);
+  if (page.thumb && !noThumb) {
+    const img = document.createElement('img');
+    img.className = isAvatar ? 'ethumb eavatar' : 'ethumb';
+    img.src = isAvatar ? AVATAR_SRC : page.thumb;
+    img.alt = '';
+    img.loading = 'lazy';
+    span.appendChild(img);          // thumb after the name
+  }
   return span;
 }
 
@@ -1410,9 +1423,9 @@ function buildEssay() {
     tokenRe.lastIndex = 0;
     while ((m = tokenRe.exec(text)) !== null) {
       if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
-      if (m[1] !== undefined) {            // [[purl|Label|nothumb?]]
+      if (m[1] !== undefined) {            // [[purl|Label|nothumb|avatar?]]
         const parts = m[1].split('|');
-        el.appendChild(makeWorkRef((parts[0] || '').trim(), parts[1] || '', parts[2] === 'nothumb'));
+        el.appendChild(makeWorkRef((parts[0] || '').trim(), parts[1] || '', parts[2]));
       } else {                             // {{term}}
         const span = document.createElement('span');
         span.className = 'essay-term';
