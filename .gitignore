@@ -6,3 +6,8 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/settings.local.json
+.wrangler/
+
+# Private source docs — keep local, never commit or publish
+*.docx
+*.xlsx

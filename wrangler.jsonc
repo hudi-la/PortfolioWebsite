@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker (static assets only) for hudiworks.com
+  // Serves the files in this repo as a static website.
+  "name": "hudi",
+  "compatibility_date": "2026-06-11",
+  "assets": {
+    "directory": "."
+  }
+}
