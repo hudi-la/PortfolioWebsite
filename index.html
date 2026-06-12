@@ -1356,7 +1356,7 @@ function pageYear(p) {
 //                          mention up top so its thumb only appears once, below)
 //   [[|Label]]           → bold italic text only — no link — for work without a page
 //   {{term}}             → highlighted key term (.essay-term); hover hook for later
-const ESSAY = `Hi, I'm [[information|Hu Di|avatar]] — an artist and researcher trained in {{physics and computer science}}. I build participatory installations that double as experiments. In [[echo-chamber-realms|Echo Chamber Realms]], multi-agent AI systems converse until recognizable patterns of attachment, competition, and care emerge on their own — staged so a viewer can witness them and meet them in herself. Technology is both my method and my object of study, and a way into a larger question: how do behavior, language, and connection arise?
+const ESSAY = `Hi, I'm [[information|Hu Di|nothumb]] — an artist and researcher trained in {{physics and computer science}}. I build participatory installations that double as experiments. In [[echo-chamber-realms|Echo Chamber Realms]], multi-agent AI systems converse until recognizable patterns of attachment, competition, and care emerge on their own — staged so a viewer can witness them and meet them in herself. Technology is both my method and my object of study, and a way into a larger question: how do behavior, language, and connection arise?
 
 My work stages situations where structures that usually stay invisible — psychological, social, relational — become visible, touchable, and participatory. The viewer can lean over a piece, step inside it, wave a friend over, nudge where it's going — and what they do becomes part of the work. The viewer isn't a witness but a co-author.
 
@@ -1373,10 +1373,6 @@ It surfaces in the three never-quite-working intimacy strategies of [[echo-chamb
 ## The artistic-methodological experiment with body, space, and time
 
 [[the-garden-of-digital-delights|The Garden of Digital Delights]] is curious about the bodily participation that scale and space provoke; [[pi|PI]] takes up presence and place.`;
-
-// Dedicated avatar for the "Hi, I'm Hu Di" line. Swap to 'images/artist2.JPG'
-// to try the other photo (garden smile); 'images/artist.jpg' is the glasses one.
-const AVATAR_SRC = 'images/artist.jpg';
 
 function makeWorkRef(purl, label, flag) {
   const noThumb  = flag === 'nothumb';
@@ -1400,7 +1396,7 @@ function makeWorkRef(purl, label, flag) {
   if (page.thumb && !noThumb) {
     const img = document.createElement('img');
     img.className = isAvatar ? 'ethumb eavatar' : 'ethumb';
-    img.src = isAvatar ? AVATAR_SRC : page.thumb;
+    img.src = page.thumb;
     img.alt = '';
     img.loading = 'lazy';
     span.appendChild(img);          // thumb after the name
