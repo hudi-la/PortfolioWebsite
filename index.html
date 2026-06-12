@@ -182,6 +182,34 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .ework .elink{cursor:pointer;}
 .ework .elink:hover{text-decoration:underline;text-underline-offset:3px}
 .ework:hover .ethumb{opacity:.85;transform:translateY(-1px)}
+.ework .ethumb{cursor:zoom-in}
+
+/* floating large-image preview shown while hovering an essay thumb (desktop only) */
+#thumb-preview{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0;
+  transform-origin:50% 90%;
+  transform:scale(.6) translateY(16px);
+  transition:opacity .2s ease,transform .34s cubic-bezier(.34,1.56,.64,1);
+  border-radius:6px;
+  overflow:hidden;
+  background:#eee;
+  box-shadow:0 16px 48px rgba(0,0,0,.3);
+}
+#thumb-preview.show{opacity:1;transform:scale(1) translateY(0)}
+#thumb-preview img{
+  display:block;
+  width:auto;height:auto;
+  max-width:40vw;max-height:62vh;
+  object-fit:contain;
+}
+/* no hover popup on touch / small screens */
+@media (hover:none),(max-width:768px){
+  #thumb-preview{display:none!important}
+  .ework .ethumb{cursor:pointer}
+}
 
 /* ── SELECTED WORKS: vertical index + grid ── */
 #works-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
@@ -643,6 +671,9 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 <div id="m-nav">
   <div class="nav-top" id="m-nav-top"></div>
 </div>
+
+<!-- Floating large-image preview (homepage essay thumb hover) -->
+<div id="thumb-preview"><img alt=""></div>
 
 <!-- Main area -->
 <main id="main">
@@ -1399,6 +1430,9 @@ function makeWorkRef(purl, label, flag) {
     img.src = page.thumb;
     img.alt = '';
     img.loading = 'lazy';
+    img.dataset.preview = page.thumb;   // large-image source for hover preview
+    // tapping/clicking the thumb navigates to the work, same as the title link
+    img.onclick = e => { e.preventDefault(); navigate(purl); };
     span.appendChild(img);          // thumb after the name
   }
   return span;
@@ -1435,6 +1469,43 @@ function buildEssay() {
   });
 }
 buildEssay();
+
+// ─── ESSAY THUMB HOVER → FLOATING LARGE PREVIEW (desktop only) ────────
+(function setupThumbPreview(){
+  const canHover = window.matchMedia('(hover:hover)').matches;
+  if (!canHover) return;                       // touch devices: skip entirely
+  const box = document.getElementById('thumb-preview');
+  const img = box.querySelector('img');
+  const wrap = document.getElementById('essay-wrap');
+  let active = null;
+
+  function place(e){
+    const pad = 16, gap = 18;
+    const w = box.offsetWidth, h = box.offsetHeight;
+    // prefer to the right of the cursor; flip left if it would overflow
+    let x = e.clientX + gap;
+    if (x + w + pad > window.innerWidth) x = e.clientX - gap - w;
+    x = Math.max(pad, Math.min(x, window.innerWidth - w - pad));
+    // vertically center on the cursor, clamped to viewport
+    let y = e.clientY - h / 2;
+    y = Math.max(pad, Math.min(y, window.innerHeight - h - pad));
+    box.style.left = x + 'px';
+    box.style.top  = y + 'px';
+  }
+
+  wrap.addEventListener('mouseover', e => {
+    const t = e.target;
+    if (!t.classList || !t.classList.contains('ethumb') || !t.dataset.preview) return;
+    active = t;
+    if (img.src !== t.dataset.preview) img.src = t.dataset.preview;
+    place(e);
+    box.classList.add('show');
+  });
+  wrap.addEventListener('mousemove', e => { if (active) place(e); });
+  wrap.addEventListener('mouseout', e => {
+    if (e.target === active) { active = null; box.classList.remove('show'); }
+  });
+})();
 
 // ─── SELECTED WORKS GALLERY ──────────────────────────────────────────
 function buildGallery(targetId, purls) {
