@@ -13,3 +13,4 @@ node_modules/
 .wrangler/
 .claude/
 .git/
+*.mjs

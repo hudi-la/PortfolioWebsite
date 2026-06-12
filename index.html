@@ -10,14 +10,16 @@
 <meta name="author" content="Hu Di"/>
 <meta property="og:title" content="Hu Di – Cross-disciplinary artist and researcher"/>
 <meta property="og:description" content="Staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory."/>
-<meta property="og:image" content="https://hudiart.com/images/favicon.png"/>
+<meta property="og:image" content="https://hudiart.com/images/og-cover.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="800"/>
 <meta property="og:url" content="https://hudiart.com"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Hu Di – Cross-disciplinary artist and researcher"/>
 <meta name="twitter:description" content="Staging situations that make invisible relational, psychological, and social structures become locally visible, touchable, and participatory."/>
 <meta name="twitter:creator" content="@hudi_la_"/>
-<meta name="twitter:image" content="https://hudiart.com/images/favicon.png"/>
+<meta name="twitter:image" content="https://hudiart.com/images/og-cover.jpg"/>
 <meta name="geo.placename" content="Los Angeles, California; San Francisco, California; New York"/>
 <meta name="geo.region" content="US-CA;US-NY"/>
 <meta name="ICBM" content="34.0522,-118.2437"/>
@@ -551,6 +553,34 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   .format-time{font-size:.72rem}
 }
 
+/* ── LIGHTBOX (click any project/grid image to zoom) ── */
+.block-img img,.block-grid img{cursor:zoom-in}
+#lightbox{
+  position:fixed;inset:0;z-index:300;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.93);
+}
+#lightbox.open{display:flex}
+#lb-img{
+  max-width:92vw;max-height:92vh;width:auto;height:auto;
+  object-fit:contain;background:#111;
+  box-shadow:0 10px 50px rgba(0,0,0,.5);
+}
+#lightbox button{
+  position:absolute;background:none;border:none;color:#fff;cursor:pointer;
+  opacity:.65;transition:opacity .15s;-webkit-tap-highlight-color:transparent;
+  line-height:1;
+}
+#lightbox button:hover{opacity:1}
+#lb-close{top:.9rem;right:1.1rem;font-size:2.4rem}
+#lb-prev,#lb-next{top:50%;transform:translateY(-50%);font-size:3rem;padding:1rem}
+#lb-prev{left:.4rem}
+#lb-next{right:.4rem}
+@media(max-width:768px){
+  #lb-prev,#lb-next{font-size:2.1rem;padding:.5rem}
+  #lb-close{font-size:2rem}
+}
+
 /* ── PAGE TRANSITIONS ── */
 @keyframes pageFadeIn{
   from{opacity:0;transform:translateY(7px)}
@@ -674,6 +704,14 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 <!-- Floating large-image preview (homepage essay thumb hover) -->
 <div id="thumb-preview"><img alt=""></div>
+
+<!-- Lightbox (click a project/grid image to zoom) -->
+<div id="lightbox" aria-hidden="true">
+  <button id="lb-close" aria-label="Close">&times;</button>
+  <button id="lb-prev" aria-label="Previous image">&#8249;</button>
+  <img id="lb-img" alt=""/>
+  <button id="lb-next" aria-label="Next image">&#8250;</button>
+</div>
 
 <!-- Main area -->
 <main id="main">
@@ -802,9 +840,7 @@ const PAGE_ON_THE_BACK_OF_SILVER_DRAGON = {
     { type:"title", content:"On the Back of Silver Dragon" },
     { type:"image", url:"images/on-the-back-of-silver-dragon/P1710475496621276081495063025735_7J7A1010.JPG", thumb:"images/on-the-back-of-silver-dragon/O1710477658708808728770479282247_7J7A0991.JPG", w:6960, h:4640, name:"7J7A1010.JPG" },
     { type:"info", content:"April 2024  ·  Kinetic sculpture  ·  Fan, plastic film, 3-channel AI video, miniature city, salvaged materials" },
-    { type:"text", content:`A fan lifts plastic film into slow ripple. On the ring light, finger-sized figures stand steady; on the film, ant-sized figures tremble. Below: a miniature city, a fire truck. AI farm video reveals the animals as aliens when zoomed in.
-
-A fan lifts a length of plastic film into undulation. On the steady ring light , finger-sized figures stand; on the flapping film, ant-sized figures tremble — about to fall. Below: a miniature city, a fire truck waiting. Three channels vedio shows AI-generated images of farmland zooming in, revealing the farm animals as uncanny alien beings.` },
+    { type:"text", content:`A fan lifts a length of plastic film into slow undulation. On the steady ring light, finger-sized figures stand; on the flapping film, ant-sized figures tremble — about to fall. Below: a miniature city, a fire truck waiting. A three-channel video shows AI-generated images of farmland zooming in, revealing the farm animals as uncanny alien beings.` },
     { type:"video", url:"https://www.youtube.com/embed/dOrFS1S4DfQ" },
     { type:"grid", cols:1, images:[
       { url:"images/on-the-back-of-silver-dragon/O1710477658708808728770479282247_7J7A0991.JPG", thumb:"images/on-the-back-of-silver-dragon/O1710477658708808728770479282247_7J7A0991.JPG", w:6960, h:4640 },
@@ -876,7 +912,7 @@ const PAGE_MAKE_A_FRIEND_AND_HAVE_HOTPOT = {
     { type:"info", content:"February 2025  ·  REEF, Los Angeles  ·  Interactive floor installation  ·  Cardboard, 3D body scan prints, collage, audience participation" },
     { type:"text", content:`In the room, some cardboard blocks scattered on the carpet. Visitors can approach, sit, pick up a block, move it, stack it.
 
-The blocks are covered in collaged imagery—3d scans of Hu Di's own body layered with photographs of lion dances, cats, costumes, astronauts, and a hotpot of broth.
+The blocks are covered in collaged imagery—3D scans of Hu Di's own body layered with photographs of lion dances, cats, costumes, astronauts, and a hotpot of broth.
     
 At the beginning of every showing day, the blocks will form some bodies surrounding a pot, in the posture of shared eating.` },
     { type:"grid", cols:1, images:[
@@ -901,8 +937,7 @@ const PAGE_MOON_AND_60_THOUSAND_DOLLARS = {
     { type:"title", content:"Moon and 60 thousand dollars" },
     { type:"image", url:"images/moon-and-60-thousand-dollars/A2768298883075829370731173402695_7J7A3578-copy-2.jpg", thumb:"images/moon-and-60-thousand-dollars/W2768302636029017678792030574663_7J7A3594-copy.jpg", w:6960, h:4640, name:"7J7A3578-copy-2.jpg" },
     { type:"info", content:"December 2025  ·  REEF, Los Angeles  ·  Found objects, 3D-printed elements, ice" },
-    { type:"text", content:`The piece centers on a group of carefully balanced objects -- a circular mirror, a glass installation balanced on a spirit level, and a 3D-printed glitch form. —that explores the themes of “fragility,” “balance,” and “reflection.” It tells a story about women, industrialization, and capitalism.
-` },
+    { type:"text", content:`The piece centers on a group of carefully balanced objects — a circular mirror, a glass installation balanced on a spirit level, and a 3D-printed glitch form — that explores the themes of “fragility,” “balance,” and “reflection.” It tells a story about women, industrialization, and capitalism.` },
     { type:"image", url:"images/moon-and-60-thousand-dollars/W2768299729135746311419758270535_7J7A3589-copy.jpg", thumb:"images/moon-and-60-thousand-dollars/W2768299729135746311419758270535_7J7A3589-copy.jpg", w:6960, h:4640, name:"7J7A3589-copy.jpg" },
     { type:"image", url:"images/moon-and-60-thousand-dollars/L2768299550183882052363398043719_7J7A3587-copy.jpg", thumb:"images/moon-and-60-thousand-dollars/L2768299550183882052363398043719_7J7A3587-copy.jpg", w:6960, h:4640, name:"7J7A3587-copy.jpg" },
     { type:"grid", cols:1, images:[
@@ -1347,6 +1382,19 @@ const PAGES = [
 const pageMap = {};
 PAGES.forEach(p => pageMap[p.purl] = p);
 
+// ─── IMAGE DERIVATIVES ───────────────────────────────────────────────
+// optimize-images.mjs writes WebP siblings next to every original:
+//   <path>.w1600.webp  (display / lightbox / hover preview)
+//   <path>.w480.webp   (gallery + essay thumbs)
+// We point <img> at those and fall back to the original if one is missing.
+const dispSrc  = p => p ? p + '.w1600.webp' : p;
+const thumbSrc = p => p ? p + '.w480.webp'  : p;
+function setSrc(img, optimized, original) {
+  if (optimized !== original) img.onerror = () => { img.onerror = null; img.src = original; };
+  img.src = optimized;
+}
+const SITE_TITLE = document.title;
+
 // ─── TOP-LEVEL NAV (Home / Selected Works / Workshops / About) ────────
 const TOP_NAV = [
   { key:'home',        label:'Home',           hash:'#',       action:() => goHome() },
@@ -1427,10 +1475,10 @@ function makeWorkRef(purl, label, flag) {
   if (page.thumb && !noThumb) {
     const img = document.createElement('img');
     img.className = isAvatar ? 'ethumb eavatar' : 'ethumb';
-    img.src = page.thumb;
+    setSrc(img, thumbSrc(page.thumb), page.thumb);
     img.alt = '';
     img.loading = 'lazy';
-    img.dataset.preview = page.thumb;   // large-image source for hover preview
+    img.dataset.preview = dispSrc(page.thumb);   // large-image source for hover preview
     // tapping/clicking the thumb navigates to the work, same as the title link
     img.onclick = e => { e.preventDefault(); navigate(purl); };
     span.appendChild(img);          // thumb after the name
@@ -1513,10 +1561,11 @@ function buildGallery(targetId, purls) {
   purls.forEach(purl => {
     const p = pageMap[purl];
     if (!p || !p.thumb) return;
-    const cell = document.createElement('div');
+    const cell = document.createElement('a');
     cell.className = 'g-cell';
+    cell.href = '#/' + purl;
     const img = document.createElement('img');
-    img.src = p.thumb;
+    setSrc(img, thumbSrc(p.thumb), p.thumb);
     img.alt = NAV_NAMES[purl] || p.title;
     img.loading = 'lazy';
     cell.appendChild(img);
@@ -1535,7 +1584,7 @@ function buildGallery(targetId, purls) {
       overlay.appendChild(yearEl);
     }
     cell.appendChild(overlay);
-    cell.onclick = () => navigate(purl);
+    cell.onclick = (e) => { e.preventDefault(); navigate(purl); };
     grid.appendChild(cell);
   });
 }
@@ -1568,6 +1617,7 @@ function setProjIndexActive(purl) {
 // Render blocks for a page
 function renderBlocks(blocks, container) {
   container.innerHTML = '';
+  lbItems = [];          // reset the lightbox set for this page
   let firstImg = true;
   blocks.forEach(b => {
     if (b.type === 'title') return; // already shown in header
@@ -1578,9 +1628,10 @@ function renderBlocks(blocks, container) {
       const div = document.createElement('div');
       div.className = 'block-img' + (isPortraitHero ? ' block-img--portrait-hero' : '');
       const img = document.createElement('img');
-      img.src = b.url;
+      img.src = b.url;                 // detail-page images show the full-res original
       img.alt = b.name || '';
       img.loading = isPortraitHero ? 'eager' : 'lazy';
+      registerLb(img, b.url);
       div.appendChild(img);
       container.appendChild(div);
     } else if (b.type === 'grid') {
@@ -1589,9 +1640,10 @@ function renderBlocks(blocks, container) {
       div.style.gridTemplateColumns = `repeat(${Math.min(b.cols||2, b.images.length)}, 1fr)`;
       b.images.forEach(gi => {
         const img = document.createElement('img');
-        img.src = gi.url;
+        img.src = gi.url;               // detail-page grid images show the full-res original
         img.alt = '';
         img.loading = 'lazy';
+        registerLb(img, gi.url);
         div.appendChild(img);
       });
       container.appendChild(div);
@@ -1725,6 +1777,54 @@ function renderBlocks(blocks, container) {
   });
 }
 
+// ─── LIGHTBOX ────────────────────────────────────────────────────────
+let lbItems = [];   // [{src, full, alt}] for the page currently rendered
+let lbIdx = 0;
+const lbEl   = document.getElementById('lightbox');
+const lbImg  = document.getElementById('lb-img');
+const lbPrev = document.getElementById('lb-prev');
+const lbNext = document.getElementById('lb-next');
+
+function registerLb(img, original) {
+  const idx = lbItems.length;
+  // lightbox loads the full-resolution original (click-only, so no page-load cost)
+  lbItems.push({ src: original, full: original, alt: img.alt });
+  img.addEventListener('click', () => lbOpen(idx));
+}
+function lbRender() {
+  const it = lbItems[lbIdx];
+  if (!it) return;
+  lbImg.onerror = () => { lbImg.onerror = null; lbImg.src = it.full; };
+  lbImg.src = it.src;
+  lbImg.alt = it.alt || '';
+  const multi = lbItems.length > 1;
+  lbPrev.style.display = multi ? '' : 'none';
+  lbNext.style.display = multi ? '' : 'none';
+}
+function lbStep(d) { lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; lbRender(); }
+function lbOpen(i) {
+  lbIdx = i; lbRender();
+  lbEl.classList.add('open');
+  lbEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function lbClose() {
+  lbEl.classList.remove('open');
+  lbEl.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  lbImg.removeAttribute('src');
+}
+document.getElementById('lb-close').onclick = lbClose;
+lbPrev.onclick = e => { e.stopPropagation(); lbStep(-1); };
+lbNext.onclick = e => { e.stopPropagation(); lbStep(1); };
+lbEl.onclick = e => { if (e.target === lbEl) lbClose(); };   // backdrop closes
+document.addEventListener('keydown', e => {
+  if (!lbEl.classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft')  lbStep(-1);
+  else if (e.key === 'ArrowRight') lbStep(1);
+});
+
 // Navigation
 function hideAllViews() {
   document.getElementById('home').style.display = 'none';
@@ -1736,6 +1836,7 @@ function hideAllViews() {
 function navigate(purl) {
   const page = pageMap[purl];
   if (!page) { goHome(); return; }
+  document.title = (NAV_NAMES[purl] || page.title) + ' — Hu Di';
   window.location.hash = '/' + purl;
   // Workshops / About highlight themselves; any work/curation page highlights "Selected Works"
   const isExtra = EXTRAS.includes(purl);
@@ -1767,6 +1868,7 @@ function navigate(purl) {
 
 function goHome() {
   window.location.hash = '';
+  document.title = SITE_TITLE;
   setActiveNav('home');
   hideAllViews();
   document.getElementById('home').style.display = 'block';
@@ -1775,6 +1877,7 @@ function goHome() {
 
 function showWorks() {
   window.location.hash = '/works';
+  document.title = 'Selected Works — ' + SITE_TITLE;
   setActiveNav('works');
   hideAllViews();
   const v = document.getElementById('works-view');
