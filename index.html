@@ -580,9 +580,9 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   margin:.2rem 0 1.5rem;background:#f0f0f0;
 }
 .bio-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-/* About page drops the big "About" title + divider; bio heading leads instead */
-#info-view.info-about .info-header{display:none}
-#info-view.info-about .info-body{padding-top:2.4rem}
+/* About & Workshop pages drop the big title + divider; a small lead heading leads instead */
+#info-view.info-lead .info-header{display:none}
+#info-view.info-lead .info-body{padding-top:2.4rem}
 
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
@@ -1241,9 +1241,10 @@ const PAGE_WORKSHOP = {
   thumb: "images/workshop/D2782794795331723809508206467143_View-recent-photos.png",
   blocks: [
     { type:"title", content:"Workshops" },
+    { type:"lead", content:"Workshops" },
     { type:"image", url:"images/workshop/D2782794795331723809508206467143_View-recent-photos.png", thumb:"images/workshop/D2782794795331723809508206467143_View-recent-photos.png", w:2143, h:1206, name:"View-recent-photos.png" },
 
-    { type:"text", content:"I offer workshops for art, design, and media studies students at the intersection of personal narrative, game logic, and AI collaboration. Participants build small interactive systems that carry emotional, political, or poetic meaning — no prior programming experience required." },
+    { type:"text", content:"I teach artists, designers, and non-technical students to make with AI — building small, playable systems that carry emotional, political, or poetic weight. I come to this from both sides: an MFA alongside a computer science degree and years building AI systems in industry. That lets me take a room with no coding experience from a first idea to a working prototype, and treat AI not as a black box but as a material to think with." },
 
     { type:"heading", content:"What Students Do" },
     { type:"icon-cards", items:[
@@ -1266,6 +1267,25 @@ const PAGE_WORKSHOP = {
         icon: `<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
         label: "Reflect & Question",
         desc: "Examine authorship, agency, and embodiment in computational systems"
+      },
+    ]},
+
+    { type:"heading", content:"Recently Taught" },
+    { type:"format-cards", items:[
+      {
+        time: "2026",
+        name: "AI as a Creative Tool — Culturehub",
+        desc: "Game-based storytelling that turns personal, cross-cultural narratives into small interactive works, built with AI-assisted tools. No code required."
+      },
+      {
+        time: "2025",
+        name: "Programming for Creative Applications — Loyola Marymount University",
+        desc: "Creative coding with p5.js and GPT-based interactive systems — generative art, web, and real-time interaction."
+      },
+      {
+        time: "2024–25",
+        name: "Coding for Artists: Make a Chatbot — CalArts",
+        desc: "Python, NLP, and GPT-based frameworks; students build AI chatbots and interactive installations."
       },
     ]},
 
@@ -1727,6 +1747,11 @@ function renderBlocks(blocks, container) {
         wrap.appendChild(p);
       });
       container.appendChild(wrap);
+    } else if (b.type === 'lead') {
+      const h = document.createElement('div');
+      h.className = 'bio-heading';
+      h.textContent = b.content;
+      container.appendChild(h);
     } else if (b.type === 'heading') {
       const h = document.createElement('h2');
       h.className = 'block-heading';
@@ -1998,7 +2023,7 @@ function navigate(purl) {
   if (isExtra) {
     const v = document.getElementById('info-view');
     document.getElementById('info-title').textContent = NAV_NAMES[purl] || page.title;
-    document.getElementById('info-view').classList.toggle('info-about', purl === 'information');
+    document.getElementById('info-view').classList.toggle('info-lead', purl === 'information' || purl === 'workshop');
     renderBlocks(page.blocks, document.getElementById('info-body'));
     v.style.display = 'block';
     v.classList.remove('page-enter');
