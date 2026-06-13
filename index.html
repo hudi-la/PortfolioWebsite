@@ -546,8 +546,8 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 /* ── BIO BLOCK (about page: readable default + copy-to-clipboard alternates) ── */
 .block-bio{margin-bottom:2.4rem}
 .bio-heading{
-  font-size:1.1rem;color:var(--g);font-weight:400;
-  margin-bottom:.7rem;letter-spacing:-.01em;
+  font-size:1.5rem;color:var(--g);font-weight:400;
+  margin-bottom:1.1rem;letter-spacing:-.01em;line-height:1.25;
 }
 .bio-short{margin-bottom:1.6rem}
 .bio-ctrl{
@@ -574,22 +574,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
 }
 
-/* about page layout: portrait photo on the left, bio on the right */
-.info-body.about-layout{
-  display:grid;
-  grid-template-columns:minmax(200px,290px) 1fr;
-  column-gap:2.8rem;
-  align-items:start;
+/* about page: circular face avatar above a full-width bio */
+.bio-avatar{
+  width:108px;height:108px;border-radius:50%;overflow:hidden;
+  margin:.2rem 0 1.5rem;background:#f0f0f0;
 }
-.info-body.about-layout .block-img{grid-column:1;grid-row:1 / span 2;margin-bottom:0}
-.info-body.about-layout .block-img img{width:100%;height:auto;max-height:none}
-.info-body.about-layout .block-bio{grid-column:2;grid-row:1;margin-bottom:1.4rem}
-.info-body.about-layout .block-contact-links{grid-column:2;grid-row:2;margin-top:0}
-@media(max-width:760px){
-  .info-body.about-layout{display:block}
-  .info-body.about-layout .block-img{margin-bottom:1.4rem}
-  .info-body.about-layout .block-img img{max-width:300px}
-}
+.bio-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* About page drops the big "About" title + divider; bio heading leads instead */
+#info-view.info-about .info-header{display:none}
+#info-view.info-about .info-body{padding-top:2.4rem}
 
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
@@ -1337,8 +1330,8 @@ const PAGE_INFORMATION = {
   thumb: "images/information/Z1759502178866473915672877226055_IMG_4916.JPG",
   blocks: [
     { type:"title", content:"About" },
-    { type:"image", url:"images/information/Z1759502178866473915672877226055_IMG_4916.JPG", thumb:"images/information/Z1759502178866473915672877226055_IMG_4916.JPG", w:851, h:1080, name:"IMG_4916.JPG" },
     { type:"bio",
+      avatar: "images/information/hudi-avatar.jpg",
       defaultIdx: 1,
       versions: [
         { label: "short version", text: `Hu Di (b. 1993, Chengdu, China) is a multidisciplinary artist based in Los Angeles and San Francisco, working across installation art, performance, and theater. She holds an MFA from the California Institute of the Arts (CalArts), an MS in Computer Science from Zhejiang University, and a BS in Physics from Beijing Normal University. Before working as an artist, she spent years in AI — as a data scientist at IBM China Development Lab and as cofounder and AI director of an AI education company (later acquired by Huike Education Group). Her recent work uses multi-agent AI systems as a medium for psychological inquiry, staging the relational patterns that emerge between language-model agents as participatory installations where viewers can recognize these dynamics in themselves. Her work has been shown at the Torrance Art Museum, LAAF (Łódź), and CalArts, and she is a recipient of the Foundation for Contemporary Arts Emergency Grant.` },
@@ -1877,6 +1870,18 @@ function renderBio(b, container) {
   heading.textContent = 'Bio';
   wrap.appendChild(heading);
 
+  // circular face avatar
+  if (b.avatar) {
+    const av = document.createElement('div');
+    av.className = 'bio-avatar';
+    const im = document.createElement('img');
+    im.src = b.avatar;
+    im.alt = 'Hu Di';
+    im.loading = 'eager';
+    av.appendChild(im);
+    wrap.appendChild(av);
+  }
+
   // default version — shown as readable prose on the page
   const def = b.defaultIdx || 0;
   const proseWrap = document.createElement('div');
@@ -1993,9 +1998,8 @@ function navigate(purl) {
   if (isExtra) {
     const v = document.getElementById('info-view');
     document.getElementById('info-title').textContent = NAV_NAMES[purl] || page.title;
-    const infoBody = document.getElementById('info-body');
-    infoBody.classList.toggle('about-layout', purl === 'information');
-    renderBlocks(page.blocks, infoBody);
+    document.getElementById('info-view').classList.toggle('info-about', purl === 'information');
+    renderBlocks(page.blocks, document.getElementById('info-body'));
     v.style.display = 'block';
     v.classList.remove('page-enter');
     void v.offsetWidth; // reflow
