@@ -543,6 +543,54 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 }
 .contact-link-row:hover{color:var(--g)}
 
+/* ── BIO BLOCK (about page: readable default + copy-to-clipboard alternates) ── */
+.block-bio{margin-bottom:2.4rem}
+.bio-heading{
+  font-size:1.1rem;color:var(--g);font-weight:400;
+  margin-bottom:.7rem;letter-spacing:-.01em;
+}
+.bio-short{margin-bottom:1.6rem}
+.bio-ctrl{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;
+  margin-bottom:1rem;
+}
+.bio-hint{
+  flex-basis:100%;
+  font-size:.82rem;color:rgba(0,0,0,.4);margin-bottom:.15rem;
+}
+.bio-btn{
+  font-family:var(--f);font-size:.85rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:rgba(0,0,0,.6);
+  background:none;border:1px solid rgba(0,0,0,.18);
+  padding:.4em 1.05em;border-radius:99px;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.bio-btn:hover{border-color:var(--g);color:var(--g)}
+.bio-btn.copied{border-color:var(--g);color:var(--g);background:rgba(42,223,81,.08)}
+.bio-btn svg{
+  width:14px;height:14px;flex-shrink:0;
+  stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* about page layout: portrait photo on the left, bio on the right */
+.info-body.about-layout{
+  display:grid;
+  grid-template-columns:minmax(200px,290px) 1fr;
+  column-gap:2.8rem;
+  align-items:start;
+}
+.info-body.about-layout .block-img{grid-column:1;grid-row:1 / span 2;margin-bottom:0}
+.info-body.about-layout .block-img img{width:100%;height:auto;max-height:none}
+.info-body.about-layout .block-bio{grid-column:2;grid-row:1;margin-bottom:1.4rem}
+.info-body.about-layout .block-contact-links{grid-column:2;grid-row:2;margin-top:0}
+@media(max-width:760px){
+  .info-body.about-layout{display:block}
+  .info-body.about-layout .block-img{margin-bottom:1.4rem}
+  .info-body.about-layout .block-img img{max-width:300px}
+}
+
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
   .format-card{grid-template-columns:5rem 1fr}
@@ -1290,10 +1338,26 @@ const PAGE_INFORMATION = {
   blocks: [
     { type:"title", content:"About" },
     { type:"image", url:"images/information/Z1759502178866473915672877226055_IMG_4916.JPG", thumb:"images/information/Z1759502178866473915672877226055_IMG_4916.JPG", w:851, h:1080, name:"IMG_4916.JPG" },
-    { type:"text", content:`Hu, Di (born in 1993, in Chengdu, China) is a multidisciplinary artist. She holds an MFA from the California Institute of the Arts (CalArts), an MS in Computer Science from Zhejiang University, and a BS in Physics from Beijing Normal University.
-Hu Di's practice spans sculpture, performance, and interactive installations, often incorporating collected materials and technology to explore themes of absurdities woven into the fabric of daily existence, the whimsical nature of our yearnings for love and intimacy, and the surreal aspects embedded within the structural intricacies of our societal systems with playful participatory experiences.
-Recent solo exhibitions include Echo Chamber Realms where she creates a world where puppets embody conflicting desires for validation and affection, inviting audiences to reflect on their own social interactions, and On the Back of Silver Dragon which uses movement and found materials to construct a metaphorical society, commenting on social hierarchies and the fragility of human existence within modern life.
-Hu Di's works have been exhibited at the Torrance Art Museum, Łódź, and CalArts. Her approach challenges conventional notions of viewer participation and interaction, offering a space for both humor and critical reflection. She has been awarded the Foundation for Contemporary Arts Emergency Grant and several CalArts Project Grants.` },
+    { type:"bio",
+      defaultIdx: 1,
+      versions: [
+        { label: "short version", text: `Hu Di (b. 1993, Chengdu, China) is a multidisciplinary artist based in Los Angeles and San Francisco, working across installation art, performance, and theater. She holds an MFA from the California Institute of the Arts (CalArts), an MS in Computer Science from Zhejiang University, and a BS in Physics from Beijing Normal University. Before working as an artist, she spent years in AI — as a data scientist at IBM China Development Lab and as cofounder and AI director of an AI education company (later acquired by Huike Education Group). Her recent work uses multi-agent AI systems as a medium for psychological inquiry, staging the relational patterns that emerge between language-model agents as participatory installations where viewers can recognize these dynamics in themselves. Her work has been shown at the Torrance Art Museum, LAAF (Łódź), and CalArts, and she is a recipient of the Foundation for Contemporary Arts Emergency Grant.` },
+        { label: "longer version", text: `Hu Di (b. 1993, Chengdu, China) is a multidisciplinary artist based in Los Angeles and San Francisco, working across installation art, performance, and theater. She holds an MFA from the California Institute of the Arts (CalArts), an MS in Computer Science from Zhejiang University, and a BS in Physics from Beijing Normal University. Before working as an artist, she spent years in AI — as a data scientist at IBM China Development Lab and as cofounder and AI director of an AI education company (later acquired by Huike Education Group). This technical fluency is not a backdrop to her art but its instrument.
+
+Her recent work uses multi-agent AI systems as a medium for psychological inquiry: she gives language-model agents conflicting inner drives and lets them interact, staging the relational patterns that emerge — attachment, competition, didactic care — as participatory installations where viewers observe and recognize these dynamics in themselves. The work doubles as research into a larger question: how behavior, language, and connection arise, in machines and people alike.
+
+Recent solo exhibitions include The Garden of Digital Delights (the Reef, LA, 2026), Peace Talk (2025), and Echo Chamber Realms (CalArts, 2024). Her work has also appeared at the Torrance Art Museum, LAAF (Łódź, Poland), and Cevera Yoon Gallery. She is a recipient of the Foundation for Contemporary Arts Emergency Grant (2024) and a 2025 resident at the Reef, alongside multiple grants from CalArts. She teaches media art and creative AI at CalArts, Loyola Marymount University, and Culturehub.` },
+        { label: "extended long version", text: `Hu Di (b. 1993, Chengdu, China) is a multidisciplinary artist based in Los Angeles and San Francisco, working across installation art, performance, and theater. She holds an MFA from the California Institute of the Arts (CalArts), an MS in Computer Science from Zhejiang University, and a BS in Physics from Beijing Normal University.
+
+Her path to art ran through technology. She worked as a data scientist at IBM China Development Lab, building chatbot and computer-vision systems, and went on to cofound an AI education company, where she served as AI director until it was acquired by Huike Education Group. More recently she has advised AI startups on design and strategy — helping one pivot into education and rebuild its operations, from marketing and curriculum to internal management, around AI. This technical fluency is not a backdrop to her art but its instrument.
+
+Her recent work uses multi-agent AI systems as a medium for psychological inquiry. In Echo Chamber Realms, she gives language-model agents conflicting inner drives and lets them converse; recognizable patterns of attachment, competition, and didactic care emerge between them on their own — dynamics with precise names in attachment theory, arising without being explicitly programmed. She stages these as embodied performances and participatory installations, where viewers don't just witness the patterns but recognize them in themselves. The work doubles as research into a question that runs through her practice: how behavior, language, and connection arise — with AI as a rare, experimentally manipulable instance of it. Alongside the installations she writes; her current project, The Persona Commodity, examines how AI is reshaping what an ordinary person's labor and identity are worth.
+
+Recent solo exhibitions and shows include The Garden of Digital Delights (the Reef, LA, 2026), Peace Talk (2025), Echo Chamber Realms and On the Back of Silver Dragon (CalArts, 2024), and Too on the Nose and Three Rooms (CalArts, 2023). Her work has appeared in group exhibitions at the Torrance Art Museum, LAAF (Łódź, Poland), Phase Gallery, Art in Room Gallery, Cevera Yoon Gallery, and the Reef.
+
+She is a recipient of the Foundation for Contemporary Arts Emergency Grant (2024), a 2025 resident at the Reef, and has received multiple CalArts awards including the 50th Anniversary Grant and Dean's Project Award. She teaches media art, creative coding, and AI as a creative tool at CalArts, Loyola Marymount University, and Culturehub.` },
+      ],
+    },
     { type:"contact-links", items:[
       {
         icon: `<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>`,
@@ -1763,6 +1827,8 @@ function renderBlocks(blocks, container) {
         wrap.appendChild(a);
       });
       container.appendChild(wrap);
+    } else if (b.type === 'bio') {
+      renderBio(b, container);
     } else if (b.type === 'video') {
       const div = document.createElement('div');
       div.className = 'block-video';
@@ -1775,6 +1841,86 @@ function renderBlocks(blocks, container) {
       container.appendChild(div);
     }
   });
+}
+
+// ─── BIO BLOCK (short default + expandable medium/full, copy-to-clipboard) ──
+function bioCopy(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => bioFallbackCopy(text, done));
+  } else {
+    bioFallbackCopy(text, done);
+  }
+}
+function bioFallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (done) done();
+}
+function renderBio(b, container) {
+  const COPY_SVG  = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const CHECK_SVG = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+  const wc = s => Math.round(s.trim().split(/\s+/).length / 10) * 10;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'block-bio';
+
+  // section heading
+  const heading = document.createElement('div');
+  heading.className = 'bio-heading';
+  heading.textContent = 'Bio';
+  wrap.appendChild(heading);
+
+  // default version — shown as readable prose on the page
+  const def = b.defaultIdx || 0;
+  const proseWrap = document.createElement('div');
+  proseWrap.className = 'bio-short';
+  b.versions[def].text.split(/\n+/).filter(p => p.trim()).forEach(para => {
+    const p = document.createElement('p');
+    p.className = 'text-para';
+    p.textContent = para.trim();
+    proseWrap.appendChild(p);
+  });
+  wrap.appendChild(proseWrap);
+
+  // copy-only buttons for the other lengths
+  const ctrl = document.createElement('div');
+  ctrl.className = 'bio-ctrl';
+  const hint = document.createElement('span');
+  hint.className = 'bio-hint';
+  hint.textContent = 'For press & curators — copy this bio at another length:';
+  ctrl.appendChild(hint);
+
+  b.versions.forEach((v, i) => {
+    if (i === def) return;
+    const label = 'Copy ' + v.label + ' (~' + wc(v.text) + ' words)';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bio-btn';
+    const paint = copied => {
+      btn.innerHTML = (copied ? CHECK_SVG : COPY_SVG) + '<span>' + (copied ? 'Copied' : label) + '</span>';
+      btn.classList.toggle('copied', copied);
+    };
+    paint(false);
+    let timer;
+    btn.addEventListener('click', () => {
+      bioCopy(v.text, () => {
+        paint(true);
+        clearTimeout(timer);
+        timer = setTimeout(() => paint(false), 2000);
+      });
+    });
+    ctrl.appendChild(btn);
+  });
+  wrap.appendChild(ctrl);
+
+  container.appendChild(wrap);
 }
 
 // ─── LIGHTBOX ────────────────────────────────────────────────────────
@@ -1847,7 +1993,9 @@ function navigate(purl) {
   if (isExtra) {
     const v = document.getElementById('info-view');
     document.getElementById('info-title').textContent = NAV_NAMES[purl] || page.title;
-    renderBlocks(page.blocks, document.getElementById('info-body'));
+    const infoBody = document.getElementById('info-body');
+    infoBody.classList.toggle('about-layout', purl === 'information');
+    renderBlocks(page.blocks, infoBody);
     v.style.display = 'block';
     v.classList.remove('page-enter');
     void v.offsetWidth; // reflow
