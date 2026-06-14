@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Prototype — essay in 3D concern-space (Hu Di)</title>
+<style>
+@font-face{
+  font-family:'MG';
+  src:url('https://type.cargo.site/files/CargoMonumentGroteskPlusVariable.woff2') format('woff2');
+  font-weight:100 900;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{ --g:#2adf51; --f:'MG','Helvetica Neue',Arial,sans-serif; }
+html,body{height:100%;background:#fff;color:#111;font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;}
+#scene{position:fixed;inset:0;z-index:0;}
+canvas{display:block}
+
+/* the opening — unified type; the two parts (intro / the three concerns) sit apart with a wide gap */
+.intro{position:fixed;z-index:6;top:clamp(1.4rem,3vw,2.4rem);left:clamp(1.4rem,3vw,2.4rem);
+  max-width:330px;pointer-events:none;}
+.intro .lead{font-size:.92rem;line-height:1.52;color:rgba(0,0,0,.82)}
+.intro .lead + .lead{margin-top:1.1rem}
+.intro .lead b{color:var(--g)}
+.intro .work{color:var(--g);font-weight:700;cursor:pointer;pointer-events:auto;
+  border-bottom:1px solid transparent;transition:border-color .15s,background .15s}
+.intro .work:hover{border-bottom-color:var(--g);background:rgba(42,223,81,.14)}
+.intro .lead2{font-size:.92rem;line-height:1.5;color:rgba(0,0,0,.82);margin-top:2.4rem}
+.intro .cue{display:block;font-size:.78rem;line-height:1.45;color:rgba(0,0,0,.44);margin-top:1.1rem}
+
+/* concise concern names — on the three axis tips, text in the axis colour */
+.axis-head{position:fixed;z-index:5;pointer-events:none;transform:translate(-50%,-50%);
+  font-size:.82rem;font-weight:700;white-space:nowrap;
+  background:rgba(255,255,255,.82);padding:.18rem .55rem;border-radius:100px;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.axis-head .more{opacity:.5;font-weight:600}
+
+/* three concern headings — legend under the intro, text in the axis colour */
+.legend{margin-top:2.4rem;display:flex;flex-direction:column;gap:.8rem;pointer-events:none}
+.legend .row{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;line-height:1.36;font-weight:700;letter-spacing:-.005em;pointer-events:auto;cursor:default}
+.legend .row .sw{width:11px;height:11px;border-radius:50%;flex:0 0 auto;margin-top:.26rem;background:currentColor}
+.legend .row.lit{border-radius:7px;padding:.16rem .42rem;margin:-.16rem -.42rem;transition:background .15s}
+.legend .row[data-concern="c1"].lit{background:rgba(42,223,81,.15)}
+.legend .row[data-concern="c2"].lit{background:rgba(79,107,255,.15)}
+.legend .row[data-concern="c3"].lit{background:rgba(255,138,61,.15)}
+
+/* each work's essay sentence — floats on its image, re-flows as the axes rotate */
+.frag{position:fixed;z-index:5;width:202px;transform:translate(-50%,0);pointer-events:auto;cursor:pointer;
+  text-align:center;font-size:.82rem;line-height:1.38;font-weight:500;color:rgba(0,0,0,.8);
+  text-shadow:0 0 4px #fff,0 0 6px #fff,0 0 11px #fff;transition:opacity .12s,color .15s;}
+.frag b{font-weight:700;transition:color .15s}
+.frag.c1 b{color:#2adf51}
+.frag.c2 b{color:#4f6bff}
+.frag.c3 b{color:#ff8a3d}
+/* selected: lift onto a white card with a shadow; keep the colour, scale up a touch */
+.frag.lit,.frag:hover{color:rgba(0,0,0,.88);background:rgba(255,255,255,.96);
+  border-radius:9px;padding:.5rem .6rem;box-shadow:0 8px 26px rgba(0,0,0,.18);font-size:.88rem}
+
+#tip{position:fixed;z-index:7;pointer-events:none;transform:translate(-50%,calc(-100% - 16px));
+  background:#111;color:#fff;font-size:.72rem;font-weight:600;padding:.32rem .56rem;border-radius:4px;
+  opacity:0;transition:opacity .15s;white-space:nowrap;text-align:center}
+#tip.show{opacity:1}
+.hint{position:fixed;z-index:6;right:1.4rem;bottom:1.2rem;font-size:.72rem;color:rgba(0,0,0,.4);pointer-events:none}
+.tag{position:fixed;z-index:6;right:1.4rem;top:1rem;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.3);pointer-events:none}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div class="intro">
+  <p class="lead">Hi, I'm <b>Hu Di</b> — an artist and researcher trained in physics and computer science.
+  I build participatory installations that double as experiments. In <span class="work" data-purl="echo-chamber-realms">Echo Chamber Realms</span>, multi-agent AI
+  systems converse until recognizable patterns of attachment, competition, and care emerge on their own —
+  staged so a viewer can witness them and meet them in herself. Technology is both my method and my object
+  of study, and a way into a larger question: how do behavior, language, and connection arise?</p>
+  <p class="lead">My work stages situations where structures that usually stay invisible — psychological,
+  social, relational — become visible, touchable, and participatory. The viewer can lean over a piece,
+  step inside it, wave a friend over, nudge where it's going — and what they do becomes part of the work.
+  The viewer isn't a witness but a co-author.</p>
+  <div class="legend">
+    <div class="row" data-concern="c1" style="color:#2adf51"><span class="sw"></span>The whimsical nature of our yearnings for love and intimacy</div>
+    <div class="row" data-concern="c2" style="color:#4f6bff"><span class="sw"></span>The surreal aspects embedded within the structural intricacies of our societal systems</div>
+    <div class="row" data-concern="c3" style="color:#ff8a3d"><span class="sw"></span>The artistic-methodological experiment with body, space, and time</div>
+  </div>
+</div>
+
+<div id="tip"></div>
+<div class="tag">prototype · essay in 3D concern-space</div>
+<div class="hint">drag to rotate · scroll to zoom</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const CONCERNS={ c1:'love · intimacy', c2:'societal systems', c3:'body · space · time' };
+const AXIS_COL={ c1:0x2adf51, c2:0x4f6bff, c3:0xff8a3d };
+
+// each work: weights [c1 love, c2 society, c3 body] + its sentence from the essay
+const WORKS=[
+  { purl:'echo-chamber-realms', title:'Echo Chamber Realms', w:[.80,.58,.52],
+    frag:`the three never-quite-working intimacy strategies of <b>Echo Chamber Realms</b>`,
+    thumb:'images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg' },
+  { purl:'beloved-charlie', title:'Beloved Charlie', w:[.86,.30,.24],
+    frag:`the over-eager good behavior of <b>Beloved Charlie</b>`,
+    thumb:'images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG' },
+  { purl:'find-hu-di', title:'Find Hu Di', w:[.82,.46,.22],
+    frag:`the hundred-day self-broadcast of <b>Find Hu Di</b>`,
+    thumb:'images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG' },
+  { purl:'too-on-the-nose-', title:'Too on the Nose', w:[.70,.42,.30],
+    frag:`the defense of self in <b>Too on the Nose</b>`,
+    thumb:'images/too-on-the-nose-/A1474032715057464584941711808583_IMG_2987.JPG' },
+  { purl:'make-a-friend-and-have-hotpot', title:'Make a Friend and Have Hotpot', w:[.76,.40,.46],
+    frag:`the staged posture of shared eating in <b>Make a Friend and Have Hotpot</b>`,
+    thumb:'images/make-a-friend-and-have-hotpot/I2317813550971839291463749752903_7J7A3374.JPG' },
+  { purl:'on-the-back-of-silver-dragon', title:'On the Back of Silver Dragon', w:[.26,.86,.40],
+    frag:`<b>On the Back of Silver Dragon</b> reflects on alienation produced by technology and class`,
+    thumb:'images/on-the-back-of-silver-dragon/O1710477658708808728770479282247_7J7A0991.JPG' },
+  { purl:'peace-talk', title:'Peace Talk', w:[.22,.85,.36],
+    frag:`<b>Peace Talk</b> attends to the failure of democratic procedure`,
+    thumb:'images/peace-talk/J2589916721733512239014089742407_7J7A3512.JPG' },
+  { purl:'the-wheels-never-go-backward', title:'The Wheels Never Go Backward', w:[.26,.80,.46],
+    frag:`<b>The Wheels Never Go Backward</b> considers technological development and social change`,
+    thumb:'images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg' },
+  { purl:'the-garden-of-digital-delights', title:'The Garden of Digital Delights', w:[.26,.46,.86],
+    frag:`<b>The Garden of Digital Delights</b> — the bodily participation that scale provokes`,
+    thumb:'images/the-garden-of-digital-delights/7J7A7684.JPG' },
+  { purl:'pi', title:'PI', w:[.30,.26,.82],
+    frag:`<b>PI</b> takes up presence and place`,
+    thumb:'images/pi/D2768265215738753002691423524935_WechatIMG318.jpeg' },
+];
+const byPurl=Object.fromEntries(WORKS.map(w=>[w.purl,w]));
+
+// ════════ 3D ════════
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+renderer.setSize(innerWidth,innerHeight);
+document.getElementById('scene').appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,200);
+camera.position.set(12,7,15.5);                          // closer + lower angle
+
+// shift the rendered scene rightward so it fills the space beside the left text column
+function frameScene(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.setViewOffset(innerWidth,innerHeight,-innerWidth*0.09,innerHeight*0.08,innerWidth,innerHeight);
+}
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.08;
+controls.autoRotate=true;controls.autoRotateSpeed=.45;   // brief reveal, then settle
+controls.minDistance=9;controls.maxDistance=44;
+controls.target.set(4.2,4.6,4.2);
+const revealStop=setTimeout(()=>controls.autoRotate=false,5200);
+controls.addEventListener('start',()=>{controls.autoRotate=false;clearTimeout(revealStop);});
+
+const SPAN=8, UP=new THREE.Vector3(0,1,0);
+const AXES={}, axisMeshes=[];
+function axisBar(key,dir,col){
+  const len=SPAN*1.14,mat=new THREE.MeshBasicMaterial({color:col});
+  const q=new THREE.Quaternion().setFromUnitVectors(UP,dir.clone().normalize());
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,len,14),mat);
+  bar.position.copy(dir.clone().multiplyScalar(len/2));bar.quaternion.copy(q);scene.add(bar);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,18),mat);
+  cone.position.copy(dir.clone().multiplyScalar(len));cone.quaternion.copy(q);scene.add(cone);
+  // fat invisible cylinder = a generous hit target (the visible axis is thin)
+  const hit=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,len*1.06,8),new THREE.MeshBasicMaterial({visible:false}));
+  hit.position.copy(dir.clone().multiplyScalar(len*0.53));hit.quaternion.copy(q);hit.userData={axisKey:key};
+  scene.add(hit);axisMeshes.push(hit);
+  AXES[key]={bar,cone};
+}
+axisBar('c2',new THREE.Vector3(1,0,0),AXIS_COL.c2);
+axisBar('c1',new THREE.Vector3(0,1,0),AXIS_COL.c1);
+axisBar('c3',new THREE.Vector3(0,0,1),AXIS_COL.c3);
+const grid=new THREE.GridHelper(SPAN*2,12,0xe6e6e6,0xf0f0f0);grid.position.set(SPAN,0,SPAN);scene.add(grid);
+scene.add(new THREE.AmbientLight(0xffffff,1));
+
+// seed positions from weights, then relax so cards don't overlap
+WORKS.forEach(w=>w.pos=new THREE.Vector3(w.w[1]*SPAN,w.w[0]*SPAN,w.w[2]*SPAN));
+(function relax(){const MIN=3.2,t=new THREE.Vector3();
+  for(let it=0;it<180;it++){
+    for(let i=0;i<WORKS.length;i++)for(let j=i+1;j<WORKS.length;j++){
+      const a=WORKS[i].pos,b=WORKS[j].pos;t.subVectors(a,b);const d=t.length();
+      if(d<MIN&&d>1e-4){t.multiplyScalar((MIN-d)/d*.5);a.add(t);b.sub(t);}
+    }
+    WORKS.forEach(w=>{w.pos.x=Math.max(1,w.pos.x);w.pos.y=Math.max(1,w.pos.y);w.pos.z=Math.max(1,w.pos.z);});
+  }
+})();
+
+// image cards (camera-facing) + floating essay fragment
+const loader=new THREE.TextureLoader();
+const cards=[];
+WORKS.forEach(w=>{
+  const grp=new THREE.Group();grp.position.copy(w.pos);
+  const frame=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffffff}));
+  frame.position.z=-.02;
+  const tex=loader.load(w.thumb,t=>{
+    t.colorSpace=THREE.SRGBColorSpace;
+    const a=(t.image&&t.image.width)?t.image.width/t.image.height:1.4;
+    const H=1.5,W=H*a;img.scale.set(W,H,1);frame.scale.set(W+.16,H+.16,1);
+  });
+  tex.colorSpace=THREE.SRGBColorSpace;
+  const img=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex}));
+  img.scale.set(1.4,1,1);frame.scale.set(1.56,1.16,1);img.userData=w;
+  grp.add(frame);grp.add(img);scene.add(grp);
+  w.grp=grp;w.frame=frame;w.img=img;
+  scene.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([w.pos.clone(),new THREE.Vector3(w.pos.x,0,w.pos.z)]),
+    new THREE.LineBasicMaterial({color:0xd8d8d8,transparent:true,opacity:.5})));
+  cards.push(img);
+  const f=document.createElement('div');
+  const dom=w.w[0]>=w.w[1]&&w.w[0]>=w.w[2] ? 'c1' : (w.w[1]>=w.w[2] ? 'c2' : 'c3'); // dominant concern → colour
+  w.col=AXIS_COL[dom];
+  f.className='frag '+dom;f.innerHTML=w.frag;
+  f.addEventListener('mouseenter',()=>setHover(w.purl));
+  f.addEventListener('mouseleave',()=>setHover(null));
+  document.body.appendChild(f);w.fragEl=f;
+});
+
+// concise concern names on the axis tips
+function mkHead(t,col){const d=document.createElement('div');d.className='axis-head';
+  d.style.color='#'+col.toString(16).padStart(6,'0');
+  d.innerHTML=`${t} <span class="more">more ↗</span>`;
+  document.body.appendChild(d);return d;}
+const TIP=SPAN*1.14, LBL=TIP+0.85;   // labels sit beyond the arrow, not on it
+const heads=[
+  {key:'c2',el:mkHead(CONCERNS.c2,AXIS_COL.c2),pos:new THREE.Vector3(LBL,0,0)},
+  {key:'c1',el:mkHead(CONCERNS.c1,AXIS_COL.c1),pos:new THREE.Vector3(0,LBL,0)},
+  {key:'c3',el:mkHead(CONCERNS.c3,AXIS_COL.c3),pos:new THREE.Vector3(0,0,LBL)},
+];
+heads.forEach(h=>AXES[h.key].head=h.el);
+
+// map concern → legend row, and wire legend hover
+const legendRows={};
+document.querySelectorAll('.legend .row').forEach(el=>{
+  legendRows[el.dataset.concern]=el;
+  el.addEventListener('mouseenter',()=>setAxis(el.dataset.concern));
+  el.addEventListener('mouseleave',()=>setAxis(null));
+});
+
+// light one axis (from legend hover OR hovering the axis in 3D); dim the other two
+let axisHi=null;
+function setAxis(key){
+  if(axisHi===key)return;
+  axisHi=key;
+  const on=!!key;
+  Object.entries(AXES).forEach(([k,a])=>{
+    const me=k===key, front=on&&me;
+    a.bar.material.transparent=true;a.cone.material.transparent=true;
+    a.bar.material.opacity=on?(me?1:.13):1;
+    a.cone.material.opacity=on?(me?1:.13):1;
+    a.bar.scale.set(front?3.4:1,1,front?3.4:1);
+    a.cone.scale.set(front?2:1,front?1.5:1,front?2:1);
+    [a.bar,a.cone].forEach(m=>{m.material.depthTest=!front;m.renderOrder=front?1200:0;}); // lit axis to the front
+    if(a.head){
+      a.head.style.opacity=on?(me?1:.22):'';
+      a.head.style.transform=front?'translate(-50%,-50%) scale(1.16)':'';
+      a.head.style.fontWeight=front?'800':'700';
+      a.head.style.background=front?'#fff':'';                       // opaque white emphasis
+      a.head.style.boxShadow=front?'0 3px 14px rgba(0,0,0,.16)':'';
+    }
+  });
+  Object.entries(legendRows).forEach(([k,el])=>el.classList.toggle('lit',on&&k===key));  // light the legend row too
+}
+
+// hover binding
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(),tip=document.getElementById('tip');
+let hoverPurl=null;
+function bringFront(w,on){
+  // draw over everything else when selected
+  [w.img,w.frame].forEach(m=>{m.material.depthTest=!on;m.renderOrder=on?1000:0;});
+}
+function setHover(purl){
+  if(hoverPurl===purl)return;
+  if(hoverPurl){const w=byPurl[hoverPurl];w.frame.material.color.set(0xffffff);w.grp.scale.setScalar(1);bringFront(w,false);w.fragEl.classList.remove('lit');}
+  hoverPurl=purl;
+  if(hoverPurl){const w=byPurl[hoverPurl];w.frame.material.color.set(w.col);w.grp.scale.setScalar(1.16);bringFront(w,true);w.fragEl.classList.add('lit');
+    tip.innerHTML=`love ${w.w[0].toFixed(2)} · society ${w.w[1].toFixed(2)} · body ${w.w[2].toFixed(2)}`;tip.classList.add('show');}
+  else tip.classList.remove('show');
+}
+renderer.domElement.addEventListener('pointermove',e=>{
+  pointer.x=(e.clientX/innerWidth)*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(pointer,camera);
+  const cardHit=ray.intersectObjects(cards)[0];
+  if(cardHit){
+    setHover(cardHit.object.userData.purl);setAxis(null);
+    tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';
+  }else{
+    setHover(null);
+    const axHit=ray.intersectObjects(axisMeshes,false)[0];
+    setAxis(axHit?axHit.object.userData.axisKey:null);
+  }
+});
+renderer.domElement.addEventListener('pointerleave',()=>{setHover(null);setAxis(null);});
+
+// hovering the work name in the intro lights its card on the right
+document.querySelectorAll('.intro .work').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{setHover(el.dataset.purl);
+    const r=el.getBoundingClientRect();tip.style.left=(r.left+r.width/2)+'px';tip.style.top=r.top+'px';});
+  el.addEventListener('mouseleave',()=>setHover(null));
+});
+
+function project(v){const p=v.clone().project(camera);return{x:(p.x*.5+.5)*innerWidth,y:(-p.y*.5+.5)*innerHeight,z:p.z};}
+
+const _below=new THREE.Vector3();
+function layoutFrags(){
+  const placed=[];
+  const order=WORKS.slice().sort((a,b)=>a.grp.position.distanceTo(camera.position)-b.grp.position.distanceTo(camera.position)); // near first
+  order.forEach(w=>{
+    _below.copy(w.grp.position);_below.y-=1.15;            // sit just under the card
+    const s=project(_below),el=w.fragEl;
+    if(s.z>1){el.style.opacity=0;return;}                  // behind camera
+    const dist=w.grp.position.distanceTo(camera.position);
+    let op=Math.max(.18,Math.min(1,1.65-dist/24));
+    let y=s.y;
+    for(const p of placed){ if(Math.abs(p.x-s.x)<200 && Math.abs(p.y-y)<44){ y=p.y+46; } }
+    placed.push({x:s.x,y});
+    el.style.left=s.x+'px';el.style.top=y+'px';
+    el.style.opacity=(hoverPurl===w.purl)?1:op;
+    el.style.zIndex=(hoverPurl===w.purl)?7:5;
+  });
+}
+
+// place an axis label at its tip — or, if the tip is off-screen, slide it inward along
+// the axis to the outermost point that is still visible (label sits beside the axis)
+const M=80;
+function placeHead(h){
+  const dir=h.pos.clone().normalize(), tipLen=h.pos.length();
+  let put=null;
+  for(let s=tipLen;s>=1;s-=0.5){
+    const p=project(dir.clone().multiplyScalar(s));
+    if(p.z<1 && p.x>M && p.x<innerWidth-M && p.y>M && p.y<innerHeight-M){put=p;break;}
+  }
+  if(!put){const p=project(h.pos);
+    put={x:Math.max(M,Math.min(innerWidth-M,p.x)),y:Math.max(M,Math.min(innerHeight-M,p.y))};}
+  h.el.style.left=put.x+'px';h.el.style.top=put.y+'px';
+}
+function tick(){
+  controls.update();
+  WORKS.forEach(w=>w.grp.quaternion.copy(camera.quaternion));   // billboard cards
+  renderer.render(scene,camera);
+  heads.forEach(placeHead);
+  layoutFrags();
+  requestAnimationFrame(tick);
+}
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);frameScene();camera.updateProjectionMatrix();});
+frameScene();camera.updateProjectionMatrix();
+tick();
+</script>
+</body>
+</html>
