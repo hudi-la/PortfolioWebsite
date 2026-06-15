@@ -56,9 +56,9 @@
   --f:'MG','Helvetica Neue',Arial,sans-serif;
   --page-pad:2.2rem;     /* minimum left/right gutter on narrow screens */
   --body-font:1rem;      /* unified body font size (matches workshop body) */
-  --content-max:960px;   /* max width for text AND images — they stay aligned */
-  /* centers content at --content-max, never letting the gutter drop below --page-pad */
-  --gutter:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
+  --content-max:960px;   /* (kept for reference; full-width mode below ignores it) */
+  /* full-width: edge padding only, content spans the whole viewport */
+  --gutter:var(--page-pad);
 }
 html,body{
   width:100%;min-height:100vh;
