@@ -13,8 +13,8 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{ --g:#2adf51; --f:'MG','Helvetica Neue',Arial,sans-serif;
-  --page-pad:2.2rem; --content-max:960px;
-  --gutter:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
+  --page-pad:2.2rem;
+  --gutter:var(--page-pad);          /* full-width: edge padding only, no centred column */
   --topbar-h:3.55rem; }
 html,body{height:100%;background:#fff;color:#111;font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;}
 #scene{position:fixed;inset:0;z-index:0;}
