@@ -12,13 +12,16 @@
   font-weight:100 900;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{ --g:#2adf51; --f:'MG','Helvetica Neue',Arial,sans-serif; }
+:root{ --g:#2adf51; --f:'MG','Helvetica Neue',Arial,sans-serif;
+  --page-pad:2.2rem; --content-max:960px;
+  --gutter:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
+  --topbar-h:3.55rem; }
 html,body{height:100%;background:#fff;color:#111;font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;}
 #scene{position:fixed;inset:0;z-index:0;}
 canvas{display:block}
 
 /* the opening — unified type; the two parts (intro / the three concerns) sit apart with a wide gap */
-.intro{position:fixed;z-index:6;top:clamp(1.4rem,3vw,2.4rem);left:clamp(1.4rem,3vw,2.4rem);
+.intro{position:fixed;z-index:6;top:calc(var(--topbar-h) + 1.8rem);left:var(--gutter);
   max-width:330px;pointer-events:none;}
 .intro .lead{font-size:.92rem;line-height:1.52;color:rgba(0,0,0,.82)}
 .intro .lead + .lead{margin-top:1.1rem}
@@ -62,13 +65,26 @@ canvas{display:block}
   opacity:0;transition:opacity .15s;white-space:nowrap;text-align:center}
 #tip.show{opacity:1}
 .hint{position:fixed;z-index:6;right:1.4rem;bottom:1.2rem;font-size:.72rem;color:rgba(0,0,0,.4);pointer-events:none}
-.tag{position:fixed;z-index:6;right:1.4rem;top:1rem;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.3);pointer-events:none}
-.view-switch{position:fixed;z-index:8;top:1rem;left:50%;transform:translateX(-50%);
-  display:flex;gap:.15rem;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.1);
-  border-radius:100px;padding:.2rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.view-switch a{font-size:.8rem;font-weight:600;padding:.32rem .85rem;border-radius:100px;color:rgba(0,0,0,.55);cursor:pointer;transition:color .15s}
-.view-switch a.active{background:#111;color:#fff}
-.view-switch a:not(.active):hover{color:#111}
+/* top bar — identical to the homepage */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:baseline;justify-content:space-between;gap:2rem;
+  padding:1.05rem 0;
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+  padding-top:max(1.05rem,env(safe-area-inset-top));
+  background:#fff;border-bottom:1px solid rgba(0,0,0,.08);}
+.brand{font-size:1.02rem;font-weight:700;color:var(--g);cursor:pointer;letter-spacing:-.01em;white-space:nowrap;line-height:1;}
+.brand:hover{opacity:.8}
+.nav-top{display:flex;flex-direction:row;gap:1.9rem;align-items:baseline;}
+.nav-top a{font-size:.9rem;font-weight:600;color:var(--g);cursor:pointer;transition:opacity .15s;white-space:nowrap;line-height:1;}
+.nav-top a:hover{opacity:.55}
+.nav-top a.active{text-decoration:underline;text-underline-offset:4px}
+/* Reading ⇆ Map switch — same look/position as the homepage (below the bar, right) */
+.view-switch{position:fixed;z-index:101;top:calc(var(--topbar-h) + 1.3rem);right:var(--gutter);
+  display:flex;gap:.15rem}
+.view-switch a,.view-switch span{font-size:.82rem;font-weight:600;padding:.32rem .8rem;border-radius:100px;color:rgba(0,0,0,.5);cursor:pointer;transition:color .15s,background .15s;white-space:nowrap}
+.view-switch .active{background:var(--g);color:#fff}
+.view-switch a:not(.active):hover{color:var(--g)}
 </style>
 <script type="importmap">
 { "imports": {
@@ -78,6 +94,16 @@ canvas{display:block}
 </script>
 </head>
 <body>
+<header id="topbar">
+  <a class="brand" href="/">Hu Di's Portfolio</a>
+  <nav class="nav-top">
+    <a href="/">Home</a>
+    <a href="/#/works">Selected Works</a>
+    <a href="/#/workshop">Workshops</a>
+    <a href="/#/information">About</a>
+  </nav>
+</header>
+
 <div id="scene"></div>
 
 <div class="intro">
@@ -98,7 +124,7 @@ canvas{display:block}
 </div>
 
 <div id="tip"></div>
-<div class="view-switch"><a href="/">Reading</a><a class="active">Map</a></div>
+<div class="view-switch"><a href="/">Reading</a><span class="active">Map</span></div>
 <div class="hint">drag to rotate · scroll to zoom · click a work to open it</div>
 
 <script type="module">
