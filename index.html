@@ -128,6 +128,11 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 /* ── HOMEPAGE ESSAY (staggered rhythm) ── */
 #home{width:100%;background:#fff;}
+/* Reading ⇆ Map view switch (homepage only) */
+.home-switch{display:flex;justify-content:flex-end;gap:.15rem;padding:1.3rem var(--gutter) 0}
+.home-switch a,.home-switch span{font-size:.82rem;font-weight:600;padding:.32rem .8rem;border-radius:100px;color:rgba(0,0,0,.5);cursor:pointer;transition:color .15s,background .15s;white-space:nowrap}
+.home-switch .active{background:var(--g);color:#fff}
+.home-switch a:not(.active):hover{color:var(--g)}
 .essay-wrap{
   width:100%;
   padding:3.2rem var(--gutter) 5.5rem;
@@ -758,6 +763,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
   <!-- Homepage essay -->
   <div id="home">
+    <div class="home-switch"><span class="active">Reading</span><a href="/map-3d-9f2a7c.html">Map ↗</a></div>
     <div class="essay-wrap" id="essay-wrap"></div>
   </div>
 

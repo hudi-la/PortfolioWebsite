@@ -63,6 +63,12 @@ canvas{display:block}
 #tip.show{opacity:1}
 .hint{position:fixed;z-index:6;right:1.4rem;bottom:1.2rem;font-size:.72rem;color:rgba(0,0,0,.4);pointer-events:none}
 .tag{position:fixed;z-index:6;right:1.4rem;top:1rem;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.3);pointer-events:none}
+.view-switch{position:fixed;z-index:8;top:1rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.15rem;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.1);
+  border-radius:100px;padding:.2rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.view-switch a{font-size:.8rem;font-weight:600;padding:.32rem .85rem;border-radius:100px;color:rgba(0,0,0,.55);cursor:pointer;transition:color .15s}
+.view-switch a.active{background:#111;color:#fff}
+.view-switch a:not(.active):hover{color:#111}
 </style>
 <script type="importmap">
 { "imports": {
@@ -92,8 +98,8 @@ canvas{display:block}
 </div>
 
 <div id="tip"></div>
-<div class="tag">prototype · essay in 3D concern-space</div>
-<div class="hint">drag to rotate · scroll to zoom</div>
+<div class="view-switch"><a href="/">Reading</a><a class="active">Map</a></div>
+<div class="hint">drag to rotate · scroll to zoom · click a work to open it</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -221,6 +227,7 @@ WORKS.forEach(w=>{
   f.className='frag '+dom;f.innerHTML=w.frag;
   f.addEventListener('mouseenter',()=>setHover(w.purl));
   f.addEventListener('mouseleave',()=>setHover(null));
+  f.addEventListener('click',()=>{location.href='/#/'+w.purl;});   // → project page
   document.body.appendChild(f);w.fragEl=f;
 });
 
@@ -289,20 +296,34 @@ renderer.domElement.addEventListener('pointermove',e=>{
   const cardHit=ray.intersectObjects(cards)[0];
   if(cardHit){
     setHover(cardHit.object.userData.purl);setAxis(null);
-    tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';
+    renderer.domElement.style.cursor='pointer';
   }else{
     setHover(null);
     const axHit=ray.intersectObjects(axisMeshes,false)[0];
     setAxis(axHit?axHit.object.userData.axisKey:null);
+    renderer.domElement.style.cursor='';
   }
 });
 renderer.domElement.addEventListener('pointerleave',()=>{setHover(null);setAxis(null);});
+
+// click a card (not a drag) → its project page
+let _down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{_down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!_down)return;const moved=Math.hypot(e.clientX-_down[0],e.clientY-_down[1]);_down=null;
+  if(moved>6)return;                                   // it was a rotate-drag, ignore
+  pointer.x=(e.clientX/innerWidth)*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(pointer,camera);
+  const hit=ray.intersectObjects(cards)[0];
+  if(hit) location.href='/#/'+hit.object.userData.purl;
+});
 
 // hovering the work name in the intro lights its card on the right
 document.querySelectorAll('.intro .work').forEach(el=>{
   el.addEventListener('mouseenter',()=>{setHover(el.dataset.purl);
     const r=el.getBoundingClientRect();tip.style.left=(r.left+r.width/2)+'px';tip.style.top=r.top+'px';});
   el.addEventListener('mouseleave',()=>setHover(null));
+  el.addEventListener('click',()=>{location.href='/#/'+el.dataset.purl;});   // → project page
 });
 
 function project(v){const p=v.clone().project(camera);return{x:(p.x*.5+.5)*innerWidth,y:(-p.y*.5+.5)*innerHeight,z:p.z};}
