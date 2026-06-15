@@ -281,9 +281,7 @@ function setHover(purl){
   if(hoverPurl===purl)return;
   if(hoverPurl){const w=byPurl[hoverPurl];w.frame.material.color.set(0xffffff);w.grp.scale.setScalar(1);bringFront(w,false);w.fragEl.classList.remove('lit');}
   hoverPurl=purl;
-  if(hoverPurl){const w=byPurl[hoverPurl];w.frame.material.color.set(w.col);w.grp.scale.setScalar(1.16);bringFront(w,true);w.fragEl.classList.add('lit');
-    tip.innerHTML=`love ${w.w[0].toFixed(2)} · society ${w.w[1].toFixed(2)} · body ${w.w[2].toFixed(2)}`;tip.classList.add('show');}
-  else tip.classList.remove('show');
+  if(hoverPurl){const w=byPurl[hoverPurl];w.frame.material.color.set(w.col);w.grp.scale.setScalar(1.16);bringFront(w,true);w.fragEl.classList.add('lit');}
 }
 renderer.domElement.addEventListener('pointermove',e=>{
   pointer.x=(e.clientX/innerWidth)*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;
