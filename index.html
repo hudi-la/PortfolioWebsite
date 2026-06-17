@@ -56,9 +56,11 @@
   --f:'MG','Helvetica Neue',Arial,sans-serif;
   --page-pad:2.2rem;     /* minimum left/right gutter on narrow screens */
   --body-font:1rem;      /* unified body font size (matches workshop body) */
-  --content-max:960px;   /* max width for text AND images — they stay aligned */
-  /* centers content at --content-max, never letting the gutter drop below --page-pad */
-  --gutter:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
+  --content-max:960px;   /* used only by --gutter-read (the reading pages) */
+  /* default = full-width: edge padding only (topbar, Home, Selected Works, project pages) */
+  --gutter:var(--page-pad);
+  /* reading pages (Workshop / About): keep a centred column with side margins */
+  --gutter-read:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
 }
 html,body{
   width:100%;min-height:100vh;
@@ -259,8 +261,10 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .g-overlay-year{font-size:.65rem;opacity:.78;display:block;margin-top:.12rem}
 
 /* ── PROJECT PAGE ── */
+/* full-width container so the work-list index lines up with the one on Selected Works… */
 #proj-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
-.proj-main{flex:1 1 auto;min-width:0;}
+/* …but the body column is capped to the reading width (same as Workshop / About) */
+.proj-main{flex:1 1 auto;min-width:0;max-width:var(--content-max);}
 .proj-header{
   padding:0;
   border-bottom:1px solid rgba(0,0,0,.09);
@@ -352,10 +356,10 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 /* ── INFO/WORKSHOP PAGE ── */
 #info-view{display:none;width:100%}
-.info-header{padding:2.2rem var(--gutter) 0;border-bottom:1px solid rgba(0,0,0,.09);margin-bottom:2rem}
+.info-header{padding:2.2rem var(--gutter-read) 0;border-bottom:1px solid rgba(0,0,0,.09);margin-bottom:2rem}
 .info-title{font-size:1.5rem;font-weight:400;color:var(--g);line-height:1.25;letter-spacing:-.01em;padding-bottom:1.5rem}
 .info-body{
-  padding:0 var(--gutter) 5rem;
+  padding:0 var(--gutter-read) 5rem;
 }
 .info-body .text-para,.info-body .block-text{font-size:.9rem;line-height:1.8;color:rgba(0,0,0,.76);margin-bottom:.85em}
 .info-body .block-img{margin-bottom:1.4rem}
