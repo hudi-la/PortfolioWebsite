@@ -17,7 +17,7 @@
   --gutter:var(--page-pad);          /* full-width: edge padding only, no centred column */
   --topbar-h:3.55rem; }
 html,body{height:100%;background:#fff;color:#111;font-family:var(--f);-webkit-font-smoothing:antialiased;overflow:hidden;}
-#scene{position:fixed;inset:0;z-index:0;}
+#scene{position:fixed;inset:0;z-index:1;}   /* canvas sits ABOVE un-lit fragment text */
 canvas{display:block}
 
 /* the opening — unified type; the two parts (intro / the three concerns) sit apart with a wide gap */
@@ -49,7 +49,7 @@ canvas{display:block}
 .legend .row[data-concern="c3"].lit{background:rgba(255,138,61,.15)}
 
 /* each work's essay sentence — floats on its image, re-flows as the axes rotate */
-.frag{position:fixed;z-index:5;width:202px;transform:translate(-50%,0);pointer-events:auto;cursor:pointer;
+.frag{position:fixed;z-index:0;width:202px;transform:translate(-50%,0);pointer-events:auto;cursor:pointer;
   text-align:center;font-size:.82rem;line-height:1.38;font-weight:500;color:rgba(0,0,0,.8);
   text-shadow:0 0 4px #fff,0 0 6px #fff,0 0 11px #fff;transition:opacity .12s,color .15s;}
 .frag b{font-weight:700;transition:color .15s}
@@ -370,7 +370,7 @@ function layoutFrags(){
     placed.push({x:s.x,y});
     el.style.left=s.x+'px';el.style.top=y+'px';
     el.style.opacity=(hoverPurl===w.purl)?1:op;
-    el.style.zIndex=(hoverPurl===w.purl)?7:5;
+    el.style.zIndex=(hoverPurl===w.purl)?7:0;   /* lit → front (above canvas); else behind canvas */
   });
 }
 
