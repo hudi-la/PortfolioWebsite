@@ -356,6 +356,7 @@ document.querySelectorAll('.intro .work').forEach(el=>{
 function project(v){const p=v.clone().project(camera);return{x:(p.x*.5+.5)*innerWidth,y:(-p.y*.5+.5)*innerHeight,z:p.z};}
 
 const _below=new THREE.Vector3();
+const _occRay=new THREE.Raycaster(), _cdir=new THREE.Vector3();
 function layoutFrags(){
   const placed=[];
   const order=WORKS.slice().sort((a,b)=>a.grp.position.distanceTo(camera.position)-b.grp.position.distanceTo(camera.position)); // near first
@@ -369,8 +370,15 @@ function layoutFrags(){
     for(const p of placed){ if(Math.abs(p.x-s.x)<200 && Math.abs(p.y-y)<44){ y=p.y+46; } }
     placed.push({x:s.x,y});
     el.style.left=s.x+'px';el.style.top=y+'px';
-    el.style.opacity=(hoverPurl===w.purl)?1:op;
-    el.style.zIndex=(hoverPurl===w.purl)?7:0;   /* lit → front (above canvas); else behind canvas */
+    const lit=(hoverPurl===w.purl);
+    // share the image's layer: if this card is hidden behind another card, its text drops
+    // behind the canvas too; if the card is the front-most one, its text rises above it.
+    _cdir.subVectors(w.grp.position,camera.position).normalize();
+    _occRay.set(camera.position,_cdir);
+    const hit=_occRay.intersectObjects(cards,false)[0];
+    const visible=!hit||hit.object.userData.purl===w.purl;
+    el.style.opacity=lit?1:op;
+    el.style.zIndex=lit?7:(visible?4:0);
   });
 }
 
