@@ -355,30 +355,40 @@ document.querySelectorAll('.intro .work').forEach(el=>{
 
 function project(v){const p=v.clone().project(camera);return{x:(p.x*.5+.5)*innerWidth,y:(-p.y*.5+.5)*innerHeight,z:p.z};}
 
-const _below=new THREE.Vector3();
-const _occRay=new THREE.Raycaster(), _cdir=new THREE.Vector3();
+const _below=new THREE.Vector3(), _v=new THREE.Vector3(), _up=new THREE.Vector3();
 function layoutFrags(){
+  // pass 1 — project each card: screen centre, screen radius, camera distance
+  _up.setFromMatrixColumn(camera.matrixWorld,1);           // camera up vector
+  WORKS.forEach(w=>{
+    const c=project(w.grp.position);
+    w._cx=c.x; w._cy=c.y; w._behind=(c.z>1);
+    const e=project(_v.copy(w.grp.position).addScaledVector(_up,0.9));
+    w._r=Math.max(24,Math.hypot(e.x-c.x,e.y-c.y));         // ~half card height in px
+    w._dist=w.grp.position.distanceTo(camera.position);
+  });
+  // pass 2 — a card is "occluded" if a NEARER card overlaps it on screen → its text drops
+  // behind the canvas (same layer as its image); otherwise the text rises above the canvas.
   const placed=[];
-  const order=WORKS.slice().sort((a,b)=>a.grp.position.distanceTo(camera.position)-b.grp.position.distanceTo(camera.position)); // near first
-  order.forEach(w=>{
-    _below.copy(w.grp.position);_below.y-=1.15;            // sit just under the card
-    const s=project(_below),el=w.fragEl;
-    if(s.z>1){el.style.opacity=0;return;}                  // behind camera
-    const dist=w.grp.position.distanceTo(camera.position);
-    let op=Math.max(.18,Math.min(1,1.65-dist/24));
+  WORKS.slice().sort((a,b)=>a._dist-b._dist).forEach(w=>{
+    const el=w.fragEl;
+    if(w._behind){el.style.opacity=0;return;}
+    let occ=false;
+    for(const c of WORKS){
+      if(c===w||c._behind) continue;
+      if(c._dist < w._dist-0.15 &&
+         Math.abs(c._cx-w._cx) < (c._r+w._r)*0.72 &&
+         Math.abs(c._cy-w._cy) < (c._r+w._r)*0.72){ occ=true; break; }
+    }
+    _below.copy(w.grp.position);_below.y-=1.15;             // text sits just under the card
+    const s=project(_below);
+    let op=Math.max(.18,Math.min(1,1.65-w._dist/24));
     let y=s.y;
     for(const p of placed){ if(Math.abs(p.x-s.x)<200 && Math.abs(p.y-y)<44){ y=p.y+46; } }
     placed.push({x:s.x,y});
-    el.style.left=s.x+'px';el.style.top=y+'px';
     const lit=(hoverPurl===w.purl);
-    // share the image's layer: if this card is hidden behind another card, its text drops
-    // behind the canvas too; if the card is the front-most one, its text rises above it.
-    _cdir.subVectors(w.grp.position,camera.position).normalize();
-    _occRay.set(camera.position,_cdir);
-    const hit=_occRay.intersectObjects(cards,false)[0];
-    const visible=!hit||hit.object.userData.purl===w.purl;
-    el.style.opacity=lit?1:op;
-    el.style.zIndex=lit?7:(visible?4:0);
+    el.style.left=s.x+'px';el.style.top=y+'px';
+    el.style.opacity=lit?1:(occ?op*0.65:op);
+    el.style.zIndex=lit?7:(occ?0:4);
   });
 }
 
