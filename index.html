@@ -301,6 +301,27 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   max-height:calc(100vh - 200px);
   height:auto;
 }
+/* magnifier / loupe: hover or drag to read the strip on the nose */
+.block-loupe{position:relative;cursor:crosshair;touch-action:none;overflow:hidden;margin-bottom:.45rem;}
+/* tiled: portraits in one group butt together with no gap */
+.block-loupe--tiled{margin-bottom:0;}
+.block-loupe img{width:100%;height:auto;display:block;background:#f0f0f0;user-select:none;-webkit-user-drag:none;}
+.loupe-lens{
+  position:absolute;width:240px;height:240px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 28px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.18);
+  background-repeat:no-repeat;pointer-events:none;
+  opacity:0;transition:opacity .12s ease;z-index:6;
+}
+.block-loupe.loupe-active .loupe-lens{opacity:1;}
+.loupe-hint{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:#fff;background:rgba(0,0,0,.5);padding:6px 14px;border-radius:22px;
+  pointer-events:none;transition:opacity .3s ease;white-space:nowrap;
+}
+.block-loupe.loupe-active .loupe-hint{opacity:0;}
+@media (max-width:640px){.loupe-lens{width:170px;height:170px;}}
 .block-grid{
   display:grid;
   gap:.45rem;
@@ -1072,35 +1093,45 @@ The piece began in burnout — a collapse of the will to perform — and with a 
 const PAGE_TOO_ON_THE_NOSE_ = {
   purl:  "too-on-the-nose-",
   title: "Too on the nose",
-  thumb: "images/too-on-the-nose-/A1474032715057464584941711808583_IMG_2987.JPG",
+  thumb: "images/too-on-the-nose-/strips/hero.jpg",
   blocks: [
     { type:"title", content:"Too on the nose" },
+    { type:"loupe", url:"images/too-on-the-nose-/strips/hero.jpg", w:2600, h:1733, mag:0.6, strip:"Too On the Nose", hint:"Move the magnifier over the nose" },
+    { type:"caption", content:"Self-portrait — the work's title, worn on the nose and legible only under the lens." },
+    { type:"info", content:"November 2023  ·  California Institute of the Arts, Valencia  ·  Performance for camera, photography, installation" },
+    { type:"text", content:`A table in a dim room holds clusters of small photographs; to see them clearly, visitors lean in with a magnifier. Each is a blurred self-portrait of the artist, the face almost dissolving, with one thing held in focus: a narrow paper strip across the nose.
+
+The strips carry flat, first-person statements, deadpan and declarative. Some stand alone and contradict one another: I am a digital generated person. I have no feeling. Love me. Hate me. There is no me. Others run as short sequences that build a claim and then pull the floor from under it — I have a mother. I have met my mother. I am going to be a mother. Or not. Others still run like deadpan logic that circles from the self out to capital and back, collapsing the human into the animal along the way: a human. Human need money. Capitalism. an ape. Apes need money. Read one after another, they sound like a self being assembled and unmade in the same breath — the wish to be wanted, the dare to be despised, the numbness, lineage and the question of passing it on, the mock-logic that carries a private face all the way to the market — and under all of it, the suspicion that the face in focus belongs to no one, or to something generated. The portrait stays soft; only the claim on the nose is sharp.
+
+What looks like a self-portrait becomes a question about whether there is a self to portray at all — identity as a stack of demands and disavowals pinned to a face, as open to performance, or to generation, as anything else.` },
     { type:"image", url:"images/too-on-the-nose-/U1474053190666685241438362294343_IMG_3026_1.jpg", thumb:"images/too-on-the-nose-/U1474053190666685241438362294343_IMG_3026_1.jpg", w:5839, h:3893 },
     { type:"caption", content:"From the doorway, a single lit table waits in the dark; a critique note hangs nearby." },
-    { type:"info", content:"November 2023  ·  California Institute of the Arts, Valencia  ·  Performance for camera, photography, installation" },
-    { type:"text", content:`A table in a dim room holds clusters of photographs, arranged in groups. To see them clearly, visitors must use a magnifier.
-
-Through the lens, a small strip of paper becomes visible in every image: adhered to the nose of the figure or object photographed. The text on each strip reads like an obvious fact—something too self-evident to need saying. But read in sequence, the obvious statements begin to accumulate strangely. What seemed beyond question starts to feel worth questioning.` },
     { type:"image", url:"images/too-on-the-nose-/T1474037251702128120479159834695_IMG_3000_1.jpg", thumb:"images/too-on-the-nose-/T1474037251702128120479159834695_IMG_3000_1.jpg", w:6000, h:4000 },
-    { type:"caption", content:"Projector, magnifier lamp, and grids of small prints share one table." },
+    { type:"caption", content:"In the gallery: projector, magnifier lamp, and grids of the small prints share one table." },
     { type:"image", url:"images/too-on-the-nose-/V1474061562684589606370944112711_IMG_3001_1.jpg", thumb:"images/too-on-the-nose-/V1474061562684589606370944112711_IMG_3001_1.jpg", w:6000, h:4000 },
     { type:"caption", content:"The lamp's lens hovers over two clusters of the same repeated portrait." },
     { type:"image", url:"images/too-on-the-nose-/A1474032715057464584941711808583_IMG_2987.JPG", thumb:"images/too-on-the-nose-/A1474032715057464584941711808583_IMG_2987.JPG", w:6000, h:4000 },
-    { type:"caption", content:"Low and close, the magnifier ring rests above rows of faces." },
+    { type:"caption", content:"The magnifier ring rests low over rows of the repeated face." },
     { type:"image", url:"images/too-on-the-nose-/B1474033298620213356743377180743_IMG_2963.JPG", thumb:"images/too-on-the-nose-/B1474033298620213356743377180743_IMG_2963.JPG", w:6000, h:4000 },
     { type:"caption", content:"Through the lens, a paper strip on the nose comes into focus." },
-    { type:"text", content:`“You won’t want your piece to be too on the nose.”  —  Professor’s critique note` },
-    { type:"text", content:`So I decided to make a joke.
-
-The piece was meant as a casual bit of fun — a playful jab at the norms of academic critique. But funny things happen in the special context of the academy.
-
-When I showed it in the MFA group show, the professors were unimpressed: "This is exactly what I meant — it is TOO on the nose." And in a way I agree with them; its overtness does cost the piece some of its conceptual charm.
-
-With the student body, though, it was a hit. For months afterward "too on the nose" circulated as a meme among students, and many reached out to say they loved the work.
-
-What intrigues me most is that, as a professional, I fully understand the professors' position — I can feel exactly the drawback they name. The fear of not being understood runs through the whole process of making art. I had grown so fixated on being understood that the worry began to crowd out the purity of my own inquiry, placing an imagined audience above the authentic self. That was the thing I needed to adjust.
-
-What the piece reignited, unexpectedly, was the argument about "norms" itself — contrasting views from my peers folding back on one another like a palindrome. I read it as a collective projection: a shift in shared awareness surfacing through individual positions, the contemporary impulse to break free.` },
+    { type:"text", content:`Fourteen self-portraits carry the strips. Move the magnifier across each nose to read what it says.` },
+    { type:"heading", content:"The self" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/01.jpg", w:2600, h:1733, mag:0.6, strip:"I am a digital generated person" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/02.jpg", w:2600, h:1733, mag:0.6, strip:"I have no feeling" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/03.jpg", w:2600, h:1733, mag:0.6, strip:"Love me" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/04.jpg", w:2600, h:1733, mag:0.6, strip:"Hate me" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/05.jpg", w:2600, h:1733, mag:0.6, strip:"There is no me." },
+    { type:"heading", content:"The mother" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/06.jpg", w:2600, h:1733, mag:0.6, strip:"I have a mother." },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/07.jpg", w:2600, h:1733, mag:0.6, strip:"I have met my mother." },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/08.jpg", w:2600, h:1733, mag:0.6, strip:"I am going to be a mother." },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/09.jpg", w:2600, h:1733, mag:0.6, strip:"Or not." },
+    { type:"heading", content:"The market" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/10.jpg", w:2600, h:1733, mag:0.6, strip:"a human." },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/11.jpg", w:2600, h:1733, mag:0.6, strip:"Human need money" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/12.jpg", w:2600, h:1733, mag:0.6, strip:"Capitalism" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/13.jpg", w:2600, h:1733, mag:0.6, strip:"an ape" },
+    { type:"loupe", tile:true, url:"images/too-on-the-nose-/strips/14.jpg", w:2600, h:1733, mag:0.6, strip:"Apes need money" },
   ]
 };
 
@@ -1742,6 +1773,51 @@ function renderBlocks(blocks, container) {
       registerLb(img, b.url);
       div.appendChild(img);
       container.appendChild(div);
+    } else if (b.type === 'loupe') {
+      const div = document.createElement('div');
+      div.className = 'block-loupe' + (b.tile ? ' block-loupe--tiled' : '');
+      const img = document.createElement('img');
+      img.src = b.url;
+      img.alt = b.strip || b.name || '';
+      img.loading = 'lazy';
+      img.draggable = false;
+      const lens = document.createElement('div');
+      lens.className = 'loupe-lens';
+      lens.style.backgroundImage = `url("${b.url}")`;
+      div.appendChild(img);
+      div.appendChild(lens);
+      // hint pill only where explicitly requested (e.g. the hero) — tiled
+      // portraits stay clean so the cluster reads as one continuous block
+      if (b.hint) {
+        const hint = document.createElement('div');
+        hint.className = 'loupe-hint';
+        hint.textContent = b.hint;
+        div.appendChild(hint);
+      }
+      container.appendChild(div);
+      // native display scale for the lens: fraction of the image's real pixels
+      // shown inside the loupe (bigger = more magnification). Tune per set.
+      const nativeScale = b.mag || 0.5;
+      const move = (e) => {
+        const r = img.getBoundingClientRect();
+        const px = (e.clientX != null ? e.clientX : (e.touches && e.touches[0].clientX)) - r.left;
+        const py = (e.clientY != null ? e.clientY : (e.touches && e.touches[0].clientY)) - r.top;
+        if (px < 0 || py < 0 || px > r.width || py > r.height) { div.classList.remove('loupe-active'); return; }
+        div.classList.add('loupe-active');
+        const lw = lens.offsetWidth, lh = lens.offsetHeight;
+        const fx = px / r.width, fy = py / r.height;
+        // fall back to a display-relative zoom if real dimensions are unknown
+        const bgW = (b.w ? b.w : r.width * 3) * nativeScale;
+        const bgH = (b.h ? b.h : r.height * 3) * nativeScale;
+        lens.style.backgroundSize = bgW + 'px ' + bgH + 'px';
+        lens.style.left = (px - lw / 2) + 'px';
+        lens.style.top  = (py - lh / 2) + 'px';
+        lens.style.backgroundPosition = (lw / 2 - fx * bgW) + 'px ' + (lh / 2 - fy * bgH) + 'px';
+      };
+      img.addEventListener('pointermove', move);
+      img.addEventListener('pointerdown', move);
+      div.addEventListener('pointerleave', () => div.classList.remove('loupe-active'));
+      div.addEventListener('pointerup', () => div.classList.remove('loupe-active'));
     } else if (b.type === 'grid') {
       const div = document.createElement('div');
       div.className = 'block-grid';
