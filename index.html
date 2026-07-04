@@ -130,11 +130,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 /* ── HOMEPAGE ESSAY (staggered rhythm) ── */
 #home{width:100%;background:#fff;}
-/* Reading ⇆ Map view switch (homepage only) */
-.home-switch{display:flex;justify-content:flex-end;gap:.15rem;padding:1.3rem var(--gutter) 0}
-.home-switch a,.home-switch span{font-size:.82rem;font-weight:600;padding:.32rem .8rem;border-radius:100px;color:rgba(0,0,0,.5);cursor:pointer;transition:color .15s,background .15s;white-space:nowrap}
-.home-switch .active{background:var(--g);color:#fff}
-.home-switch a:not(.active):hover{color:var(--g)}
 .essay-wrap{
   width:100%;
   padding:3.2rem var(--gutter) 5.5rem;
@@ -613,6 +608,48 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 #info-view.info-lead .info-header{display:none}
 #info-view.info-lead .info-body{padding-top:2.4rem}
 
+/* ── WRITING & PRACTICE (reading page: a framing note + in-progress entries) ── */
+.wp-intro{
+  max-width:64ch;
+  font-size:.9rem;line-height:1.8;
+  color:rgba(0,0,0,.55);
+  margin:0 0 2.7rem;
+}
+.wp-entry{max-width:64ch;margin:0 0 3rem}
+.wp-entry:last-child{margin-bottom:0}
+.wp-entry-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.55rem;
+  margin-bottom:1rem;
+}
+.wp-name{
+  font-size:1.18rem;font-weight:600;color:var(--g);
+  letter-spacing:-.01em;line-height:1.25;
+}
+.wp-zh{
+  font-size:.92rem;font-weight:400;color:rgba(0,0,0,.4);
+  letter-spacing:.02em;
+}
+/* the one new device: an honest "live / open" marker for work in progress */
+.wp-status{
+  display:inline-flex;align-items:center;gap:.45em;
+  margin-left:.15rem;
+  font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--g-dim);
+}
+.wp-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0}
+@keyframes wpPulse{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(42,223,81,.4)}
+  50%{opacity:.5;box-shadow:0 0 0 4px rgba(42,223,81,0)}
+}
+@media (prefers-reduced-motion: no-preference){
+  .wp-dot{animation:wpPulse 2.6s ease-in-out infinite}
+}
+.wp-entry .text-para{margin-bottom:.9em}
+.wp-entry .text-para:last-child{margin-bottom:0}
+@media(max-width:900px){
+  .wp-name{font-size:1.1rem}
+}
+
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
   .format-card{grid-template-columns:5rem 1fr}
@@ -788,7 +825,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
   <!-- Homepage essay -->
   <div id="home">
-    <div class="home-switch"><span class="active">Reading</span><a href="/map-3d-9f2a7c.html">Map ↗</a></div>
     <div class="essay-wrap" id="essay-wrap"></div>
   </div>
 
@@ -1459,6 +1495,33 @@ She is a recipient of the Foundation for Contemporary Arts Emergency Grant (2024
   ]
 };
 
+// ─── Writing & Practice ──────────────────────────────────────────────
+// Two ongoing, non-exhibition lines of work — one written, one built.
+// Rendered on the reading page (info-view) via the `note` + `entry` blocks.
+const PAGE_WRITING_PRACTICE = {
+  purl:  "writing-practice",
+  title: "Writing & Practice",
+  blocks: [
+    { type:"title", content:"Writing & Practice" },
+    { type:"note", content:"Two ongoing lines of work — one written, one built — out of the same questions as the art. Both are in progress, and shown here as they stand." },
+
+    { type:"heading", content:"Writing" },
+    { type:"entry",
+      name:"The Persona Commodity",
+      zh:"人格商品论",
+      status:"In progress",
+      body:`An essay on projection, value, and identity in the age of AI. It begins from a puzzle — why the low-income painter is not displaced by AI while the engineer is — and argues that what resists automation was never emotion, creativity, or taste, but the human being as the most efficient vessel for others' projection. Persona becomes the commodity; projection becomes the business model.
+From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a "persona" that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.` },
+
+    { type:"heading", content:"Practice" },
+    { type:"entry",
+      name:"Passage",
+      status:"In progress",
+      body:`In an intellectual world run in English, whether you can take an idea in and get an idea across — whether you are followed, taken seriously, allowed to land a thought — is gatekept by your fluency, and fluency has nothing to do with the quality of a thought. The same idea, worn in a second language, is slowed on the way in and discounted on the way out. Non-native speakers pay an invisible tax in both directions: reading is heavier, listening lags the room, speech comes hesitant, the mind underestimated and, too often, self-silenced. The injustice is precise — it penalizes not your thinking, but the linguistic shell it arrives in.
+Passage is where I begin to answer that. Its north star is not comprehension alone, and not rehearsal — it is equal participation, in both directions: to take ideas in as fully and as fast as anyone, and to let your own move at the speed you think rather than the speed of your English. Reading, listening, speaking, writing — all of it is its instrument. Here, technology is the thing that levels, so that what passes between you and the room is the idea itself, not the accent, not the reading speed.` },
+  ]
+};
+
 // ─── NAV 显示名称（侧边栏和移动端菜单里显示的文字）─────────────────────
 const NAV_NAMES = {
   "the-garden-of-digital-delights": "The Garden of Digital Delights",
@@ -1475,6 +1538,7 @@ const NAV_NAMES = {
   "three-rooms": "Three Rooms",
   "abyss": "Abyss",
   "late-to-the-party": "Late to the Party",
+  "writing-practice": "Writing & Practice",
   "workshop": "Workshops",
   "information": "About"
 };
@@ -1499,10 +1563,11 @@ const CURATIONS = [
   "late-to-the-party",
 ];
 const EXTRAS    = [
+  "writing-practice",
   "workshop",
   "information",
 ];
-const EXTRA_LABELS = {'workshop':'Workshops Provide →','information':'About Artist →'};
+const EXTRA_LABELS = {'writing-practice':'Writing & Practice →','workshop':'Workshops Provide →','information':'About Artist →'};
 
 // ─── 画廊所有页面（WORKS + CURATIONS + 特殊页面，顺序按上方定义）───────
 const PAGES = [
@@ -1520,6 +1585,7 @@ const PAGES = [
   PAGE_THREE_ROOMS,
   PAGE_ABYSS,
   PAGE_LATE_TO_THE_PARTY,
+  PAGE_WRITING_PRACTICE,
   PAGE_WORKSHOP,
   PAGE_INFORMATION,
 ];
@@ -1544,6 +1610,7 @@ const SITE_TITLE = document.title;
 const TOP_NAV = [
   { key:'home',        label:'Home',           hash:'#',       action:() => goHome() },
   { key:'works',       label:'Selected Works', hash:'#/works', action:() => showWorks() },
+  { key:'writing-practice', label:'Writing & Practice', hash:'#/writing-practice', action:() => navigate('writing-practice') },
   { key:'workshop',    label:'Workshops',      hash:'#/workshop',    action:() => navigate('workshop') },
   { key:'information', label:'About',          hash:'#/information', action:() => navigate('information') },
 ];
@@ -1870,6 +1937,43 @@ function renderBlocks(blocks, container) {
       h.className = 'block-heading';
       h.textContent = b.content;
       container.appendChild(h);
+    } else if (b.type === 'note') {
+      const p = document.createElement('p');
+      p.className = 'wp-intro';
+      p.textContent = b.content;
+      container.appendChild(p);
+    } else if (b.type === 'entry') {
+      const wrap = document.createElement('div');
+      wrap.className = 'wp-entry';
+      const head = document.createElement('div');
+      head.className = 'wp-entry-head';
+      const name = document.createElement('span');
+      name.className = 'wp-name';
+      name.textContent = b.name;
+      head.appendChild(name);
+      if (b.zh) {
+        const zh = document.createElement('span');
+        zh.className = 'wp-zh';
+        zh.textContent = b.zh;
+        head.appendChild(zh);
+      }
+      if (b.status) {
+        const st = document.createElement('span');
+        st.className = 'wp-status';
+        const dot = document.createElement('span');
+        dot.className = 'wp-dot';
+        st.appendChild(dot);
+        st.appendChild(document.createTextNode(b.status));
+        head.appendChild(st);
+      }
+      wrap.appendChild(head);
+      (b.body || '').split(/\n+/).filter(p => p.trim()).forEach(para => {
+        const p = document.createElement('p');
+        p.className = 'text-para';
+        p.textContent = para.trim();
+        wrap.appendChild(p);
+      });
+      container.appendChild(wrap);
     } else if (b.type === 'list') {
       const ul = document.createElement('ul');
       ul.className = 'block-list';
