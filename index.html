@@ -610,20 +610,19 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 /* ── WRITING & PRACTICE (reading page: a framing note + in-progress entries) ── */
 .wp-intro{
-  max-width:64ch;
   font-size:.9rem;line-height:1.8;
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
-.wp-entry{max-width:64ch;margin:0 0 3rem}
+.wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
   display:flex;align-items:baseline;flex-wrap:wrap;gap:.55rem;
   margin-bottom:1rem;
 }
 .wp-name{
-  font-size:1.18rem;font-weight:600;color:var(--g);
-  letter-spacing:-.01em;line-height:1.25;
+  font-size:1rem;font-weight:600;color:var(--g);
+  letter-spacing:-.01em;line-height:1.3;
 }
 .wp-zh{
   font-size:.92rem;font-weight:400;color:rgba(0,0,0,.4);
@@ -639,9 +638,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .wp-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0}
 .wp-entry .text-para{margin-bottom:.9em}
 .wp-entry .text-para:last-child{margin-bottom:0}
-@media(max-width:900px){
-  .wp-name{font-size:1.1rem}
-}
 
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
@@ -1496,6 +1492,7 @@ const PAGE_WRITING_PRACTICE = {
   title: "Writing & Practice",
   blocks: [
     { type:"title", content:"Writing & Practice" },
+    { type:"lead", content:"Writing & Practice" },
     { type:"note", content:"Two ongoing lines of work — one written, one built — out of the same questions as the art. Both are in progress, and shown here as they stand." },
 
     { type:"heading", content:"Writing" },
@@ -2233,7 +2230,7 @@ function navigate(purl) {
   if (isExtra) {
     const v = document.getElementById('info-view');
     document.getElementById('info-title').textContent = NAV_NAMES[purl] || page.title;
-    document.getElementById('info-view').classList.toggle('info-lead', purl === 'information' || purl === 'workshop');
+    document.getElementById('info-view').classList.toggle('info-lead', purl === 'information' || purl === 'workshop' || purl === 'writing-practice');
     renderBlocks(page.blocks, document.getElementById('info-body'));
     v.style.display = 'block';
     v.classList.remove('page-enter');
