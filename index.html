@@ -637,13 +637,6 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:var(--g-dim);
 }
 .wp-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0}
-@keyframes wpPulse{
-  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(42,223,81,.4)}
-  50%{opacity:.5;box-shadow:0 0 0 4px rgba(42,223,81,0)}
-}
-@media (prefers-reduced-motion: no-preference){
-  .wp-dot{animation:wpPulse 2.6s ease-in-out infinite}
-}
 .wp-entry .text-para{margin-bottom:.9em}
 .wp-entry .text-para:last-child{margin-bottom:0}
 @media(max-width:900px){
