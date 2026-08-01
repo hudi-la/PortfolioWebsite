@@ -624,6 +624,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   font-size:1rem;font-weight:600;color:var(--g);
   letter-spacing:-.01em;line-height:1.3;
 }
+a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .wp-zh{
   font-size:.92rem;font-weight:400;color:rgba(0,0,0,.4);
   letter-spacing:.02em;
@@ -1504,11 +1505,18 @@ const PAGE_WRITING_PRACTICE = {
 From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a "persona" that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.` },
 
     { type:"heading", content:"Practice" },
+    { type:"text", content:`In an intellectual world run in English, whether you can take an idea in and get an idea across — whether you are followed, taken seriously, allowed to land a thought — is gatekept by your fluency, and fluency has nothing to do with the quality of a thought. The same idea, worn in a second language, is slowed on the way in and discounted on the way out. Non-native speakers pay an invisible tax in both directions: reading is heavier, listening lags the room, speech comes hesitant, the mind underestimated and, too often, self-silenced. The injustice is precise — it penalizes not your thinking, but the linguistic shell it arrives in.
+This is where I begin to answer it — not with comprehension alone, and not rehearsal, but with equal participation in both directions: to take ideas in as fully and as fast as anyone, and to let your own move at the speed you think rather than the speed of your English. Reading, listening, speaking, writing — all of it is the instrument. Two tools carry it now, one for each direction — River for taking ideas in, Lantern for getting them out.` },
     { type:"entry",
-      name:"Passage",
-      status:"In progress",
-      body:`In an intellectual world run in English, whether you can take an idea in and get an idea across — whether you are followed, taken seriously, allowed to land a thought — is gatekept by your fluency, and fluency has nothing to do with the quality of a thought. The same idea, worn in a second language, is slowed on the way in and discounted on the way out. Non-native speakers pay an invisible tax in both directions: reading is heavier, listening lags the room, speech comes hesitant, the mind underestimated and, too often, self-silenced. The injustice is precise — it penalizes not your thinking, but the linguistic shell it arrives in.
-Passage is where I begin to answer that. Its north star is not comprehension alone, and not rehearsal — it is equal participation, in both directions: to take ideas in as fully and as fast as anyone, and to let your own move at the speed you think rather than the speed of your English. Reading, listening, speaking, writing — all of it is its instrument. Here, technology is the thing that levels, so that what passes between you and the room is the idea itself, not the accent, not the reading speed.` },
+      name:"River",
+      href:"https://card-writer.pages.dev",
+      zh:"读书 · reading",
+      status:"In progress" },
+    { type:"entry",
+      name:"Lantern",
+      href:"https://reading-companion.onrender.com/",
+      zh:"写书 · writing",
+      status:"In progress" },
   ]
 };
 
@@ -1937,9 +1945,13 @@ function renderBlocks(blocks, container) {
       wrap.className = 'wp-entry';
       const head = document.createElement('div');
       head.className = 'wp-entry-head';
-      const name = document.createElement('span');
+      const name = document.createElement(b.href ? 'a' : 'span');
       name.className = 'wp-name';
       name.textContent = b.name;
+      if (b.href) {
+        name.href = b.href;
+        if (b.href.startsWith('http')) { name.target = '_blank'; name.rel = 'noopener'; }
+      }
       head.appendChild(name);
       if (b.zh) {
         const zh = document.createElement('span');
