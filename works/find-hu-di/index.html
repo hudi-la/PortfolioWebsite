@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Find Hu Di — Hu Di</title>
+<meta name="description" content="For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue…"/>
+<meta name="author" content="Hu Di"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://hudiworks.com/works/find-hu-di/"/>
+<link rel="icon" href="/images/favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Hu Di"/>
+<meta property="og:title" content="Find Hu Di — Hu Di"/>
+<meta property="og:description" content="For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue…"/>
+<meta property="og:url" content="https://hudiworks.com/works/find-hu-di/"/>
+<meta property="og:image" content="https://hudiworks.com/images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:creator" content="@hudi_la_"/>
+<meta name="twitter:title" content="Find Hu Di — Hu Di"/>
+<meta name="twitter:description" content="For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue…"/>
+<meta name="twitter:image" content="https://hudiworks.com/images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Find Hu Di",
+  "url": "https://hudiworks.com/works/find-hu-di/",
+  "image": "https://hudiworks.com/images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG",
+  "description": "For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue…",
+  "creator": {
+    "@type": "Person",
+    "name": "Hu Di",
+    "url": "https://hudiworks.com/"
+  },
+  "dateCreated": "2024",
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Selected Works",
+    "url": "https://hudiworks.com/#/works"
+  },
+  "mainEntityOfPage": "https://hudiworks.com/works/find-hu-di/"
+}
+</script>
+<style>
+@font-face{
+  font-family:'MG';
+  src:url('https://type.cargo.site/files/CargoMonumentGroteskPlusVariable.woff2') format('woff2');
+  font-weight:100 900;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#2adf51;
+  --g-dim:rgba(42,223,81,0.75);
+  --nav-w:31%;
+  --f:'MG','Helvetica Neue',Arial,sans-serif;
+  --page-pad:2.2rem;     /* minimum left/right gutter on narrow screens */
+  --body-font:1rem;      /* unified body font size (matches workshop body) */
+  --content-max:960px;   /* used only by --gutter-read (the reading pages) */
+  /* default = full-width: edge padding only (topbar, Home, Selected Works, project pages) */
+  --gutter:var(--page-pad);
+  /* reading pages (Workshop / About): keep a centred column with side margins */
+  --gutter-read:max(var(--page-pad), calc((100% - var(--content-max)) / 2));
+}
+html,body{
+  width:100%;min-height:100vh;
+  background:#fff;
+  font-family:var(--f);
+  font-size:1rem;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  color:#111;
+  overflow-x:hidden;
+}
+body.nav-open{overflow:hidden;position:fixed;width:100%}
+a{color:inherit;text-decoration:none;cursor:pointer}
+
+/* ── TOP NAV BAR (horizontal, full-width) ── */
+:root{ --essay-thumb-h:56px; --topbar-h:3.55rem; }
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:baseline;justify-content:space-between;gap:2rem;
+  padding:1.05rem 0;
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+  padding-top:max(1.05rem,env(safe-area-inset-top));
+  background:#fff;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+/* ── WORK-LIST INDEX (vertical; on Selected Works + each project page) ── */
+.work-index{
+  flex:0 0 200px;
+  display:flex;flex-direction:column;
+  position:sticky;top:calc(var(--topbar-h) + 1.4rem);
+  align-self:flex-start;
+}
+.work-index a{
+  font-size:.86rem;color:rgba(0,0,0,.55);
+  line-height:1.45;padding:.2rem 0;
+  transition:color .15s;cursor:pointer;
+}
+.work-index a:hover{color:var(--g)}
+.work-index a.active{color:var(--g);font-weight:700}
+.brand{
+  font-size:1.02rem;font-weight:700;color:var(--g);
+  cursor:pointer;letter-spacing:-.01em;white-space:nowrap;line-height:1;
+}
+.brand:hover{opacity:.8}
+.nav-top{display:flex;flex-direction:row;gap:1.9rem;align-items:baseline;}
+.nav-top a{
+  font-size:.9rem;font-weight:600;color:var(--g);
+  cursor:pointer;transition:opacity .15s;white-space:nowrap;line-height:1;
+}
+.nav-top a:hover{opacity:.55}
+.nav-top a.active{text-decoration:underline;text-underline-offset:4px}
+
+/* Kaleidoscope canvas — parked for now (JS commented out); see note in script */
+#kCanvas{display:none!important}
+
+/* ── MAIN (full-width, top-to-bottom layout) ── */
+#main{
+  width:100%;
+  padding-top:var(--topbar-h);   /* clear the fixed top bar */
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+
+/* ── HOMEPAGE ESSAY (staggered rhythm) ── */
+#home{width:100%;background:#fff;}
+.essay-wrap{
+  width:100%;
+  padding:3.2rem var(--gutter) 5.5rem;
+}
+/* Reduced base line spacing — only lines holding a thumb or an enlarged work
+   title grow, because the tall inline box expands its own line box. That uneven
+   growth is what gives the essay its staggered, "错落有致" rhythm. */
+.essay-para{
+  font-size:var(--body-font);
+  line-height:1.6;
+  color:rgba(0,0,0,.82);
+  margin-bottom:2rem;
+  letter-spacing:-.003em;
+}
+.essay-para:last-child{margin-bottom:0}
+/* section subheads (the three recurring concerns) */
+.essay-head{
+  font-size:1.08rem;
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:-.01em;
+  color:#111;
+  margin:3rem 0 1rem;
+}
+/* highlighted key terms in the opening line — green + bold, hover hook for later */
+.essay-term{
+  font-weight:700;
+  color:var(--g);
+}
+.ework .ethumb{
+  display:inline-block;
+  height:var(--essay-thumb-h);
+  width:auto;
+  vertical-align:middle;
+  margin:0 .42em 0 .3em;
+  border-radius:3px;
+  background:#eee;
+  object-fit:cover;
+  box-shadow:0 2px 12px rgba(0,0,0,.14);
+  transition:opacity .2s,transform .2s;
+}
+/* circular avatar variant (used for the "Hu Di" → About link) — a bit larger than work thumbs */
+.ework .ethumb.eavatar{
+  height:calc(var(--essay-thumb-h) * 1.2);
+  width:calc(var(--essay-thumb-h) * 1.2);   /* square, then clipped to a circle */
+  border-radius:50%;
+  margin:0 .2em 0 .4em;
+}
+/* the work name itself: bold + theme color (same size as body text) */
+.ework .elink,.ework-plain{
+  font-weight:700;
+  color:var(--g);
+}
+.ework .elink{cursor:pointer;}
+.ework .elink:hover{text-decoration:underline;text-underline-offset:3px}
+.ework:hover .ethumb{opacity:.85;transform:translateY(-1px)}
+.ework .ethumb{cursor:zoom-in}
+
+/* floating large-image preview shown while hovering an essay thumb (desktop only) */
+#thumb-preview{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0;
+  transform-origin:50% 90%;
+  transform:scale(.6) translateY(16px);
+  transition:opacity .2s ease,transform .34s cubic-bezier(.34,1.56,.64,1);
+  border-radius:6px;
+  overflow:hidden;
+  background:#eee;
+  box-shadow:0 16px 48px rgba(0,0,0,.3);
+}
+#thumb-preview.show{opacity:1;transform:scale(1) translateY(0)}
+#thumb-preview img{
+  display:block;
+  width:auto;height:auto;
+  max-width:40vw;max-height:62vh;
+  object-fit:contain;
+}
+/* no hover popup on touch / small screens */
+@media (hover:none),(max-width:768px){
+  #thumb-preview{display:none!important}
+  .ework .ethumb{cursor:pointer}
+}
+
+/* ── SELECTED WORKS: vertical index + grid ── */
+#works-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
+.works-layout{display:flex;gap:2.4rem;align-items:flex-start;}
+.works-grids{flex:1 1 auto;min-width:0;}
+.works-section-label{
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,.38);
+  margin:2rem 0 .6rem;
+}
+.g-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.5rem;
+  padding:0;
+}
+.g-cell{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  background:#ddd;
+  aspect-ratio:4/3;
+}
+.g-cell img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  transition:transform .4s ease,opacity .3s;
+}
+.g-cell:hover img{transform:scale(1.04);opacity:.88}
+.g-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:.55rem .7rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.58));
+  color:#fff;
+  opacity:0;
+  transform:translateY(5px);
+  transition:opacity .22s,transform .22s;
+  pointer-events:none;
+}
+.g-cell:hover .g-overlay{opacity:1;transform:translateY(0)}
+.g-overlay-title{font-size:.72rem;font-weight:600;display:block;line-height:1.25;letter-spacing:.01em}
+.g-overlay-year{font-size:.65rem;opacity:.78;display:block;margin-top:.12rem}
+
+/* ── PROJECT PAGE ── */
+/* full-width container so the work-list index lines up with the one on Selected Works… */
+#proj-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
+/* …but the body column is capped to the reading width (same as Workshop / About) */
+.proj-main{flex:1 1 auto;min-width:0;max-width:var(--content-max);}
+.proj-header{
+  padding:0;
+  border-bottom:1px solid rgba(0,0,0,.09);
+  margin-bottom:2rem;
+}
+.proj-title{
+  font-size:1.5rem;
+  font-weight:400;
+  color:var(--g);
+  line-height:1.25;
+  letter-spacing:-.01em;
+  padding-bottom:.55rem;
+}
+.proj-info{
+  font-size:.85rem;
+  color:rgba(0,0,0,.45);
+  line-height:1.6;
+  font-weight:400;
+  padding-bottom:1.5rem;
+}
+.proj-body{
+  padding:0;
+}
+/* blocks */
+.block-img{margin-bottom:.45rem}
+.block-img img{
+  width:100%;height:auto;display:block;
+  background:#f0f0f0;
+}
+/* portrait hero: constrain to first screen */
+.block-img--portrait-hero img{
+  width:auto;
+  max-width:100%;
+  max-height:calc(100vh - 200px);
+  height:auto;
+}
+/* magnifier / loupe: hover or drag to read the strip on the nose */
+.block-loupe{position:relative;cursor:crosshair;touch-action:none;overflow:hidden;margin-bottom:.45rem;}
+/* tiled: portraits in one group butt together with no gap */
+.block-loupe--tiled{margin-bottom:0;}
+.block-loupe img{width:100%;height:auto;display:block;background:#f0f0f0;user-select:none;-webkit-user-drag:none;}
+.loupe-lens{
+  position:absolute;width:240px;height:240px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 28px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.18);
+  background-repeat:no-repeat;pointer-events:none;
+  opacity:0;transition:opacity .12s ease;z-index:6;
+}
+.block-loupe.loupe-active .loupe-lens{opacity:1;}
+.loupe-hint{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;
+  color:#fff;background:rgba(0,0,0,.5);padding:6px 14px;border-radius:22px;
+  pointer-events:none;transition:opacity .3s ease;white-space:nowrap;
+}
+.block-loupe.loupe-active .loupe-hint{opacity:0;}
+@media (max-width:640px){.loupe-lens{width:170px;height:170px;}}
+.block-grid{
+  display:grid;
+  gap:.45rem;
+  margin-bottom:.45rem;
+}
+.block-grid img{width:100%;height:auto;display:block;object-fit:cover}
+.block-caption{
+  font-size:.82rem;
+  font-weight:500;
+  color:rgba(0,0,0,.5);
+  line-height:1.55;
+  margin-bottom:2.4rem;
+}
+/* text block: wrap + paragraphs */
+.text-block-wrap{
+  margin-bottom:2.4rem;
+}
+.text-meta{
+  font-size:.85rem;
+  line-height:1.6;
+  color:rgba(0,0,0,.45);
+  margin-bottom:.25em;
+  font-weight:400;
+}
+.text-meta:last-child{margin-bottom:1.6rem}
+.text-para{
+  font-size:.9rem;
+  line-height:1.78;
+  color:rgba(0,0,0,.76);
+  margin-bottom:.85em;
+}
+.text-para:last-child{margin-bottom:0}
+/* legacy .block-text kept for info pages */
+.block-text{
+  font-size:.9rem;
+  line-height:1.78;
+  color:rgba(0,0,0,.76);
+  margin-bottom:.85em;
+}
+.block-video{
+  margin-bottom:2.4rem;
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+  overflow:hidden;
+  max-width:100%;
+}
+.block-video iframe{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  border:none;
+}
+
+/* ── INFO/WORKSHOP PAGE ── */
+#info-view{display:none;width:100%}
+.info-header{padding:2.2rem var(--gutter-read) 0;border-bottom:1px solid rgba(0,0,0,.09);margin-bottom:2rem}
+.info-title{font-size:1.5rem;font-weight:400;color:var(--g);line-height:1.25;letter-spacing:-.01em;padding-bottom:1.5rem}
+.info-body{
+  padding:0 var(--gutter-read) 5rem;
+}
+.info-body .text-para,.info-body .block-text{font-size:.9rem;line-height:1.8;color:rgba(0,0,0,.76);margin-bottom:.85em}
+.info-body .block-img{margin-bottom:1.4rem}
+.info-body .block-img img{max-width:100%;height:auto;display:block}
+
+/* ── WORKSHOP / INFO BLOCK TYPES ── */
+.block-heading{
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(0,0,0,.38);
+  margin:2.4rem 0 .55rem 0;
+}
+.block-heading:first-child{margin-top:.4rem}
+.block-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 1.4rem 0;
+}
+.block-list li{
+  font-size:1rem;
+  line-height:1.78;
+  color:rgba(0,0,0,.76);
+  padding-left:1.3em;
+  position:relative;
+  margin-bottom:.25em;
+}
+.block-list li::before{
+  content:'—';
+  position:absolute;
+  left:0;
+  color:rgba(0,0,0,.25);
+  font-size:.9em;
+}
+.block-divider{
+  border:none;
+  border-top:1px solid rgba(0,0,0,.09);
+  margin:2.8rem 0;
+}
+.block-contact{
+  margin-top:1rem;
+}
+.block-contact a{
+  color:rgba(0,0,0,.65);
+  text-decoration:none;
+  border-bottom:1px solid rgba(0,0,0,.2);
+}
+.block-contact a:hover{color:var(--g);border-bottom-color:var(--g)}
+
+/* ── WORKSHOP VISUAL BLOCKS ── */
+
+/* icon-cards: 2×2 grid */
+.block-icon-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:rgba(0,0,0,.08);
+  border:1px solid rgba(0,0,0,.08);
+  margin:0 0 2rem 0;
+}
+.icon-card{
+  background:#fff;
+  padding:1.35rem 1.15rem 1.2rem;
+}
+.icon-card svg{
+  width:20px;height:20px;
+  display:block;
+  stroke:var(--g);
+  fill:none;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  margin-bottom:.75rem;
+}
+.icon-card-label{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--g);
+  margin-bottom:.38rem;
+}
+.icon-card-desc{
+  font-size:.88rem;
+  line-height:1.65;
+  color:rgba(0,0,0,.62);
+}
+
+/* format-cards: stacked rows */
+.block-format-cards{
+  display:flex;
+  flex-direction:column;
+  margin:0 0 2rem 0;
+}
+.format-card{
+  padding:.7rem 0;
+  display:grid;
+  grid-template-columns:5.5rem 1fr;
+  gap:1rem;
+  align-items:baseline;
+  border-top:1px solid rgba(0,0,0,.07);
+}
+.format-card:last-child{
+  border-bottom:1px solid rgba(0,0,0,.07);
+}
+.format-time{
+  font-size:.78rem;
+  color:rgba(0,0,0,.4);
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.format-name{
+  font-size:.92rem;
+  font-weight:600;
+  color:rgba(0,0,0,.82);
+  margin-bottom:.1rem;
+  letter-spacing:0;
+}
+.format-desc{
+  font-size:.82rem;
+  line-height:1.55;
+  color:rgba(0,0,0,.48);
+}
+
+/* tag-cloud: pill tags */
+.block-tag-cloud{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin:0 0 2rem 0;
+}
+.topic-tag{
+  font-size:.84rem;
+  color:rgba(0,0,0,.68);
+  border:1px solid rgba(0,0,0,.14);
+  padding:.32em .85em;
+  border-radius:99px;
+  line-height:1.5;
+  transition:border-color .15s,color .15s;
+  cursor:default;
+}
+.topic-tag:hover{border-color:var(--g);color:var(--g)}
+
+/* audience-tags: simple chips */
+.block-audience-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.38rem;
+  margin:0 0 1rem 0;
+}
+.audience-chip{
+  font-size:.82rem;
+  background:rgba(0,0,0,.04);
+  color:rgba(0,0,0,.65);
+  padding:.28em .75em;
+  border-radius:3px;
+  line-height:1.5;
+}
+
+/* contact-links */
+.block-contact-links{
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  margin:.4rem 0 2rem 0;
+}
+.contact-link-row{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  color:rgba(0,0,0,.68);
+  text-decoration:none;
+  font-size:.95rem;
+}
+.contact-link-row svg{
+  width:17px;height:17px;
+  flex-shrink:0;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.contact-link-row:hover{color:var(--g)}
+
+/* ── BIO BLOCK (about page: readable default + copy-to-clipboard alternates) ── */
+.block-bio{margin-bottom:2.4rem}
+.bio-heading{
+  font-size:.95rem;color:var(--g);font-weight:600;
+  margin-bottom:.9rem;letter-spacing:.01em;line-height:1.2;
+}
+.bio-short{margin-bottom:1.6rem}
+.bio-ctrl{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;
+  margin-bottom:1rem;
+}
+.bio-hint{
+  flex-basis:100%;
+  font-size:.82rem;color:rgba(0,0,0,.4);margin-bottom:.15rem;
+}
+.bio-btn{
+  font-family:var(--f);font-size:.85rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:rgba(0,0,0,.6);
+  background:none;border:1px solid rgba(0,0,0,.18);
+  padding:.4em 1.05em;border-radius:99px;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.bio-btn:hover{border-color:var(--g);color:var(--g)}
+.bio-btn.copied{border-color:var(--g);color:var(--g);background:rgba(42,223,81,.08)}
+.bio-btn svg{
+  width:14px;height:14px;flex-shrink:0;
+  stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* about page: circular face avatar above a full-width bio */
+.bio-avatar{
+  width:108px;height:108px;border-radius:50%;overflow:hidden;
+  margin:.2rem 0 1.5rem;background:#f0f0f0;
+}
+.bio-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* About & Workshop pages drop the big title + divider; a small lead heading leads instead */
+#info-view.info-lead .info-header{display:none}
+#info-view.info-lead .info-body{padding-top:2.4rem}
+
+/* ── WRITING & PRACTICE (reading page: a framing note + in-progress entries) ── */
+.wp-intro{
+  font-size:.9rem;line-height:1.8;
+  color:rgba(0,0,0,.55);
+  margin:0 0 2.7rem;
+}
+.wp-entry{margin:0 0 3rem}
+.wp-entry:last-child{margin-bottom:0}
+.wp-entry-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.55rem;
+  margin-bottom:1rem;
+}
+.wp-name{
+  font-size:1rem;font-weight:600;color:var(--g);
+  letter-spacing:-.01em;line-height:1.3;
+}
+a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
+.wp-zh{
+  font-size:.92rem;font-weight:400;color:rgba(0,0,0,.4);
+  letter-spacing:.02em;
+}
+/* the one new device: an honest "live / open" marker for work in progress */
+.wp-status{
+  display:inline-flex;align-items:center;gap:.45em;
+  margin-left:.15rem;
+  font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--g-dim);
+}
+.wp-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0}
+.wp-entry .text-para{margin-bottom:.9em}
+.wp-entry .text-para:last-child{margin-bottom:0}
+
+@media(max-width:900px){
+  .block-icon-cards{grid-template-columns:1fr 1fr}
+  .format-card{grid-template-columns:5rem 1fr}
+}
+@media(max-width:480px){
+  .block-icon-cards{grid-template-columns:1fr}
+  .format-card{grid-template-columns:1fr;gap:.3rem}
+  .format-time{font-size:.72rem}
+}
+
+/* ── LIGHTBOX (click any project/grid image to zoom) ── */
+.block-img img,.block-grid img{cursor:zoom-in}
+#lightbox{
+  position:fixed;inset:0;z-index:300;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.93);
+}
+#lightbox.open{display:flex}
+#lb-img{
+  max-width:92vw;max-height:92vh;width:auto;height:auto;
+  object-fit:contain;background:#111;
+  box-shadow:0 10px 50px rgba(0,0,0,.5);
+}
+#lightbox button{
+  position:absolute;background:none;border:none;color:#fff;cursor:pointer;
+  opacity:.65;transition:opacity .15s;-webkit-tap-highlight-color:transparent;
+  line-height:1;
+}
+#lightbox button:hover{opacity:1}
+#lb-close{top:.9rem;right:1.1rem;font-size:2.4rem}
+#lb-prev,#lb-next{top:50%;transform:translateY(-50%);font-size:3rem;padding:1rem}
+#lb-prev{left:.4rem}
+#lb-next{right:.4rem}
+@media(max-width:768px){
+  #lb-prev,#lb-next{font-size:2.1rem;padding:.5rem}
+  #lb-close{font-size:2rem}
+}
+
+/* ── PAGE TRANSITIONS ── */
+@keyframes pageFadeIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-enter{animation:pageFadeIn .2s ease both}
+
+/* ── MOBILE NAV (burger lives inside the top bar) ── */
+.burger{
+  display:none;
+  background:none;border:none;cursor:pointer;
+  flex-direction:column;gap:5px;
+  padding:10px;margin:-10px -6px;
+  align-self:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.burger span{display:block;width:22px;height:1.5px;background:var(--g);transition:transform .22s,opacity .22s}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+#m-backdrop{
+  display:none;position:fixed;inset:0;z-index:150;
+  background:rgba(0,0,0,.32);
+  opacity:0;transition:opacity .22s;
+  pointer-events:none;
+}
+#m-backdrop.open{opacity:1;pointer-events:auto}
+
+#m-nav{
+  display:none;position:fixed;top:0;left:0;bottom:0;
+  width:min(82vw,320px);z-index:200;
+  background:#fff;
+  padding:4.4rem 1.5rem 2rem;
+  padding-top:calc(4.4rem + env(safe-area-inset-top));
+  padding-bottom:calc(2rem + env(safe-area-inset-bottom));
+  padding-left:max(1.5rem,env(safe-area-inset-left));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateX(-100%);transition:transform .28s ease;
+  box-shadow:2px 0 28px rgba(0,0,0,.08);
+}
+#m-nav.open{transform:translateX(0)}
+#m-nav .nav-top{flex-direction:column;gap:0;align-items:flex-start}
+#m-nav .nav-top a{font-size:1.08rem;line-height:2.45;font-weight:600;-webkit-tap-highlight-color:transparent}
+#m-nav .nav-top a:active{opacity:.55}
+
+@media(max-width:900px){
+  :root{--page-pad:1.2rem;--essay-thumb-h:46px;}
+  .nav-top{display:none}          /* hide horizontal nav — use the burger drawer */
+  .burger{display:flex}
+  #m-nav,#m-backdrop{display:block}
+  #main{padding-top:calc(var(--topbar-h) + env(safe-area-inset-top))}
+  #topbar{padding-top:max(.85rem,env(safe-area-inset-top));padding-bottom:.85rem}
+  .essay-wrap{padding:2.4rem var(--gutter) 3.8rem}
+  .essay-para{font-size:var(--body-font);line-height:1.6;margin-bottom:1.6rem}
+  .essay-head{font-size:1.02rem;margin:2.2rem 0 .8rem}
+  .works-section-label{margin:1.4rem 0 .5rem}
+  .works-layout{display:block}
+  .work-index{display:none}       /* mobile: full-width content / grid is enough */
+  .g-grid{grid-template-columns:repeat(2,1fr);gap:.4rem;padding:0}
+  /* on touch, overlay always visible (no hover) */
+  .g-overlay{
+    opacity:1;transform:translateY(0);
+    padding:.4rem .55rem;
+    background:linear-gradient(transparent,rgba(0,0,0,.55));
+  }
+  .g-cell:hover img{transform:none;opacity:1}
+  .g-overlay-title{font-size:.68rem}
+  .g-overlay-year{font-size:.6rem}
+  .info-header{padding:1.6rem var(--gutter) 0;margin-bottom:1.4rem}
+  .proj-header{margin-bottom:1.4rem}
+  .proj-title,.info-title{font-size:1.3rem;line-height:1.25;word-break:break-word}
+  .proj-info{font-size:.8rem;line-height:1.55;padding-bottom:1.1rem}
+  .info-body{padding:0 var(--gutter) 3.5rem}
+  .proj-body{padding:0}
+  .text-para,.block-text{font-size:.9rem;line-height:1.75}
+  .text-meta{font-size:.82rem}
+  .text-block-wrap{margin-bottom:1.9rem}
+  .block-caption{font-size:.78rem;margin-bottom:1.9rem}
+  .block-img--portrait-hero img{max-height:calc(100vh - 8rem)}
+  /* JS sets grid-template-columns inline; cap at 2 on tablet, override at phone */
+  .block-grid{gap:.4rem}
+  .block-video{margin-bottom:1.8rem}
+}
+@media(max-width:480px){
+  :root{--page-pad:1.05rem;--essay-thumb-h:40px;}
+  .g-grid{grid-template-columns:1fr;gap:.35rem;padding:0}
+  .essay-wrap{padding:1.8rem var(--gutter) 3rem}
+  .proj-title,.info-title{font-size:1.15rem}
+  .proj-info{font-size:.76rem}
+  .text-para,.block-text{font-size:.92rem;line-height:1.7}
+  .text-meta{font-size:.78rem}
+  .info-body{padding:0 var(--gutter) 3rem}
+  .info-header{padding:1.4rem var(--gutter) 0}
+  /* phone: force single column for any multi-column grid */
+  .block-grid{grid-template-columns:1fr!important;gap:.35rem}
+}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <span class="brand" onclick="goHome()">Hu Di's Portfolio</span>
+  <nav class="nav-top" id="nav-top"><a href="/">Home</a><a href="/#/works">Selected Works</a><a href="/writing-practice/">Writing & Practice</a><a href="/workshop/">Workshops</a><a href="/information/">About</a></nav>
+  <button class="burger" id="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</header>
+<div id="m-backdrop" onclick="closeMobileNav()"></div>
+<div id="m-nav"><div class="nav-top" id="m-nav-top"><a href="/">Home</a><a href="/#/works">Selected Works</a><a href="/writing-practice/">Writing & Practice</a><a href="/workshop/">Workshops</a><a href="/information/">About</a></div></div>
+<main id="main">
+<div id="proj-view" style="display:block">
+  <div class="works-layout">
+    <nav id="proj-index" class="work-index"><a href="/works/the-garden-of-digital-delights/">The Garden of Digital Delights</a><a href="/works/echo-chamber-realms/">Echo Chamber Realms</a><a href="/works/on-the-back-of-silver-dragon/">On the Back of Silver Dragon</a><a href="/works/peace-talk/">Peace Talk</a><a href="/works/pi/">Pl</a><a href="/works/make-a-friend-and-have-hotpot/">Make a Friend and Have Hotpot</a><a href="/works/moon-and-60-thousand-dollars/">Moon and 60 thousand dollars</a><a href="/works/find-hu-di/" class="active">Find Hu Di</a><a href="/works/too-on-the-nose-/">Too on the Nose</a><a href="/works/the-wheels-never-go-backward/">The Wheels Never Go Backward</a><a href="/works/beloved-charlie/">Beloved Charlie</a><a href="/works/three-rooms/">Three Rooms</a><a href="/works/abyss/">Abyss</a><a href="/works/late-to-the-party/">Late to the Party</a></nav>
+    <div class="proj-main">
+      <div class="proj-header">
+        <h1 class="proj-title">Find Hu Di</h1>
+        <p class="proj-info">2024  ·  Los Angeles  ·  Social intervention, public GPS tracking, QR codes, real-time location sharing, 100-day durational</p>
+      </div>
+      <div class="proj-body">
+<div class="block-img"><img src="/images/find-hu-di/G1600279355705871897103647529031_7J7A0845-copy.jpg" alt="" loading="lazy"></div>
+<div class="block-caption">A blue dot hovers over her head, matching the map's icon.</div>
+
+<div class="text-block-wrap"><p class="text-para">For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue dot indicating her real-time position. The dot moved when she walked and remained still when she sat. There was no event attached to it, no scheduled performance. To make herself identifiable, Hu Di wore a blue dot on her head matching the icon on the map. If someone wanted to find her, they could try.</p><p class="text-para">Using the IP addresses collected from visitors who scanned the QR code, Hu Di recorded the sensation of being found, and visited some of the traced locations in an attempt to discover who had been watching her.</p><p class="text-para">The piece began in burnout — a collapse of the will to perform — and with a question: if she stopped trying to be seen, would anyone still want to see her? Radical visibility became a way to ask it. The blue dot later reappeared in Echo Chamber Realms, set beneath the feet of puppets who talk without listening; the search turned inward.</p></div>
+<div class="block-img"><img src="/images/find-hu-di/T1600282826866597735177394214983_7J7A0868.JPG" alt="" loading="lazy"></div>
+<div class="block-caption">A live map tracks her position; the dot is labeled with her name.</div>
+<div class="block-img"><img src="/images/find-hu-di/W1600271248767679871377322432583_7J7A0867.JPG" alt="" loading="lazy"></div>
+<div class="block-caption">Scanning the posted QR code opens the live location feed.</div>
+<div class="block-img"><img src="/images/find-hu-di/W1607973067184864090971873105991_7J7A0875.JPG" alt="" loading="lazy"></div>
+<div class="block-caption">A flyer on a wall pairs the blue dot with a scannable code.</div>
+<div class="block-img"><img src="/images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG" alt="" loading="lazy"></div>
+<div class="block-caption">The announcement: a hundred days of being findable, posted publicly.</div>
+<div class="block-img"><img src="/images/find-hu-di/J1864814025879514792814427658311_IMG_4666.jpg" alt="" loading="lazy"></div>
+<div class="block-caption">Found in a crowd, she turns back toward whoever came looking.</div></div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+function goHome(){location.href='/';}
+function closeMobileNav(){document.getElementById('m-nav')?.classList.remove('open');document.getElementById('m-backdrop')?.classList.remove('open');document.body.classList.remove('nav-open');}
+function toggleNav(){var n=document.getElementById('m-nav');if(!n)return;var o=n.classList.contains('open');if(o){closeMobileNav();}else{n.classList.add('open');document.getElementById('m-backdrop')?.classList.add('open');document.body.classList.add('nav-open');}}
+</script>
+</body>
+</html>

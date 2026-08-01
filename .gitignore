@@ -7,6 +7,7 @@ Thumbs.db
 .idea/
 .claude/settings.local.json
 .wrangler/
+.playwright-mcp/
 
 # Private source docs — keep local, never commit or publish
 *.docx

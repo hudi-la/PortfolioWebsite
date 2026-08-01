@@ -1,0 +1,5 @@
+# hudiworks.com
+User-agent: *
+Allow: /
+
+Sitemap: https://hudiworks.com/sitemap.xml
