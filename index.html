@@ -1624,6 +1624,7 @@ const TOP_NAV = [
 ];
 ['nav-top','m-nav-top'].forEach(id => {
   const el = document.getElementById(id);
+  el.innerHTML = '';   // drop the pre-rendered no-JS links before rebuilding
   TOP_NAV.forEach(item => {
     const a = document.createElement('a');
     a.href = item.hash;
