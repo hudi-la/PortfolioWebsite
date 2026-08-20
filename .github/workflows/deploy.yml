@@ -1,0 +1,24 @@
+# Deploy hudiworks.com to Cloudflare Workers (static assets) on every push to main.
+# Requires a repo secret: CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers").
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 2cac552e7e8c36230076740256c23785
+          command: deploy
