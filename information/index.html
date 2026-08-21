@@ -719,7 +719,7 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:900px){
   :root{--page-pad:1.2rem;--essay-thumb-h:46px;}
-  .nav-top{display:none}          /* hide horizontal nav — use the burger drawer */
+  #nav-top{display:none}          /* hide the TOP-BAR horizontal nav only — #m-nav-top inside the drawer keeps .nav-top's display:flex */
   .burger{display:flex}
   #m-nav,#m-backdrop{display:block}
   #main{padding-top:calc(var(--topbar-h) + env(safe-area-inset-top))}
