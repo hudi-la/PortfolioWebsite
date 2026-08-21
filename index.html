@@ -421,6 +421,20 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   border-top:1px solid rgba(0,0,0,.09);
   margin:2.8rem 0;
 }
+/* cta: pill link button (e.g. workshop Apply) */
+.block-cta{
+  display:inline-block;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--g);
+  border:1.5px solid var(--g);
+  padding:.5em 1.35em;
+  border-radius:99px;
+  margin:.2rem 0 1.2rem;
+  transition:background .15s,color .15s;
+}
+.block-cta:hover{background:var(--g);color:#fff}
+
 .block-contact{
   margin-top:1rem;
 }
@@ -1413,6 +1427,8 @@ const PAGE_WORKSHOP = {
       status: "Enrolling · starts Sept 15",
       body: "Four weeks, four sessions: you build your own AI agent for outreach — one that knows your work, watches for opportunities, drafts letters that sound like you, and never drops a follow-up. For working artists; no code experience needed. $300 · up to 10 seats." },
 
+    { type:"cta", label:"Apply →", href:"/workshop/producer/" },
+
     { type:"divider" },
 
     { type:"text", content:"I teach the way I make work: by treating technology as a material to think with, not a tool to master. My courses ask the same questions my art and research do — how meaning, behavior, and relationships take shape inside systems — and use AI as a place to investigate them. Students learn to build with AI, to build AI of their own, and to question it — in the same gesture.\n\nI work with artists, designers, and people who have never written a line of code. Coming to this from both sides — an MFA alongside a computer science degree and years building AI systems in industry — I can take a room from a first idea to a working prototype without assuming any technical background, while keeping the harder questions in view: who authors a system, what it embeds, who it serves. We move from rules and generative form to p5.js and Python, from chatbots designed as social actors to systems built for mood, rhythm, and ambiguity rather than efficiency.\n\nThroughout, coding is a way of shaping experience, not an end in itself. Students learn by making, testing, and revising; by reading and adapting others' code; by treating uncertainty and failure as material. Authorship, embodiment, and the social and ethical conditions of AI are not add-ons but the center of the work." },
@@ -1996,6 +2012,13 @@ function renderBlocks(blocks, container) {
         wrap.appendChild(p);
       });
       container.appendChild(wrap);
+    } else if (b.type === 'cta') {
+      const a = document.createElement('a');
+      a.className = 'block-cta';
+      a.textContent = b.label;
+      a.href = b.href;
+      if (b.href && b.href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+      container.appendChild(a);
     } else if (b.type === 'list') {
       const ul = document.createElement('ul');
       ul.className = 'block-list';

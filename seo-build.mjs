@@ -120,6 +120,7 @@ function renderBlock(b, state){
         .map(p=>`<p class="text-para">${esc(p.trim())}</p>`).join('');
       return `<div class="wp-entry"><div class="wp-entry-head">${head}</div>${body}</div>`;
     }
+    case 'cta':     return `<a class="block-cta" href="${escAttr(b.href||'#')}"${b.href&&b.href.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(b.label)}</a>`;
     case 'list':    return `<ul class="block-list">${(b.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
     case 'divider': return `<hr class="block-divider">`;
     case 'icon-cards':
