@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The producer you can't afford — four weeks on outreach</title>
+<meta name="description" content="A four-week workshop for working artists: build your own AI agent for outreach. Four sessions, starts September 15. No code experience needed."/>
+<meta name="author" content="Hu Di"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://hudiworks.com/workshop/producer/"/>
+<link rel="icon" href="/images/favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Hu Di"/>
+<meta property="og:title" content="The producer you can't afford — four weeks on outreach"/>
+<meta property="og:description" content="A four-week workshop for working artists: build your own AI agent for outreach. Starts September 15."/>
+<meta property="og:url" content="https://hudiworks.com/workshop/producer/"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:creator" content="@hudi_la_"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#191E1A;
+    --ink-soft:#5E665C;
+    --paper:#E4E7DE;
+    --wash:#CFD5C7;
+    --wash-deep:#B9C1B0;
+    --seal:#A83A2E;
+    --measure:34rem;
+    --margin-w:3.25rem;
+  }
+
+  *{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding:0 1.25rem 6rem;
+  }
+
+  .sheet{max-width:var(--measure);margin:0 auto}
+
+  /* ---------- masthead ---------- */
+
+  .masthead{padding:5rem 0 0}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 1.75rem;
+  }
+
+  h1{
+    font-family:Spectral,Georgia,serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,7vw,3.1rem);
+    line-height:1.04;
+    letter-spacing:-.015em;
+    margin:0 0 1.25rem;
+    text-wrap:balance;
+  }
+
+  .standfirst{
+    font-family:Spectral,Georgia,serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:1.2rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:0 0 2.5rem;
+  }
+
+  .masthead p{margin:0 0 1.1rem;max-width:31rem}
+
+  /* ---------- the terms slab ---------- */
+
+  .terms{
+    margin:3rem 0 0;
+    border-top:1.5px solid var(--ink);
+    border-bottom:1.5px solid var(--ink);
+    padding:1.5rem 0;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.4rem 1.5rem;
+  }
+
+  .terms div{min-width:0}
+
+  .terms dt{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .3rem;
+  }
+
+  .terms dd{
+    margin:0;
+    font-family:Spectral,Georgia,serif;
+    font-size:1.15rem;
+    font-weight:500;
+    line-height:1.25;
+  }
+
+  .fineprint{
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin:1.75rem 0 0;
+    padding-top:1.25rem;
+    border-top:1px solid var(--wash-deep);
+    grid-column:1/-1;
+  }
+
+  /* ---------- the four weeks ---------- */
+
+  .weeks-label{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:2.75rem 0 1.25rem;
+  }
+
+  .weeks{
+    margin:0;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.35rem;
+  }
+
+  .weeks div{min-width:0}
+
+  .weeks dt{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .25rem;
+  }
+
+  .weeks dd{
+    margin:0;
+    font-family:Spectral,Georgia,serif;
+    font-size:1.05rem;
+    font-weight:500;
+    line-height:1.4;
+  }
+
+  .weeks-fineprint{
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin:1.6rem 0 4.5rem;
+    padding-top:1.1rem;
+    border-top:1px solid var(--wash-deep);
+  }
+
+  /* ---------- form ---------- */
+
+  .form-intro{
+    font-family:Spectral,Georgia,serif;
+    font-size:1.3rem;
+    line-height:1.45;
+    margin:0 0 .5rem;
+  }
+
+  .form-intro + p{color:var(--ink-soft);font-size:.92rem;margin:0 0 3rem}
+
+  fieldset{border:0;margin:0;padding:0}
+
+  legend{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:0;
+    margin:0 0 1.5rem;
+  }
+
+  /* hanging-margin question rows */
+  .q{
+    position:relative;
+    padding-left:var(--margin-w);
+    margin:0 0 2.75rem;
+  }
+
+  .q-num{
+    position:absolute;
+    left:0;
+    top:.15rem;
+    width:var(--margin-w);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.78rem;
+    color:var(--ink-soft);
+  }
+
+  /* the seal mark: appears in the margin once answered */
+  .seal{
+    display:block;
+    width:.62rem;
+    height:.62rem;
+    margin-top:.55rem;
+    background:var(--seal);
+    opacity:0;
+    transform:rotate(45deg) scale(.4);
+    transition:opacity .32s ease,transform .32s cubic-bezier(.2,1.3,.4,1);
+  }
+
+  .q.answered .seal{opacity:1;transform:rotate(45deg) scale(1)}
+
+  label{display:block;font-size:1rem;margin:0 0 .15rem;font-weight:500}
+
+  .hint{
+    display:block;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin:0 0 .7rem;
+    font-style:italic;
+    font-family:Spectral,Georgia,serif;
+  }
+
+  input[type=text],input[type=email],textarea,select{
+    width:100%;
+    font:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1.5px solid var(--wash-deep);
+    border-radius:0;
+    padding:.5rem 0;
+    transition:border-color .18s ease;
+  }
+
+  textarea{resize:vertical;min-height:3.4rem;line-height:1.55}
+
+  select{
+    -webkit-appearance:none;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);
+    background-position:calc(100% - 12px) center,calc(100% - 7px) center;
+    background-size:5px 5px,5px 5px;
+    background-repeat:no-repeat;
+    padding-right:1.75rem;
+  }
+
+  input:focus,textarea:focus,select:focus{outline:0;border-bottom-color:var(--seal)}
+  input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px 0 0 var(--seal)}
+
+  ::placeholder{color:var(--wash-deep)}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+  .divider{
+    margin:3.5rem 0;
+    height:1px;
+    background:var(--wash-deep);
+    padding-left:0;
+  }
+
+  /* ---------- submit ---------- */
+
+  .actions{padding-left:var(--margin-w);margin-top:3rem}
+
+  button{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.82rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--paper);
+    background:var(--ink);
+    border:0;
+    border-radius:0;
+    padding:1rem 2.25rem;
+    cursor:pointer;
+    transition:background .18s ease;
+  }
+
+  button:hover:not(:disabled){background:var(--seal)}
+  button:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:default}
+
+  .status{
+    font-size:.9rem;
+    margin-top:1.1rem;
+    min-height:1.4rem;
+    color:var(--ink-soft);
+  }
+
+  .status.error{color:var(--seal)}
+
+  /* ---------- confirmation ---------- */
+
+  .sent{display:none;padding:4rem 0 2rem}
+  .sent h2{
+    font-family:Spectral,Georgia,serif;
+    font-weight:600;
+    font-size:2rem;
+    margin:0 0 1rem;
+  }
+  .sent p{max-width:28rem;color:var(--ink-soft)}
+  body.is-sent .live{display:none}
+  body.is-sent .sent{display:block}
+
+  @media (max-width:34rem){
+    :root{--margin-w:2.4rem}
+    body{padding:0 1.1rem 4rem}
+    .masthead{padding-top:3.25rem}
+    .terms{grid-template-columns:1fr;gap:1.25rem}
+    .pair{grid-template-columns:1fr;gap:2.75rem}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="live">
+
+    <header class="masthead">
+      <p class="eyebrow">Small group · Applications open</p>
+
+      <h1>The producer you can't afford</h1>
+
+      <p class="standfirst">Four weeks. You build your own AI agent for outreach.</p>
+
+      <p>Established artists have galleries, agents, and producers running outreach for them. Everyone else writes their own letters at midnight, guesses at the tone, and lets good opportunities pass because the email was too hard to start.</p>
+
+      <p>I built this for myself. When I showed it to a few artist friends, it turned out not to be only mine — it's the role every emerging artist is missing. So I'm opening the tool up, and we spend the month shaping it around your own practice, since no two of us work the same way. Thanks to what AI engineering tools can do now, you don't need to have written a line of code to do that.</p>
+
+      <p>By the end you'll have an agent of your own: it knows your work, watches for opportunities, reads them properly, drafts letters that sound like someone who knows who you are, keeps track of every thread you have open, and gives you a reason to write to someone again. You send the mail yourself. Everything else it holds for you.</p>
+    </header>
+
+    <dl class="terms">
+      <div>
+        <dt>Sessions</dt>
+        <dd>Four, over one month</dd>
+      </div>
+      <div>
+        <dt>Dates</dt>
+        <dd>Starts September 15</dd>
+      </div>
+      <div>
+        <dt>Group size</dt>
+        <dd>Up to 10</dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>$300</dd>
+      </div>
+      <p class="fineprint">Miss a session and I'll send you that week's materials, but there's no makeup session. Refer someone who enrolls and I'll send you $30 back, up to two people.</p>
+    </dl>
+
+    <p class="weeks-label">What the four sessions cover</p>
+
+    <dl class="weeks">
+      <div>
+        <dt>Week 01 — It meets your work</dt>
+        <dd>Set up the tools, then feed the agent your website, your PDFs, your scattered folders — whatever state they're in. It leaves the session able to talk about your practice.</dd>
+      </div>
+      <div>
+        <dt>Week 02 — It reads opportunities</dt>
+        <dd>Point it at the places opportunities come from, and teach it to read a call properly: what they actually want, whether it's for you, what a real deadline is.</dd>
+      </div>
+      <div>
+        <dt>Week 03 — It writes like you</dt>
+        <dd>Draft letters for a live opportunity and push back until they sound like you on a good day. You send one for real this week.</dd>
+      </div>
+      <div>
+        <dt>Week 04 — It holds your threads</dt>
+        <dd>The board: every conversation you have open, who owes whom a reply, when to write again. And how to keep shaping the agent after the month ends — it's yours.</dd>
+      </div>
+    </dl>
+
+    <p class="weeks-fineprint">Bring a laptop. Between sessions, plan on an hour or two of using what we built. The AI subscription the agent runs on is about $20/month — paid by you, and it keeps working for you long after the four weeks.</p>
+
+    <form id="app-form" novalidate>
+
+      <p class="form-intro">Seven questions before you sign up.</p>
+      <p>They decide where we start — there's no wrong answer, and short answers are fine.</p>
+
+      <fieldset>
+        <legend>Who you are</legend>
+
+        <div class="q">
+          <div class="q-num">—<span class="seal" aria-hidden="true"></span></div>
+          <div class="pair">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="divider"></div>
+
+      <fieldset>
+        <legend>Where you're starting</legend>
+
+        <div class="q">
+          <div class="q-num">01<span class="seal" aria-hidden="true"></span></div>
+          <label for="q1">What's your practice?</label>
+          <span class="hint">Rough or detailed, both work — the way you'd say it at a dinner, or the long version.</span>
+          <textarea id="q1" name="practice" rows="2" required></textarea>
+        </div>
+
+        <div class="q">
+          <div class="q-num">02<span class="seal" aria-hidden="true"></span></div>
+          <label for="q3">Where does your work currently live?</label>
+          <select id="q3" name="materials" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>A website I keep current</option>
+            <option>A website that's out of date</option>
+            <option>A PDF portfolio</option>
+            <option>Scattered across folders and drives</option>
+            <option>Mostly in my head</option>
+          </select>
+        </div>
+
+        <div class="q">
+          <div class="q-num">03<span class="seal" aria-hidden="true"></span></div>
+          <label for="q4a">Have you written code before?</label>
+          <span class="hint">No level is a prerequisite — I just need to know how to pace the setup week.</span>
+          <select id="q4a" name="coding" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Never, and the idea makes me nervous</option>
+            <option>Never, but I'll try anything</option>
+            <option>A little, a long time ago</option>
+            <option>I don't write it myself, but I get things working with AI</option>
+            <option>Yes, I write code</option>
+          </select>
+
+        </div>
+
+        <div class="q">
+          <div class="q-num">04<span class="seal" aria-hidden="true"></span></div>
+          <label for="q4b">Which AI tools do you use now?</label>
+          <span class="hint">ChatGPT, Claude, Midjourney, something built into an app you already use — or none. "None" is a real answer.</span>
+          <input type="text" id="q4b" name="ai_tools" required>
+
+          <label for="q4c" style="margin-top:1.5rem">What do you mainly use them for?</label>
+          <select id="q4c" name="ai_use" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Writing and editing</option>
+            <option>Reading, research, thinking things through</option>
+            <option>Images or visual work</option>
+            <option>Writing code or building things</option>
+            <option>Several of these</option>
+            <option>I don't use them yet</option>
+          </select>
+        </div>
+
+        <div class="q">
+          <div class="q-num">05<span class="seal" aria-hidden="true"></span></div>
+          <label for="q5a">For your art work, where does most of your correspondence happen?</label>
+          <span class="hint">Curators, organizers, collaborators — where do those conversations actually take place?</span>
+          <select id="q5a" name="channel" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Email</option>
+            <option>Instagram or other social DMs</option>
+            <option>Text message or WhatsApp</option>
+            <option>WeChat</option>
+            <option>It's split across several</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="q">
+          <div class="q-num">06<span class="seal" aria-hidden="true"></span></div>
+          <label for="q4">Think of the last opportunity you tried for. Which part took the most time?</label>
+          <span class="hint">Finding it, working out what they wanted, writing, sending, following up — or getting started at all. Be as specific as you can: this one shapes the first session more than any other.</span>
+          <textarea id="q4" name="slowest" rows="3" required></textarea>
+        </div>
+
+        <div class="q">
+          <div class="q-num">07<span class="seal" aria-hidden="true"></span></div>
+          <label for="q5">What else gets in the way?</label>
+          <span class="hint">Working across languages or cultures. Keeping many things in your head at once. Not knowing what's expected of you. Dreading the follow-up. Or something I haven't thought of.</span>
+          <textarea id="q5" name="other_blockers" rows="3" required></textarea>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="submit-btn">Send it</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="sent" role="status">
+    <h2>Sent.</h2>
+    <p>I read these myself. You'll hear back within 48 hours — with the schedule and how to pay if it's a fit, or with the date of the next group if this one's already full.</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  /* ------------------------------------------------------------------
+     SET THIS. Paste your Formspree (or other) endpoint between the quotes.
+     Formspree: formspree.io -> new form -> copy the URL it gives you.
+     Leave empty only while you're previewing the page.
+  ------------------------------------------------------------------ */
+  const ENDPOINT = "";
+
+  const form   = document.getElementById('app-form');
+  const status = document.getElementById('status');
+  const btn    = document.getElementById('submit-btn');
+
+  // margin seal appears once a field has content
+  document.querySelectorAll('.q').forEach(function(q){
+    const fields = q.querySelectorAll('input, textarea, select');
+    function check(){
+      let filled = fields.length > 0;
+      fields.forEach(function(f){ if(!f.value.trim()) filled = false; });
+      q.classList.toggle('answered', filled);
+    }
+    fields.forEach(function(f){
+      f.addEventListener('input', check);
+      f.addEventListener('change', check);
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+
+    const missing = [];
+    form.querySelectorAll('[required]').forEach(function(f){
+      if(!f.value.trim()) missing.push(f);
+    });
+
+    if(missing.length){
+      status.className = 'status error';
+      status.textContent = 'A few answers are still blank.';
+      missing[0].focus();
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.submitted = new Date().toISOString();
+
+    if(!ENDPOINT){
+      // no endpoint yet: fall back to a pre-filled email so no application is lost
+      var lines = Object.entries(data).map(function(kv){ return kv[0] + ': ' + kv[1]; }).join('\n\n');
+      location.href = 'mailto:hudi.creates@gmail.com'
+        + '?subject=' + encodeURIComponent('Workshop application — ' + (data.name || ''))
+        + '&body=' + encodeURIComponent(lines);
+      status.textContent = 'Opening your email app — your answers are in the draft. Just hit send there.';
+      return;
+    }
+
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(data)
+    })
+    .then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      document.body.classList.add('is-sent');
+      window.scrollTo({top:0, behavior:'smooth'});
+    })
+    .catch(function(){
+      btn.disabled = false;
+      status.className = 'status error';
+      status.textContent = "That didn't go through. Email me at hudi.creates@gmail.com and I'll take it from there.";
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
