@@ -1,10 +1,12 @@
-# Deploy hudiworks.com to Cloudflare Workers (static assets) on every push to main.
-# Requires a repo secret: CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers").
+# Deploy hudiworks.com to Cloudflare Workers (static assets).
+# PAUSED (2026-08): auto-deploy on push is off until the CLOUDFLARE_API_TOKEN
+# repo secret exists (template "Edit Cloudflare Workers"). Deploys are done
+# locally with `npx wrangler@4 deploy`. To re-enable, restore the push trigger:
+#   push:
+#     branches: [main]
 name: Deploy to Cloudflare
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
