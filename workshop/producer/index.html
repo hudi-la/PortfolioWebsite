@@ -518,8 +518,12 @@
 
 <script>
 (function(){
-  // Same-origin API handled by worker.js — stores the application in KV.
-  const ENDPOINT = "/api/apply";
+  /* ------------------------------------------------------------------
+     SET THIS. Paste your Formspree (or other) endpoint between the quotes.
+     Formspree: formspree.io -> new form -> copy the URL it gives you.
+     Leave empty only while you're previewing the page.
+  ------------------------------------------------------------------ */
+  const ENDPOINT = "";
 
   const form   = document.getElementById('app-form');
   const status = document.getElementById('status');
@@ -558,6 +562,16 @@
 
     const data = Object.fromEntries(new FormData(form).entries());
     data.submitted = new Date().toISOString();
+
+    if(!ENDPOINT){
+      // no endpoint yet: fall back to a pre-filled email so no application is lost
+      var lines = Object.entries(data).map(function(kv){ return kv[0] + ': ' + kv[1]; }).join('\n\n');
+      location.href = 'mailto:hudi.creates@gmail.com'
+        + '?subject=' + encodeURIComponent('Workshop application — ' + (data.name || ''))
+        + '&body=' + encodeURIComponent(lines);
+      status.textContent = 'Opening your email app — your answers are in the draft. Just hit send there.';
+      return;
+    }
 
     btn.disabled = true;
     status.textContent = 'Sending…';

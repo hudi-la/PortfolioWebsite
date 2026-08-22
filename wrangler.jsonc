@@ -1,15 +1,9 @@
 {
-  // Cloudflare Worker for hudiworks.com:
-  // serves the files in this repo as a static website, plus a tiny API
-  // (worker.js) that receives workshop applications into KV.
+  // Cloudflare Worker (static assets only) for hudiworks.com
+  // Serves the files in this repo as a static website.
   "name": "hudi",
-  "main": "worker.js",
   "compatibility_date": "2026-06-11",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
-  },
-  "kv_namespaces": [
-    { "binding": "APPLICATIONS", "id": "080ae297076c47a68ea30159cdeba782" }
-  ]
+    "directory": "."
+  }
 }

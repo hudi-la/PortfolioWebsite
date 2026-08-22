@@ -19,5 +19,3 @@ prototype-*.html
 *.log
 .playwright-mcp/
 certs/
-worker.js
-.github/
