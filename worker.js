@@ -1,7 +1,48 @@
 // hudiworks.com — static assets + a tiny API for the workshop application form.
-// POST /api/apply           stores one application in the APPLICATIONS KV namespace
+// POST /api/apply           stores one application in the APPLICATIONS KV namespace,
+//                           then forwards it into Gmail (when the NOTIFY email
+//                           binding is configured — see wrangler.jsonc)
 // GET  /api/applications    lists them; requires ?key=<ADMIN_KEY> (a Worker secret)
 // Everything else falls through to the static assets.
+
+const NOTIFY_FROM = 'workshop@hudiworks.com';
+const NOTIFY_TO = 'hudi.creates@gmail.com';
+
+// utf-8 → base64 (chunked; String.fromCharCode(...) breaks on long input)
+function b64utf8(s) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+// Forward one application into Gmail. Reply-To is the applicant, so replying
+// in Gmail goes straight to them. Must never block the application itself.
+async function notify(env, data, ts) {
+  if (!env.NOTIFY) return;
+  try {
+    const { EmailMessage } = await import('cloudflare:email');
+    const lines = Object.entries(data).map(([k, v]) => `${k}:\n${v}`).join('\n\n');
+    const subject = `=?utf-8?B?${b64utf8(`Workshop application — ${data.name || 'no name'}`)}?=`;
+    const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') ? data.email : '';
+    const raw =
+      `From: Workshop Form <${NOTIFY_FROM}>\r\n` +
+      `To: ${NOTIFY_TO}\r\n` +
+      (replyTo ? `Reply-To: ${replyTo}\r\n` : '') +
+      `Subject: ${subject}\r\n` +
+      `Date: ${new Date(ts).toUTCString()}\r\n` +
+      `Message-ID: <${crypto.randomUUID()}@hudiworks.com>\r\n` +
+      `MIME-Version: 1.0\r\n` +
+      `Content-Type: text/plain; charset=utf-8\r\n` +
+      `Content-Transfer-Encoding: base64\r\n` +
+      `\r\n` +
+      b64utf8(lines).replace(/(.{76})/g, '$1\r\n');
+    await env.NOTIFY.send(new EmailMessage(NOTIFY_FROM, NOTIFY_TO, raw));
+  } catch (e) {
+    // KV already has the application; a failed notify loses nothing.
+    console.log('notify failed:', e && e.message);
+  }
+}
 
 export default {
   async fetch(request, env) {
@@ -14,6 +55,7 @@ export default {
       const ts = new Date().toISOString();
       const key = `app:${ts}:${crypto.randomUUID().slice(0, 8)}`;
       await env.APPLICATIONS.put(key, JSON.stringify({ ...data, received: ts }));
+      await notify(env, data, ts);
       return Response.json({ ok: true });
     }
 

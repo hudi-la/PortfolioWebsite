@@ -12,4 +12,10 @@
   "kv_namespaces": [
     { "binding": "APPLICATIONS", "id": "080ae297076c47a68ea30159cdeba782" }
   ]
+  // STAGE 2 — email forwarding into Gmail. Uncomment AFTER Email Routing is
+  // enabled on hudiworks.com and hudi.creates@gmail.com is verified there
+  // (deploy fails otherwise), then `npx wrangler@4 deploy`:
+  // ,"send_email": [
+  //   { "name": "NOTIFY", "destination_address": "hudi.creates@gmail.com" }
+  // ]
 }
