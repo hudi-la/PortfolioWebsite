@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairwind — getting started</title>
+<meta name="description" content="Install Fairwind and set it up: model source, modules, filling your profile by hand or with your AI tool, the pursuits board, backups, and what to do when something breaks."/>
+<meta name="author" content="Hu Di"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://hudiworks.com/workshop/producer/setup/"/>
+<link rel="icon" href="/images/favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Hu Di"/>
+<meta property="og:title" content="Fairwind — getting started"/>
+<meta property="og:description" content="From install to letting your own AI tool fill your profile: every step, command and prompt."/>
+<meta property="og:url" content="https://hudiworks.com/workshop/producer/setup/"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:creator" content="@hudi_la_"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#191E1A;
+    --ink-soft:#5E665C;
+    --paper:#E4E7DE;
+    --wash:#CFD5C7;
+    --wash-deep:#B9C1B0;
+    --seal:#A83A2E;
+    --measure:38rem;
+    --margin-w:3.25rem;
+  }
+
+  *{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding:0 1.25rem 6rem;
+  }
+
+  .sheet{max-width:var(--measure);margin:0 auto}
+
+  /* ---------- masthead ---------- */
+
+  .masthead{padding:5rem 0 0}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 1.75rem;
+  }
+
+  .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid var(--wash-deep)}
+  .eyebrow a:hover{color:var(--seal);border-bottom-color:var(--seal)}
+
+  h1{
+    font-family:Spectral,Georgia,serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,7vw,3.1rem);
+    line-height:1.04;
+    letter-spacing:-.015em;
+    margin:0 0 1.25rem;
+    text-wrap:balance;
+  }
+
+  .standfirst{
+    font-family:Spectral,Georgia,serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:1.2rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:0 0 2.5rem;
+  }
+
+  p{margin:0 0 1.1rem}
+
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--wash-deep)}
+  a:hover{color:var(--seal);border-bottom-color:var(--seal)}
+
+  /* ---------- the prerequisites slab ---------- */
+
+  .slab{
+    margin:0 0 3.5rem;
+    border-top:1.5px solid var(--ink);
+    border-bottom:1.5px solid var(--ink);
+    padding:1.5rem 0;
+  }
+
+  .slab dt{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .5rem;
+  }
+
+  .slab dd{margin:0 0 1.2rem}
+  .slab dd:last-child{margin-bottom:0}
+
+  /* ---------- contents ---------- */
+
+  .contents{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.82rem;
+    list-style:none;
+    margin:0 0 4.5rem;
+    padding:0;
+  }
+
+  .contents li{margin:0 0 .55rem;display:flex;gap:.9rem}
+  .contents .n{color:var(--ink-soft)}
+  .contents a{border-bottom:0}
+  .contents a:hover{border-bottom:1px solid var(--seal)}
+
+  /* ---------- steps ---------- */
+
+  .step{
+    position:relative;
+    padding-left:var(--margin-w);
+    margin:0 0 4rem;
+    scroll-margin-top:2rem;
+  }
+
+  .step-num{
+    position:absolute;
+    left:0;
+    top:.55rem;
+    width:var(--margin-w);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.78rem;
+    color:var(--ink-soft);
+  }
+
+  h2{
+    font-family:Spectral,Georgia,serif;
+    font-weight:600;
+    font-size:1.55rem;
+    line-height:1.2;
+    margin:0 0 1.1rem;
+  }
+
+  h2 .aside{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-left:.6rem;white-space:nowrap}
+
+  h3{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:2.5rem 0 .9rem;
+  }
+
+  ol,ul{margin:0 0 1.1rem;padding-left:1.15rem}
+  li{margin:0 0 .5rem}
+  ol.spaced > li{margin-bottom:1rem}
+
+  strong{font-weight:500}
+
+  /* ---------- code ---------- */
+
+  code{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.86em;
+    background:var(--wash);
+    padding:.1em .35em;
+    word-break:break-word;
+  }
+
+  .code-block{margin:0 0 1.1rem}
+
+  .code-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.64rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .45rem;
+  }
+
+  .code{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.82rem;
+    line-height:1.55;
+    padding:1rem 1.1rem;
+    overflow-x:auto;
+  }
+
+  .code code{background:transparent;padding:0;color:inherit;white-space:pre}
+
+  .copy{
+    font:inherit;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--wash-deep);
+    padding:.3rem .65rem;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+
+  .copy:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .copy:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+  /* ---------- prompts you paste into an AI tool ---------- */
+
+  blockquote{
+    margin:0 0 1.1rem;
+    padding:.15rem 0 .15rem 1.1rem;
+    border-left:2px solid var(--seal);
+    font-family:Spectral,Georgia,serif;
+    font-size:1.02rem;
+    line-height:1.5;
+    color:var(--ink);
+  }
+
+  blockquote p{margin:0 0 .7rem}
+  blockquote p:last-child{margin:0}
+
+  /* ---------- tables ---------- */
+
+  .table-wrap{overflow-x:auto;margin:0 0 1.3rem}
+
+  table{width:100%;min-width:30rem;border-collapse:collapse;font-size:.92rem}
+  table code{white-space:nowrap}
+
+  th{
+    text-align:left;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.66rem;
+    font-weight:400;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    border-bottom:1.5px solid var(--ink);
+    padding:0 1rem .5rem 0;
+    vertical-align:bottom;
+  }
+
+  td{
+    border-bottom:1px solid var(--wash-deep);
+    padding:.7rem 1rem .7rem 0;
+    vertical-align:top;
+  }
+
+  td:last-child,th:last-child{padding-right:0}
+
+  /* ---------- callout ---------- */
+
+  .note{
+    border-left:2px solid var(--wash-deep);
+    padding:.15rem 0 .15rem 1.1rem;
+    margin:0 0 1.1rem;
+    color:var(--ink-soft);
+    font-size:.92rem;
+  }
+
+  .note strong{color:var(--ink)}
+
+  /* ---------- footer ---------- */
+
+  .end{
+    margin-top:5rem;
+    padding-top:1.5rem;
+    border-top:1.5px solid var(--ink);
+    font-size:.92rem;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:34rem){
+    :root{--margin-w:0}
+    body{padding:0 1.1rem 4rem}
+    .masthead{padding-top:3.25rem}
+    .step{padding-left:0}
+    .step-num{position:static;display:block;margin-bottom:.4rem}
+    h2 .aside{display:block;margin:.35rem 0 0}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <p class="eyebrow"><a href="/workshop/producer/">The producer you can't afford</a> · Setup</p>
+
+    <h1>Fairwind — getting started</h1>
+
+    <p class="standfirst">From install to letting your own AI tool fill your profile: every step, command and prompt.</p>
+
+    <dl class="slab">
+      <dt>What you need</dt>
+      <dd>An Apple-silicon Mac (M1 or later). One model source — pick one in step 02. And, if you want an AI tool to fill things in for you, the Claude desktop app; the free tier is fine.</dd>
+      <dt>Where your data goes</dt>
+      <dd>Nowhere. It stays on your machine and passes through no one's server.</dd>
+    </dl>
+
+    <ol class="contents">
+      <li><span class="n">01</span><a href="#install">Install</a></li>
+      <li><span class="n">02</span><a href="#first-run">First run</a></li>
+      <li><span class="n">03</span><a href="#modules">Modules</a></li>
+      <li><span class="n">04</span><a href="#profile">Fill your profile</a></li>
+      <li><span class="n">05</span><a href="#pursuits">Pursuits</a></li>
+      <li><span class="n">06</span><a href="#day-to-day">Day to day</a></li>
+      <li><span class="n">07</span><a href="#trouble">Trouble</a></li>
+    </ol>
+  </header>
+
+  <section class="step" id="install">
+    <div class="step-num">01</div>
+    <h2>Install <span class="aside">2 minutes</span></h2>
+
+    <p>Open Terminal (Spotlight → "Terminal"), paste this line, press Enter:</p>
+
+    <div class="code-block"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="code"><code>curl -fsSL https://github.com/hudi-la/fairwind-releases/releases/latest/download/install.sh | sh</code></div></div>
+
+    <p>It downloads the latest version into <code>~/Applications/Fairwind/</code>, creates <code>~/Applications/Fairwind.app</code> and gives it an icon. Then double-click <strong>Fairwind</strong> in the Applications folder <strong>inside your home folder</strong> — not the system one. A browser page opens at <code>http://localhost:8788</code>; if that port is taken it picks another, and you don't need to care.</p>
+
+    <p>New versions are announced inside the app. One click updates, with an automatic backup first.</p>
+  </section>
+
+  <section class="step" id="first-run">
+    <div class="step-num">02</div>
+    <h2>First run</h2>
+
+    <p>The page asks for three things, all stored only on this machine.</p>
+
+    <ol class="spaced">
+      <li><strong>Language.</strong> 中文 or English. Change it later under Settings → Language.</li>
+      <li><strong>Your email.</strong> Only to recognize you on this machine. Nothing is sent or uploaded.</li>
+      <li><strong>Model source.</strong> Pick one; the costs go to your own account.</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>What to paste</th><th>Where to get it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude API key</td>
+            <td><code>sk-ant-…</code></td>
+            <td>console.anthropic.com → API Keys</td>
+          </tr>
+          <tr>
+            <td>Claude subscription (Pro / Max)</td>
+            <td>login token <code>sk-ant-oat01-…</code></td>
+            <td>Run <code>claude setup-token</code> in Terminal and paste the output. Install Claude Code first: <code>npm install -g @anthropic-ai/claude-code</code></td>
+          </tr>
+          <tr>
+            <td>GPT</td>
+            <td><code>sk-…</code></td>
+            <td>platform.openai.com → API keys</td>
+          </tr>
+          <tr>
+            <td>Gemini</td>
+            <td><code>AIza…</code></td>
+            <td>aistudio.google.com/apikey</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Then a <strong>backup folder</strong>, which is optional: pick one inside iCloud Drive or Google Drive and the backups go to your own cloud. One a day, plus one before every update; fourteen are kept.</p>
+
+    <p>Press "Start".</p>
+  </section>
+
+  <section class="step" id="modules">
+    <div class="step-num">03</div>
+    <h2>Modules</h2>
+
+    <p>Top right: <strong>Settings → Installed</strong>. Three layers, each sitting on top of the one before.</p>
+
+    <ul>
+      <li><strong>My profile</strong> — always on. Who you are, works and history, voice.</li>
+      <li><strong>Pursuits</strong> — the board, drafting, weekly opportunity scouting. Turn it on when you want to apply for things.</li>
+      <li><strong>Mail</strong> — connects Gmail; letters file themselves to lines and people; People, Timeline and Open cards come with it. <strong>Not open yet</strong>; you'll be told when it is.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="profile">
+    <div class="step-num">04</div>
+    <h2>Fill your profile</h2>
+
+    <p>Two ways, and you can mix them freely.</p>
+
+    <h3>A · By hand</h3>
+
+    <p>My profile → About you: name, website, visa, location, stage, funding preference. In the left column, "+ Add a section" lets you pick a built-in kind — works, statement, jobs, education, exhibitions, residencies, curating, skills, workshops — or name your own, say "residency log". That creates the first entry and opens it. After that, each section has "+ Add one" at the top.</p>
+
+    <h3>B · Let your AI tool do it</h3>
+
+    <p>Recommended, especially if you have a portfolio site.</p>
+
+    <ol class="spaced">
+      <li>Fairwind → Settings → Connect your AI tool → press <strong>Connect</strong> on the Claude desktop row. Codex and Gemini CLI users: your own row. Claude Code users: paste this in Terminal.
+        <div class="code-block" style="margin-top:.8rem"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><div class="code"><code>claude mcp add --transport http fairwind http://localhost:8788/mcp</code></div></div>
+      </li>
+      <li><strong>Quit Claude desktop completely and reopen it</strong> — Cmd-Q, not just closing the window.</li>
+      <li>Start a new chat. First check the connection:
+        <blockquote><p>What Fairwind tools do you have, and what does each do?</p></blockquote>
+        It should list a dozen tools whose names start with <code>fairwind_</code>. Then:
+        <blockquote><p>Read https://my-site.com and fill my works, exhibitions, residencies, education and statement into Fairwind. List first so nothing is duplicated; attach image links to each work; mark uncertain dates or organizations as draft. When done, tell me how many you added and which are uncertain.</p></blockquote>
+      </li>
+    </ol>
+
+    <p>Back in Fairwind, refresh and check each entry. Fix them on the page, or just tell it:</p>
+
+    <blockquote><p>The year on "XX" is wrong, it's 2023; "YY" is a group show, not a solo.</p></blockquote>
+
+    <p>Entries the AI imports count as finished, and Fairwind will use them. The ones it was unsure about are marked "In progress · not used yet" — once you've checked them, mark them finished. The section header has "Mark all finished".</p>
+
+    <p class="note"><strong>The structure is yours.</strong> Categories and fields aren't fixed. For example:</p>
+
+    <blockquote>
+      <p>I don't keep a job history, only works and the ideas behind them. Add a <code>meta.concept</code> to each work, two or three sentences.</p>
+      <p>Add a kind called "people I've worked with" and make one entry per curator and institution mentioned on the site.</p>
+    </blockquote>
+
+    <p class="note">The ChatGPT chat app can't connect — it only accepts public URLs. ChatGPT users install <strong>Codex</strong>, OpenAI's own agent, which signs in with a ChatGPT account.</p>
+  </section>
+
+  <section class="step" id="pursuits">
+    <div class="step-num">05</div>
+    <h2>Pursuits</h2>
+
+    <p>Turn on Pursuits in Settings and "Pursuits" appears in the top bar.</p>
+
+    <ul>
+      <li><strong>Weekly scout.</strong> Under Card tasks there is a built-in task that searches for opportunities every Monday morning based on your profile, and makes cards. Open it to change the schedule and the prompt — <code>{{画像}}</code> in the prompt is replaced by your profile. To try it now: "Run once now".</li>
+      <li><strong>Add a card by hand.</strong> Tell your AI tool:
+        <blockquote><p>Turn this link into a pursuit card: &lt;url&gt;. Take the deadline from the official page and say why it's worth it.</p></blockquote>
+      </li>
+      <li><strong>Opportunity pool.</strong> Everything ever seen, including what didn't become a card. "Pick up" puts it on the board.</li>
+    </ul>
+
+    <p>The board reads left to right: New → Matching → Writing together → Sent &amp; submitted → In conversation → Won / Paused. Open a card and the chat on the right is with Fairwind, which carries your whole profile and that card's full history.</p>
+
+    <p class="note"><strong>Sending is always your own hand.</strong> Fairwind drafts; you copy it into your mail client and send.</p>
+  </section>
+
+  <section class="step" id="day-to-day">
+    <div class="step-num">06</div>
+    <h2>Day to day</h2>
+
+    <ul>
+      <li><strong>Fairwind keeps running in the background.</strong> Closing the browser tab doesn't stop it — scheduled tasks and AI tools depend on it. Double-click Fairwind again to reopen the page. To quit for real: Settings → "Quit Fairwind".</li>
+      <li><strong>Where the data is.</strong> <code>~/Library/Application Support/Fairwind/</code> — <code>db/</code> the database, <code>files/</code> images and files, <code>judgments/</code> rules, <code>settings.json</code>, <code>fairwind.log</code>. Deleting that folder means starting over.</li>
+      <li><strong>Backup and restore.</strong> Settings → Backup → "Back up now". To restore, paste the path of a <code>.tar.gz</code>; it takes effect after you quit and reopen, and the old database is renamed, not deleted.</li>
+      <li><strong>Update.</strong> Settings → Version → "Check for updates".</li>
+      <li><strong>Change model or key.</strong> Settings → Model source. Keys are shown only as their first and last characters, never in full.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="trouble">
+    <div class="step-num">07</div>
+    <h2>Trouble</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Symptom</th><th>Usually</th><th>Do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Double-click does nothing, or the page won't open</td>
+            <td>The previous instance didn't exit cleanly</td>
+            <td>Double-click again; if it's still stuck, read the last lines of <code>fairwind.log</code></td>
+          </tr>
+          <tr>
+            <td>No Fairwind tools in the Claude chat</td>
+            <td>Claude wasn't fully quit</td>
+            <td>Cmd-Q and reopen. Fairwind must be running</td>
+          </tr>
+          <tr>
+            <td>"Connect" says it failed</td>
+            <td>Claude desktop isn't installed, or the config file isn't writable</td>
+            <td>Install Claude desktop; send the error text to Hu Di</td>
+          </tr>
+          <tr>
+            <td>The model doesn't answer, or errors</td>
+            <td>Wrong key, or no credit</td>
+            <td>Settings → Model source, switch</td>
+          </tr>
+          <tr>
+            <td>Update failed</td>
+            <td>Network</td>
+            <td>Try later; the old version still works</td>
+          </tr>
+          <tr>
+            <td>Language change didn't apply</td>
+            <td>—</td>
+            <td>The page reopens by itself; if not, refresh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>When you write to me, include the version — Settings → Version — and the last 30 lines of <code>fairwind.log</code>.</p>
+  </section>
+
+  <p class="end">Questions: <a href="mailto:hudi.creates@gmail.com">hudi.creates@gmail.com</a>. The install script and releases live at <a href="https://github.com/hudi-la/fairwind-releases" target="_blank" rel="noopener">github.com/hudi-la/fairwind-releases</a>. 这份指南的中文版在 <a href="https://github.com/hudi-la/fairwind-releases/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>。</p>
+
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const text = btn.closest('.code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1600);
+      }).catch(function(){
+        btn.textContent = 'Select it';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
