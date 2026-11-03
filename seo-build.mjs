@@ -118,7 +118,9 @@ function renderBlock(b, state){
       if (b.status) head += `<span class="wp-status"><span class="wp-dot"></span>${esc(b.status)}</span>`;
       const body = String(b.body||'').split(/\n+/).filter(p=>p.trim())
         .map(p=>`<p class="text-para">${esc(p.trim())}</p>`).join('');
-      return `<div class="wp-entry"><div class="wp-entry-head">${head}</div>${body}</div>`;
+      const logo = b.logo ? `<img class="wp-app-logo" src="${escAttr(b.logo)}" alt="${escAttr(b.name)} logo" width="64" height="64">` : '';
+      const links = b.links ? `<div class="wp-app-links">${b.links.map(l => `<a href="${escAttr(l.href)}"${l.href.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(l.label)}</a>`).join('')}</div>` : '';
+      return `<div class="wp-entry${b.app?' wp-app':''}"><div class="wp-entry-head">${logo}${head}</div>${body}${links}</div>`;
     }
     case 'cta':     return `<a class="block-cta" href="${escAttr(b.href||'#')}"${b.href&&b.href.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(b.label)}</a>`;
     case 'list':    return `<ul class="block-list">${(b.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;

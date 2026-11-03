@@ -628,6 +628,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -1200,12 +1209,12 @@ const PAGE_THE_WHEELS_NEVER_GOES_BACKWARD = {
     { type:"title", content:"The Wheels Never Go Backward" },
     { type:"image", url:"images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", thumb:"images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg", w:6000, h:4004 },
     { type:"caption", content:"The whole miniature city, its circular track and the train laid out from above." },
-    { type:"info", content:"2023  ·  California Institute of the Arts, Valencia; Cervera Yoon Gallery, Los Angeles  ·  Toy train, farm animal figurines, miniature city, found materials, light" },
+    { type:"info", content:"2023  ·  California Institute of the Arts, Valencia; Cevera Yoon Gallery, Los Angeles  ·  Toy train, farm animal figurines, miniature city, found materials, light" },
     { type:"text", content:`A toy train moves along a circular track laid through a miniature city. It pushes a cluster of farm animal figurines as it goes. Around the track, tiny human figures have been arranged in formations—rows, clusters, patterns—suggesting ceremony or governance, though what they are doing remains unclear. The sense of purpose accumulates, then disperses.
 
 When the gallery lights dim, the train's headlight throws the city's silhouette onto the wall in slow revolution. Buildings, figures, and animals rotate in shadow. No one is operating anything.
 
-The work has been shown twice. At CalArts, it occupied a corner of the gallery. At Cervera Yoon Gallery, it was installed in the bathroom—placed where visitors would encounter it while sitting on the toilet, alone, without the expectation of encountering art. There, an immersive, absurd experience unfolded.` },
+The work has been shown twice. At CalArts, it occupied a corner of the gallery. At Cevera Yoon Gallery, it was installed in the bathroom—placed where visitors would encounter it while sitting on the toilet, alone, without the expectation of encountering art. There, an immersive, absurd experience unfolded.` },
     { type:"video", url:"https://www.youtube.com/embed/QcO-RzPfh78" },
     { type:"image", url:"images/the-wheels-never-go-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg", thumb:"images/the-wheels-never-go-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg", w:7127, h:4757 },
     { type:"caption", content:"The city sits on stacked milk crates in a gallery corner, a pan hovering overhead." },
@@ -1536,24 +1545,37 @@ const PAGE_WRITING_PRACTICE = {
     { type:"heading", content:"Writing" },
     { type:"entry",
       name:"The Persona Commodity",
-      zh:"人格商品论",
       status:"In progress",
       body:`A short book of several essays on projection, value, and identity in the age of AI. It begins from a puzzle — why AI displaces the very engineers and designers who raced to master it, yet leaves the early-career artist, never secure to begin with, untouched — and argues that what resists automation was never emotion, creativity, or taste, but the human being as the most efficient vessel for others' projection. Persona becomes the commodity; projection becomes the business model.
 From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a "persona" that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.` },
 
     { type:"heading", content:"Practice" },
-    { type:"text", content:`In an intellectual world run in English, whether you can take an idea in and get an idea across — whether you are followed, taken seriously, allowed to land a thought — is gatekept by your fluency, and fluency has nothing to do with the quality of a thought. The same idea, worn in a second language, is slowed on the way in and discounted on the way out. Non-native speakers pay an invisible tax in both directions: reading is heavier, listening lags the room, speech comes hesitant, the mind underestimated and, too often, self-silenced. The injustice is precise — it penalizes not your thinking, but the linguistic shell it arrives in.
-This is where I begin to answer it — not with comprehension alone, and not rehearsal, but with equal participation in both directions: to take ideas in as fully and as fast as anyone, and to let your own move at the speed you think rather than the speed of your English. Reading, listening, speaking, writing — all of it is the instrument. Two tools carry it now, one for each direction — Lantern for taking ideas in, River for getting them out.` },
-    { type:"entry",
-      name:"River",
-      href:"https://card-writer.pages.dev",
-      zh:"写作 · writing",
-      status:"In progress" },
-    { type:"entry",
-      name:"Lantern",
-      href:"https://reading-companion.onrender.com/",
-      zh:"阅读 · reading",
-      status:"In progress" },
+    { type:"text", content:`I also build personal tools to support a more sustainable creative practice, and to make the conditions for pursuing that practice more equitable. Being able to read, express ideas, find opportunities, and sustain professional relationships should not depend so heavily on fluency in English or access to professional support.
+I build tools in response to these frictions, beginning with the ones I encounter in my own practice. Fairwind helps carry the work of finding opportunities and following through. River gives ideas room to take shape in writing. Lantern helps readers stay with a text in its original language, with fewer interruptions and a steadier pace. Together, they explore how more of our attention can remain with the work itself.` },
+    { type:"entry", app:true,
+      name:"Fairwind", logo:"/images/practice/fairwind.svg",
+      href:"https://fairwind.hudiworks.com/",
+      zh:"Creative production", status:"In progress",
+      body:`A creative producer for an artist’s practice. Fairwind helps carry the administrative work that runs through the creative process — keeping materials, opportunities, applications, and conversations connected as projects develop.
+Its purpose is to support making by reducing the mental load around it: the things to remember, the decisions to revisit, and the follow-ups that otherwise stay in the back of your mind. By helping organize and move this work forward, Fairwind leaves more attention and energy available for the creative work itself.`,
+      links:[{label:"Open Fairwind ↗",href:"https://fairwind.hudiworks.com/"}]
+    },
+    { type:"entry", app:true,
+      name:"River", logo:"/images/practice/river.svg",
+      href:"https://river.hudiworks.com/",
+      zh:"Writing", status:"In progress",
+      body:`A card-based writing space for ideas still finding their form. River approaches writing as a flow of fragments: a thought, a note, a passage — small pieces that can grow into a larger text.
+It is part of an ongoing exploration of how to get ideas out with less friction, especially when the speed of thought and the speed of writing in a second language do not match.`,
+      links:[{label:"Open River ↗",href:"https://river.hudiworks.com/"}]
+    },
+    { type:"entry", app:true,
+      name:"Lantern", logo:"/images/practice/lantern.svg",
+      href:"https://lantern.hudiworks.com/",
+      zh:"Reading", status:"In progress",
+      body:`A reading companion that helps you read in the original language and keep moving through the text without interruption.
+Lantern focuses on the pace of reading: reducing the stops and detours that slow you down in a second language, so you can stay with the original text and follow its flow.`,
+      links:[{label:"Open Lantern ↗",href:"https://lantern.hudiworks.com/"}]
+    },
   ]
 };
 
@@ -1980,9 +2002,15 @@ function renderBlocks(blocks, container) {
       container.appendChild(p);
     } else if (b.type === 'entry') {
       const wrap = document.createElement('div');
-      wrap.className = 'wp-entry';
+      wrap.className = b.app ? 'wp-entry wp-app' : 'wp-entry';
       const head = document.createElement('div');
       head.className = 'wp-entry-head';
+      if (b.logo) {
+        const logo = document.createElement('img');
+        logo.className = 'wp-app-logo'; logo.src = b.logo;
+        logo.alt = b.name + ' logo'; logo.width = 64; logo.height = 64;
+        head.appendChild(logo);
+      }
       const name = document.createElement(b.href ? 'a' : 'span');
       name.className = 'wp-name';
       name.textContent = b.name;
@@ -2013,6 +2041,15 @@ function renderBlocks(blocks, container) {
         p.textContent = para.trim();
         wrap.appendChild(p);
       });
+      if (b.links) {
+        const links = document.createElement('div'); links.className = 'wp-app-links';
+        b.links.forEach(link => {
+          const a = document.createElement('a'); a.href = link.href; a.textContent = link.label;
+          if (link.href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+          links.appendChild(a);
+        });
+        wrap.appendChild(links);
+      }
       container.appendChild(wrap);
     } else if (b.type === 'cta') {
       const a = document.createElement('a');
