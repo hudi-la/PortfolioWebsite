@@ -93,7 +93,10 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 .work-index{
   flex:0 0 200px;
   display:flex;flex-direction:column;
-  position:sticky;top:calc(var(--topbar-h) + 1.4rem);
+  position:fixed;top:calc(var(--topbar-h) + 1.4rem);
+  width:200px;
+  max-height:calc(100dvh - var(--topbar-h) - 2.8rem);
+  overflow-y:auto;overscroll-behavior:contain;
   align-self:flex-start;
 }
 .work-index a{
@@ -217,7 +220,8 @@ a{color:inherit;text-decoration:none;cursor:pointer}
 
 /* ── SELECTED WORKS: vertical index + grid ── */
 #works-view{display:none;width:100%;padding:1.4rem var(--gutter) 4rem;}
-.works-layout{display:flex;gap:2.4rem;align-items:flex-start;}
+.works-layout{display:flex;gap:2.4rem;align-items:flex-start;padding-left:calc(200px + 2.4rem);}
+.work-index{margin-left:calc(-200px - 2.4rem);}
 .works-grids{flex:1 1 auto;min-width:0;}
 .works-section-label{
   font-size:.75rem;
@@ -704,9 +708,9 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 /* ── PAGE TRANSITIONS ── */
 @keyframes pageFadeIn{
   from{opacity:0;transform:translateY(7px)}
-  to{opacity:1;transform:translateY(0)}
+  to{opacity:1;transform:none}
 }
-.page-enter{animation:pageFadeIn .2s ease both}
+.page-enter{animation:pageFadeIn .2s ease backwards}
 
 /* ── MOBILE NAV (burger lives inside the top bar) ── */
 .burger{
@@ -758,7 +762,7 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   .essay-para{font-size:var(--body-font);line-height:1.6;margin-bottom:1.6rem}
   .essay-head{font-size:1.02rem;margin:2.2rem 0 .8rem}
   .works-section-label{margin:1.4rem 0 .5rem}
-  .works-layout{display:block}
+  .works-layout{display:block;padding-left:0}
   .work-index{display:none}       /* mobile: full-width content / grid is enough */
   .g-grid{grid-template-columns:repeat(2,1fr);gap:.4rem;padding:0}
   /* on touch, overlay always visible (no hover) */
