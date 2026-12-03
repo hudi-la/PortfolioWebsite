@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:3/4;height:auto;object-fit:cover}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -1029,42 +1035,28 @@ const PAGE_WE_TALKED_A_DOOR = {
       "type": "caption",
       "content": "Inside the tent: Charlie, Lucy, and Kaka around the table and live text display. Panorama stitched from two photographs."
     },
+{
+  "type": "grid",
+  "cols": 3,
+  "portraits": true,
+  "images": [
     {
-      "type": "image",
       "url": "images/we-talked-a-door-into-being/charlie.jpg",
-      "thumb": "images/we-talked-a-door-into-being/charlie.jpg",
-      "w": 1733,
-      "h": 2600,
-      "name": "Charlie, with exposed mechanisms, shaggy fur, red ribbons, and a heart on the chest."
+      "name": "Charlie, with exposed mechanisms, shaggy fur, red ribbons, and a heart on the chest.",
+      "position": "50% 25%"
     },
     {
-      "type": "caption",
-      "content": "Charlie, with exposed mechanisms, shaggy fur, red ribbons, and a heart on the chest."
-    },
-    {
-      "type": "image",
       "url": "images/we-talked-a-door-into-being/lucy.jpg",
-      "thumb": "images/we-talked-a-door-into-being/lucy.jpg",
-      "w": 1733,
-      "h": 2600,
-      "name": "Lucy, the smallest of the three, perched above the table in a fabric body with small outstretched arms."
+      "name": "Lucy, the smallest of the three, perched above the table in a fabric body with small outstretched arms.",
+      "position": "50% 75%"
     },
     {
-      "type": "caption",
-      "content": "Lucy, the smallest of the three, perched above the table in a fabric body with small outstretched arms."
-    },
-    {
-      "type": "image",
       "url": "images/we-talked-a-door-into-being/kaka.jpg",
-      "thumb": "images/we-talked-a-door-into-being/kaka.jpg",
-      "w": 1733,
-      "h": 2600,
-      "name": "Kaka rises above the others, with translucent bows, a long exposed neck, and a glass bowl at the base."
-    },
-    {
-      "type": "caption",
-      "content": "Kaka rises above the others, with translucent bows, a long exposed neck, and a glass bowl at the base."
-    },
+      "name": "Kaka rises above the others, with translucent bows, a long exposed neck, and a glass bowl at the base.",
+      "position": "50% 25%"
+    }
+  ]
+},
     {
       "type": "image",
       "url": "images/we-talked-a-door-into-being/live-dialogue.jpg",
@@ -2231,15 +2223,22 @@ function renderBlocks(blocks, container) {
       div.addEventListener('pointerup', () => div.classList.remove('loupe-active'));
     } else if (b.type === 'grid') {
       const div = document.createElement('div');
-      div.className = 'block-grid';
+      div.className = 'block-grid' + (b.portraits ? ' puppet-portraits' : '');
       div.style.gridTemplateColumns = `repeat(${Math.min(b.cols||2, b.images.length)}, 1fr)`;
       b.images.forEach(gi => {
         const img = document.createElement('img');
         img.src = gi.url;               // detail-page grid images show the full-res original
-        img.alt = '';
+        img.alt = gi.name || '';
         img.loading = 'lazy';
         registerLb(img, gi.url);
-        div.appendChild(img);
+        if (b.portraits) {
+          img.style.objectPosition = gi.position || '50% 50%';
+          const figure = document.createElement('figure');
+          const caption = document.createElement('figcaption');
+          caption.className = 'block-caption';
+          caption.textContent = gi.name || '';
+          figure.append(img, caption); div.appendChild(figure);
+        } else { div.appendChild(img); }
       });
       container.appendChild(div);
     } else if (b.type === 'caption') {

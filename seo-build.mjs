@@ -97,6 +97,10 @@ function renderBlock(b, state){
     case 'loupe':
       return `<div class="block-loupe"><img src="${escAttr(imgAbs(b.url))}" alt="${escAttr(b.strip||b.name||'')}" loading="lazy" draggable="false"></div>`;
     case 'grid': {
+      if (b.portraits) {
+        const items = b.images.map(gi => `<figure><img src="${escAttr(imgAbs(gi.url))}" alt="${escAttr(gi.name||'')}" loading="lazy" style="object-position:${escAttr(gi.position||'50% 50%')}"><figcaption class="block-caption">${esc(gi.name||'')}</figcaption></figure>`).join('');
+        return `<div class="block-grid puppet-portraits" style="grid-template-columns:repeat(3,1fr)">${items}</div>`;
+      }
       const cols = Math.min(b.cols||2, (b.images||[]).length||1);
       const imgs = (b.images||[]).map(gi => `<img src="${escAttr(imgAbs(gi.url))}" alt="" loading="lazy">`).join('');
       return `<div class="block-grid" style="grid-template-columns:repeat(${cols},1fr)">${imgs}</div>`;
