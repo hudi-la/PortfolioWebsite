@@ -103,7 +103,7 @@ function renderBlock(b, state){
       }
       const cols = Math.min(b.cols||2, (b.images||[]).length||1);
       const imgs = (b.images||[]).map(gi => `<img src="${escAttr(imgAbs(gi.url))}" alt="" loading="lazy">`).join('');
-      return `<div class="block-grid" style="grid-template-columns:repeat(${cols},1fr)">${imgs}</div>`;
+      return `<div class="block-grid" style="grid-template-columns:${escAttr(b.columns||`repeat(${cols},1fr)`)}">${imgs}</div>`;
     }
     case 'caption': return `<div class="block-caption">${esc(b.content)}</div>`;
     case 'text': {
