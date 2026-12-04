@@ -808,6 +808,11 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
 </style>
 </head>
 <body>
@@ -973,7 +978,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/tent-exterior.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "A tent of layered fabrics rises from the gallery floor. Warm light inside meets the blue light of the surrounding room."
+      "name": "A tent of layered fabrics rises from the gallery floor. Warm light inside meets the blue light of the surrounding room.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "info",
@@ -989,7 +995,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/tent-threshold.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "At the opening, a visitor sits just inside the fabric enclosure, between the gallery and the puppets’ room."
+      "name": "At the opening, a visitor sits just inside the fabric enclosure, between the gallery and the puppets’ room.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "caption",
@@ -1001,7 +1008,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/culturehub-103.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "Visitors sit beside the table and join the conversation with the puppets."
+      "name": "Visitors sit beside the table and join the conversation with the puppets.",
+      "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
     },
     {
       "type": "caption",
@@ -1013,7 +1021,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/three-puppets-panorama.jpg",
       "w": 2600,
       "h": 2170,
-      "name": "Inside the tent: Charlie, Lucy, and Kaka around the table and live text display. Panorama stitched from two photographs."
+      "name": "Inside the tent: Charlie, Lucy, and Kaka around the table and live text display. Panorama stitched from two photographs.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "caption",
@@ -1026,15 +1035,18 @@ const PAGE_WE_TALKED_A_DOOR = {
       "images": [
         {
           "url": "images/we-talked-a-door-into-being/culturehub-113.jpg",
-          "name": "Charlie often demonstrates its cleverness by correcting others."
+          "name": "Charlie often demonstrates its cleverness by correcting others.",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
           "url": "images/we-talked-a-door-into-being/culturehub-513.jpg",
-          "name": "Lucy’s greatest fear is being disliked."
+          "name": "Lucy’s greatest fear is being disliked.",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
           "url": "images/we-talked-a-door-into-being/culturehub-371.jpg",
-          "name": "Kaka believes everyone must be captivated by its beauty and success."
+          "name": "Kaka believes everyone must be captivated by its beauty and success.",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         }
       ],
       "columns": "1.5fr .5625fr .5625fr"
@@ -1049,7 +1061,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/live-dialogue.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "The live display brings the characters’ words and private thoughts into a moving field of text."
+      "name": "The live display brings the characters’ words and private thoughts into a moving field of text.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "caption",
@@ -1061,7 +1074,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/nest-lamp-0129.jpg",
       "w": 1733,
       "h": 2600,
-      "name": "A nest of pale blue eggs rests beside a lamp, among shells and gathered objects."
+      "name": "A nest of pale blue eggs rests beside a lamp, among shells and gathered objects.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1069,13 +1083,15 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0137.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "Small gathered objects rest on the table beneath Charlie, beside the lamp."
+      "name": "Small gathered objects rest on the table beneath Charlie, beside the lamp.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
       "url": "images/we-talked-a-door-into-being/selected-0070.jpg",
       "thumb": "images/we-talked-a-door-into-being/selected-0070.jpg",
-      "name": "An overhead view of the table and puppets inside the tent."
+      "name": "An overhead view of the table and puppets inside the tent.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "caption",
@@ -1087,7 +1103,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/gallery-overview.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "The installation across the length of the gallery, with a miniature landscape leading toward the tent."
+      "name": "The installation across the length of the gallery, with a miniature landscape leading toward the tent.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1095,7 +1112,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0227.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "Outside the tent, small constructions, cables, wood, and found objects form a scattered city on the gallery floor."
+      "name": "Outside the tent, small constructions, cables, wood, and found objects form a scattered city on the gallery floor.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1103,23 +1121,28 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0206.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "A moka pot and miniature cows stand below a row of kitchen whisks."
+      "name": "A moka pot and miniature cows stand below a row of kitchen whisks.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "grid",
       "cols": 2,
       "images": [
         {
-          "url": "images/we-talked-a-door-into-being/detail-0300-straight.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0300-straight.jpg",
+          "credit": "Photo: Siqi Fan."
         },
         {
-          "url": "images/we-talked-a-door-into-being/detail-0302-straight.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0302-straight.jpg",
+          "credit": "Photo: Siqi Fan."
         },
         {
-          "url": "images/we-talked-a-door-into-being/detail-0296-straight.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0296-straight.jpg",
+          "credit": "Photo: Siqi Fan."
         },
         {
-          "url": "images/we-talked-a-door-into-being/detail-0305-straight.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0305-straight.jpg",
+          "credit": "Photo: Siqi Fan."
         }
       ]
     },
@@ -1129,7 +1152,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0244.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "Small white components and found objects form a miniature architectural arrangement along the gallery wall."
+      "name": "Small white components and found objects form a miniature architectural arrangement along the gallery wall.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1137,7 +1161,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/figure-structure.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "White sculptural forms cluster on a black plinth, with loose pieces and a ladder at their feet."
+      "name": "White sculptural forms cluster on a black plinth, with loose pieces and a ladder at their feet.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1145,17 +1170,20 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0350.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "A miniature sculptural landscape and a tall flower-like form occupy the top of a speaker."
+      "name": "A miniature sculptural landscape and a tall flower-like form occupy the top of a speaker.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "grid",
       "cols": 2,
       "images": [
         {
-          "url": "images/we-talked-a-door-into-being/detail-0341.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0341.jpg",
+          "credit": "Photo: Siqi Fan."
         },
         {
-          "url": "images/we-talked-a-door-into-being/detail-0342.jpg"
+          "url": "images/we-talked-a-door-into-being/detail-0342.jpg",
+          "credit": "Photo: Siqi Fan."
         }
       ]
     },
@@ -1165,7 +1193,8 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/selected-0194.jpg",
       "w": 2455,
       "h": 1588,
-      "name": "A view across the gallery: the tent stands amid a miniature landscape of found objects and small constructions."
+      "name": "A view across the gallery: the tent stands amid a miniature landscape of found objects and small constructions.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "grid",
@@ -1173,13 +1202,16 @@ const PAGE_WE_TALKED_A_DOOR = {
       "columns": "0.666667fr 1.777778fr 1.5fr",
       "images": [
         {
-          "url": "images/we-talked-a-door-into-being/visitors-79.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-79.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
-          "url": "images/we-talked-a-door-into-being/visitors-592.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-592.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
-          "url": "images/we-talked-a-door-into-being/visitors-203.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-203.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         }
       ]
     },
@@ -1189,13 +1221,16 @@ const PAGE_WE_TALKED_A_DOOR = {
       "columns": "1.777778fr 1.5fr 0.5625fr",
       "images": [
         {
-          "url": "images/we-talked-a-door-into-being/visitors-1087.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-1087.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
-          "url": "images/we-talked-a-door-into-being/visitors-159.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-159.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         },
         {
-          "url": "images/we-talked-a-door-into-being/visitors-818.jpg"
+          "url": "images/we-talked-a-door-into-being/visitors-818.jpg",
+          "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
         }
       ]
     },
@@ -1209,7 +1244,7 @@ const PAGE_WE_TALKED_A_DOOR = {
     },
     {
       "type": "text",
-      "content": "Photography: Siqi Fan.\n\nAnimatronic eye mechanisms adapted from EyeMech ε3.2 (Animatronic Eye Mechanism) by Will Cogley."
+      "content": "\nAnimatronic eye mechanisms adapted from EyeMech ε3.2 (Animatronic Eye Mechanism) by Will Cogley."
     },
     {
       "type": "cta",
@@ -2189,6 +2224,7 @@ function renderBlocks(blocks, container) {
       img.loading = isPortraitHero ? 'eager' : 'lazy';
       registerLb(img, b.url);
       div.appendChild(img);
+      if (b.credit) { div.classList.add('credited-image'); const c=document.createElement('div'); c.className='photo-credit'; c.textContent=b.credit; div.appendChild(c); }
       container.appendChild(div);
     } else if (b.type === 'loupe') {
       const div = document.createElement('div');
@@ -2237,7 +2273,7 @@ function renderBlocks(blocks, container) {
       div.addEventListener('pointerup', () => div.classList.remove('loupe-active'));
     } else if (b.type === 'grid') {
       const div = document.createElement('div');
-      div.className = 'block-grid' + (b.portraits ? ' puppet-portraits' : '');
+      div.className = 'block-grid' + (b.portraits ? ' puppet-portraits' : '') + (b.images.some(i=>i.credit) ? ' credited-grid' : '');
       div.style.gridTemplateColumns = b.columns || `repeat(${Math.min(b.cols||2, b.images.length)}, 1fr)`;
       b.images.forEach(gi => {
         const img = document.createElement('img');
@@ -2251,8 +2287,8 @@ function renderBlocks(blocks, container) {
           const caption = document.createElement('figcaption');
           caption.className = 'block-caption';
           caption.textContent = gi.name || '';
-          figure.append(img, caption); div.appendChild(figure);
-        } else { div.appendChild(img); }
+          figure.appendChild(img); if(gi.credit){const c=document.createElement('div'); c.className='photo-credit'; c.textContent=gi.credit; figure.appendChild(c);} figure.appendChild(caption); div.appendChild(figure);
+        } else if(gi.credit){const f=document.createElement('figure'); const c=document.createElement('figcaption'); c.className='photo-credit'; c.textContent=gi.credit; f.append(img,c); div.appendChild(f);} else { div.appendChild(img); }
       });
       container.appendChild(div);
     } else if (b.type === 'caption') {
