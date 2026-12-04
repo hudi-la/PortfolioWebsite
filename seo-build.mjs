@@ -99,14 +99,14 @@ function renderBlock(b, state){
       return `<div class="block-loupe"><img src="${escAttr(imgAbs(b.url))}" alt="${escAttr(b.strip||b.name||'')}" loading="lazy" draggable="false"></div>`;
     case 'grid': {
       if (b.portraits) {
-        const items = b.images.map(gi => `<figure><img src="${escAttr(imgAbs(gi.url))}" alt="${escAttr(gi.name||'')}" loading="lazy" style="object-position:${escAttr(gi.position||'50% 50%')}">${photoCredit(gi)}<figcaption class="block-caption">${esc(gi.name||'')}</figcaption></figure>`).join('');
+        const items = b.images.map(gi => `<figure><img src="${escAttr(imgAbs(gi.url))}" alt="${escAttr(gi.name||'')}" loading="lazy" style="object-position:${escAttr(gi.position||'50% 50%')}"><figcaption class="block-caption">${esc(gi.name||'')}${gi.credit?` <span class="photo-credit">${esc(gi.credit)}</span>`:''}</figcaption></figure>`).join('');
         return `<div class="block-grid credited-grid puppet-portraits" style="grid-template-columns:${escAttr(b.columns||'repeat(3,1fr)')}">${items}</div>`;
       }
       const cols = Math.min(b.cols||2, (b.images||[]).length||1);
       const imgs = (b.images||[]).map(gi => `${gi.credit?'<figure>':''}<img src="${escAttr(imgAbs(gi.url))}" alt="" loading="lazy">${photoCredit(gi)}${gi.credit?'</figure>':''}`).join('');
       return `<div class="block-grid${b.images.some(i=>i.credit)?' credited-grid':''}" style="grid-template-columns:${escAttr(b.columns||`repeat(${cols},1fr)`)}">${imgs}</div>`;
     }
-    case 'caption': return `<div class="block-caption">${esc(b.content)}</div>`;
+    case 'caption': return `<div class="block-caption">${esc(b.content)}${b.credit?` <span class="photo-credit">${esc(b.credit)}</span>`:''}</div>`;
     case 'text': {
       const paras = String(b.content).split(/\n+/).filter(p=>p.trim());
       const ps = paras.map((para,idx)=>`<p class="${metaLine(para.trim(),idx)?'text-meta':'text-para'}">${esc(para.trim()).replaceAll('Echo Chamber Realms', '<a href="/works/echo-chamber-realms/">Echo Chamber Realms</a>')}</p>`).join('');

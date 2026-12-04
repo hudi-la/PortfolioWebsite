@@ -995,12 +995,12 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/tent-threshold.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "At the opening, a visitor sits just inside the fabric enclosure, between the gallery and the puppets’ room.",
-      "credit": "Photo: Siqi Fan."
+      "name": "At the opening, a visitor sits just inside the fabric enclosure, between the gallery and the puppets’ room."
     },
     {
       "type": "caption",
-      "content": "The tent gives visitors and characters a relatively private space in which to spend time together."
+      "content": "The tent gives visitors and characters a relatively private space in which to spend time together.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1008,12 +1008,12 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/culturehub-103.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "Visitors sit beside the table and join the conversation with the puppets.",
-      "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
+      "name": "Visitors sit beside the table and join the conversation with the puppets."
     },
     {
       "type": "caption",
-      "content": "Visitors speak directly with the characters. There is no fixed speaking order: each character can decide whether to join the conversation."
+      "content": "Visitors speak directly with the characters. There is no fixed speaking order: each character can decide whether to join the conversation.",
+      "credit": "Photo Courtesy of CultureHub LA & Heather Seybolt."
     },
     {
       "type": "image",
@@ -1021,12 +1021,12 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/three-puppets-panorama.jpg",
       "w": 2600,
       "h": 2170,
-      "name": "Inside the tent: Charlie, Lucy, and Kaka around the table and live text display. Panorama stitched from two photographs.",
-      "credit": "Photo: Siqi Fan."
+      "name": "Inside the tent: Charlie, Lucy, and Kaka around the table and live text display. Panorama stitched from two photographs."
     },
     {
       "type": "caption",
-      "content": "Each character has memories of its creation and early surroundings, alongside a longer-term memory of subsequent exchanges. These different histories shape how they interpret a shared conversation."
+      "content": "Each character has memories of its creation and early surroundings, alongside a longer-term memory of subsequent exchanges. These different histories shape how they interpret a shared conversation.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "grid",
@@ -1061,12 +1061,12 @@ const PAGE_WE_TALKED_A_DOOR = {
       "thumb": "images/we-talked-a-door-into-being/live-dialogue.jpg",
       "w": 2600,
       "h": 1733,
-      "name": "The live display brings the characters’ words and private thoughts into a moving field of text.",
-      "credit": "Photo: Siqi Fan."
+      "name": "The live display brings the characters’ words and private thoughts into a moving field of text."
     },
     {
       "type": "caption",
-      "content": "Each character has access to the group’s spoken conversation and its own private thoughts, but not to the private thoughts of the others."
+      "content": "Each character has access to the group’s spoken conversation and its own private thoughts, but not to the private thoughts of the others.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -1090,12 +1090,12 @@ const PAGE_WE_TALKED_A_DOOR = {
       "type": "image",
       "url": "images/we-talked-a-door-into-being/selected-0070.jpg",
       "thumb": "images/we-talked-a-door-into-being/selected-0070.jpg",
-      "name": "An overhead view of the table and puppets inside the tent.",
-      "credit": "Photo: Siqi Fan."
+      "name": "An overhead view of the table and puppets inside the tent."
     },
     {
       "type": "caption",
-      "content": "Making the puppets smaller allowed the conversation to move onto a coffee table, bringing visitors and characters into closer physical proximity."
+      "content": "Making the puppets smaller allowed the conversation to move onto a coffee table, bringing visitors and characters into closer physical proximity.",
+      "credit": "Photo: Siqi Fan."
     },
     {
       "type": "image",
@@ -2287,7 +2287,7 @@ function renderBlocks(blocks, container) {
           const caption = document.createElement('figcaption');
           caption.className = 'block-caption';
           caption.textContent = gi.name || '';
-          figure.appendChild(img); if(gi.credit){const c=document.createElement('div'); c.className='photo-credit'; c.textContent=gi.credit; figure.appendChild(c);} figure.appendChild(caption); div.appendChild(figure);
+          figure.appendChild(img); if(gi.credit){const c=document.createElement('span'); c.className='photo-credit'; c.textContent=' '+gi.credit; caption.appendChild(c);} figure.appendChild(caption); div.appendChild(figure);
         } else if(gi.credit){const f=document.createElement('figure'); const c=document.createElement('figcaption'); c.className='photo-credit'; c.textContent=gi.credit; f.append(img,c); div.appendChild(f);} else { div.appendChild(img); }
       });
       container.appendChild(div);
@@ -2295,6 +2295,7 @@ function renderBlocks(blocks, container) {
       const div = document.createElement('div');
       div.className = 'block-caption';
       div.textContent = b.content;
+      if(b.credit){const c=document.createElement('span'); c.className='photo-credit'; c.textContent=' '+b.credit; div.appendChild(c);}
       container.appendChild(div);
     } else if (b.type === 'text') {
       const wrap = document.createElement('div');
