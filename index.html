@@ -2310,7 +2310,11 @@ function renderBlocks(blocks, container) {
           (idx === 0 && para.length < 60 && !/[.!?]$/.test(para))
         );
         p.className = isMeta ? 'text-meta' : 'text-para';
-        p.textContent = para.trim();
+        const parts = para.trim().split('Echo Chamber Realms');
+        parts.forEach((part, i) => {
+          if (i) { const a=document.createElement('a'); a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; p.appendChild(a); }
+          p.appendChild(document.createTextNode(part));
+        });
         wrap.appendChild(p);
       });
       container.appendChild(wrap);
@@ -2367,7 +2371,11 @@ function renderBlocks(blocks, container) {
       (b.body || '').split(/\n+/).filter(p => p.trim()).forEach(para => {
         const p = document.createElement('p');
         p.className = 'text-para';
-        p.textContent = para.trim();
+        const parts = para.trim().split('Echo Chamber Realms');
+        parts.forEach((part, i) => {
+          if (i) { const a=document.createElement('a'); a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; p.appendChild(a); }
+          p.appendChild(document.createTextNode(part));
+        });
         wrap.appendChild(p);
       });
       if (b.links) {

@@ -109,7 +109,7 @@ function renderBlock(b, state){
     case 'caption': return `<div class="block-caption">${esc(b.content)}</div>`;
     case 'text': {
       const paras = String(b.content).split(/\n+/).filter(p=>p.trim());
-      const ps = paras.map((para,idx)=>`<p class="${metaLine(para.trim(),idx)?'text-meta':'text-para'}">${esc(para.trim())}</p>`).join('');
+      const ps = paras.map((para,idx)=>`<p class="${metaLine(para.trim(),idx)?'text-meta':'text-para'}">${esc(para.trim()).replaceAll('Echo Chamber Realms', '<a href="/works/echo-chamber-realms/">Echo Chamber Realms</a>')}</p>`).join('');
       return `<div class="text-block-wrap">${ps}</div>`;
     }
     case 'lead':    return `<div class="bio-heading">${esc(b.content)}</div>`;
