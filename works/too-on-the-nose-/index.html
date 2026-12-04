@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,19 +838,13 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-loupe"><img src="/images/too-on-the-nose-/strips/hero.jpg" alt="Too On the Nose" loading="lazy" draggable="false"></div>
-<div class="block-caption">Self-portrait — the work's title, worn on the nose and legible only under the lens.</div>
 
 <div class="text-block-wrap"><p class="text-para">A table in a dim room holds clusters of small photographs; to see them clearly, visitors lean in with a magnifier. Each is a blurred self-portrait of the artist, the face almost dissolving, with one thing held in focus: a narrow paper strip across the nose.</p><p class="text-para">The strips carry flat, first-person statements, deadpan and declarative. Some stand alone and contradict one another: I am a digital generated person. I have no feeling. Love me. Hate me. There is no me. Others run as short sequences that build a claim and then pull the floor from under it — I have a mother. I have met my mother. I am going to be a mother. Or not. Others still run like deadpan logic that circles from the self out to capital and back, collapsing the human into the animal along the way: a human. Human need money. Capitalism. an ape. Apes need money. Read one after another, they sound like a self being assembled and unmade in the same breath — the wish to be wanted, the dare to be despised, the numbness, lineage and the question of passing it on, the mock-logic that carries a private face all the way to the market — and under all of it, the suspicion that the face in focus belongs to no one, or to something generated. The portrait stays soft; only the claim on the nose is sharp.</p><p class="text-para">What looks like a self-portrait becomes a question about whether there is a self to portray at all — identity as a stack of demands and disavowals pinned to a face, as open to performance, or to generation, as anything else.</p></div>
 <div class="block-img"><img src="/images/too-on-the-nose-/U1474053190666685241438362294343_IMG_3026_1.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">From the doorway, a single lit table waits in the dark; a critique note hangs nearby.</div>
 <div class="block-img"><img src="/images/too-on-the-nose-/T1474037251702128120479159834695_IMG_3000_1.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">In the gallery: projector, magnifier lamp, and grids of the small prints share one table.</div>
 <div class="block-img"><img src="/images/too-on-the-nose-/V1474061562684589606370944112711_IMG_3001_1.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The lamp's lens hovers over two clusters of the same repeated portrait.</div>
 <div class="block-img"><img src="/images/too-on-the-nose-/A1474032715057464584941711808583_IMG_2987.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The magnifier ring rests low over rows of the repeated face.</div>
 <div class="block-img"><img src="/images/too-on-the-nose-/B1474033298620213356743377180743_IMG_2963.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Through the lens, a paper strip on the nose comes into focus.</div>
 <div class="text-block-wrap"><p class="text-para">Fourteen self-portraits carry the strips. Move the magnifier across each nose to read what it says.</p></div>
 <h2 class="block-heading">The self</h2>
 <div class="block-loupe"><img src="/images/too-on-the-nose-/strips/01.jpg" alt="I am a digital generated person" loading="lazy" draggable="false"></div>

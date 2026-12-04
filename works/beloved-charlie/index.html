@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,36 +838,24 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/beloved-charlie/L1473969774360856718329987881031_IMG_2915.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Charlie, the full gray puppet, moves through a living-room performance.</div>
+<div class="block-caption">Matrilineal Ambivalences, HomeLA, Venice, 2023. <span class="photo-credit">Photo Courtesy of HomeLA.</span></div>
 
-<div class="text-block-wrap"><p class="text-para">Charlie first appeared in Matrilineal Ambivalences, an interactive theater production, as the family dog. The puppet moved through the domestic performance space, receiving affection from actors and audience members who tended to reach down without deciding to. Charlie accepted this. Charlie was difficult not to touch.</p><p class="text-para">Charlie has that sugary but biting vibe. From the vantage point of a dog—excluded from conversation, present for everything—Charlie observed the household's dynamics and sought affection with an attitude that is overly eager to appear well-behaved and loyal, and showed off his intelligence through a critical take on reality.</p><p class="text-para">After the production, Charlie didn't stop working. The puppet appeared at parties, at gallery events, in hallways and public area—situations with no defined stage. Each context produced different encounters, and the character adapted to all of them.</p><p class="text-para">Charlie later became the central puppet in Echo Chamber Realms, now mechanized and running an AI personality modeled on the original character. The new Charlie holds the same quality: perceptive, affectionate, and slightly too honest about what it notices.</p></div>
-<div class="block-img"><img src="/images/beloved-charlie/X1473969774139495789445473261639_IMG_2914-1.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A performer addresses seated guests while Charlie waits among them.</div>
-<div class="block-img"><img src="/images/beloved-charlie/N1473969774379303462403697432647_IMG_2983.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">At the threshold, Charlie leans toward visitors gathered in the doorway.</div>
-<div class="block-img"><img src="/images/beloved-charlie/G1473969774416196950551116535879_IMG_3093.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Dusk by the Venice canals; the audience watches by candlelight.</div>
+<div class="text-block-wrap"><p class="text-para">Charlie first appeared in Matrilineal Ambivalences, an interactive theater production, as the family dog. The puppet moved through the domestic performance space, receiving affection from actors and audience members who tended to reach down without deciding to. Charlie accepted this. Charlie was difficult not to touch.</p><p class="text-para">Charlie has that sugary but biting vibe. From the vantage point of a dog—excluded from conversation, present for everything—Charlie observed the household's dynamics and sought affection with an attitude that is overly eager to appear well-behaved and loyal, and showed off his intelligence through a critical take on reality.</p><p class="text-para">After the production, Charlie didn't stop working. The puppet appeared at parties, at gallery events, in hallways and public area—situations with no defined stage. Each context produced different encounters, and the character adapted to all of them.</p><p class="text-para">Charlie later became the central puppet in <a href="/works/echo-chamber-realms/">Echo Chamber Realms</a>, now mechanized and running an AI personality modeled on the original character. The new Charlie holds the same quality: perceptive, affectionate, and slightly too honest about what it notices.</p></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/X1473969774139495789445473261639_IMG_2914-1.jpg" alt="" loading="lazy"><div class="photo-credit">Photo Courtesy of HomeLA.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/N1473969774379303462403697432647_IMG_2983.jpg" alt="" loading="lazy"><div class="photo-credit">Photo Courtesy of HomeLA.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/G1473969774416196950551116535879_IMG_3093.jpg" alt="" loading="lazy"><div class="photo-credit">Photo Courtesy of HomeLA.</div></div>
 <div class="block-img"><img src="/images/beloved-charlie/X1473958394343076718023081351239_IMG_2657.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A handler walks Charlie down a campus hallway.</div>
-<div class="block-img"><img src="/images/beloved-charlie/G1474521957556198917487911131207_IMG_2649.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A sign by the corridor reads: no animals allowed.</div>
-<div class="block-img"><img src="/images/beloved-charlie/J1473958394140162533212276283463_IMG_2645.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Charlie pauses at the soda counter, nosing toward the drinks.</div>
-<div class="block-img"><img src="/images/beloved-charlie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">He lingers at the salad bar, surveying the trays of greens.</div>
-<div class="block-img"><img src="/images/beloved-charlie/W1473958394232396253580824041543_IMG_2651.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A cafeteria worker grins and gives Charlie a thumbs-up.</div>
-<div class="block-img"><img src="/images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The same man reaches out to pat Charlie on the snout.</div>
+<div class="block-caption">CalArts, April 29, 2023. <span class="photo-credit">Photo: An Lee.</span></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/G1474521957556198917487911131207_IMG_2649.JPG" alt="" loading="lazy"><div class="photo-credit">Photo: An Lee.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/J1473958394140162533212276283463_IMG_2645.JPG" alt="" loading="lazy"><div class="photo-credit">Photo: An Lee.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/L1473960789376093528102715414599_Hu-Di_Beloved-Charlie_flexible-size.JPG" alt="" loading="lazy"><div class="photo-credit">Photo: An Lee.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/W1473958394232396253580824041543_IMG_2651.JPG" alt="" loading="lazy"><div class="photo-credit">Photo: An Lee.</div></div>
+<div class="block-img credited-image"><img src="/images/beloved-charlie/W1473958394213949509507114489927_IMG_2650.JPG" alt="" loading="lazy"><div class="photo-credit">Photo: An Lee.</div></div>
 <div class="block-img"><img src="/images/beloved-charlie/R1473976144150712578754127747143_Hu-Di_Beloved-CharliePuppet_flexible-size.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Charlie's pelt drapes a chair and tripod, set for an interview.</div>
 <div class="block-img"><img src="/images/beloved-charlie/O1473976862171778903824714848327_DSCF9651-copy.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Handwritten cards hold the dog's questions and answers about the family.</div>
 <div class="block-img"><img src="/images/beloved-charlie/R1473962289188620441057809553479_Hu-Di_Beloved-Charliekennel_4-4-6-.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Charlie's house: a cardboard shell drawn over, a plush dog inside.</div>
 <div class="block-img"><img src="/images/beloved-charlie/K1473968216957594807253673596999_IMG_2655.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Charlie crouches beside his lettered house, settling in.</div>
-<div class="block-caption">Performance: Hu Di, Nic Brannen, Jinpei, Lillian Xintong Li, Zoe Z Zhou.   Photographs: Hu Di, An Lee.   Thanks: HomeLA, Young Joon Kwak, Tom Leeser, Kim Ye, CalArts 50th Anniversary.</div></div>
+<div class="block-caption">Performance: Hu Di, Nic Brannen, Jinpei, Lillian Xintong Li, Zoe Z Zhou.   Thanks: HomeLA, Young Joon Kwak, Tom Leeser, Kim Ye, CalArts 50th Anniversary. <span class="photo-credit">Photo: An Lee.</span></div></div>
     </div>
   </div>
 </div>

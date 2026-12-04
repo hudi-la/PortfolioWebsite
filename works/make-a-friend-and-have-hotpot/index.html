@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,21 +838,14 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/I2317813550971839291463749752903_7J7A3374.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Cardboard blocks gather around the pot on a pink rug, set for shared eating.</div>
 
 <div class="text-block-wrap"><p class="text-para">Cardboard blocks lie scattered across the carpet. Visitors can approach, sit, pick one up, move it, stack it. The blocks are inviting, almost toy-like, yet uncanny in texture — covered in collaged imagery that layers 3D scans of Hu Di's own body with photographs of lion dances, cats, costumes, astronauts, and a hotpot of broth.</p><p class="text-para">Each showing day begins with the blocks arranged into bodies gathered around a pot, in the posture of shared eating. By the end of the day, visitors have pulled them apart and rebuilt them into strangers.</p><p class="text-para">The work asks what happens when we meet another body: whether we read it as a coherent self or a shifting configuration of fragments, and how much of closeness is assembled from collage and projection. It is a social experiment disguised as a game — a disarming place to practice connection.</p></div>
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/K2317814389210336744899484735559_7J7A3466.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Two visitors settle onto the carpet, one lifting the broth-printed block.</div>
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/J2317816608169181371421448624199_CIA_20250222_149743.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Visitors are free to stack and arrange the blocks however they like.</div>
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/D2317817395420878205123982940231_CIA_20250222_149611.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Hands steady a tower of blocks into a balancing figure.</div>
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/K2317814389191890000825775183943_7J7A3428.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Each block is collaged from the flattened maps of 3D scans of the artist's own body.</div>
 <div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/W2317818800269566626622305359943_7J7A3435.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A small cube perches on a larger one — ear, mouth, a body reassembled.</div>
-<div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/G2317816286826899607401059473479_7J7A3470.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The hotpot block, and a participant.</div></div>
+<div class="block-img"><img src="/images/make-a-friend-and-have-hotpot/G2317816286826899607401059473479_7J7A3470.JPG" alt="" loading="lazy"></div></div>
     </div>
   </div>
 </div>

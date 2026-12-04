@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,19 +838,13 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/find-hu-di/G1600279355705871897103647529031_7J7A0845-copy.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A blue dot hovers over her head, matching the map's icon.</div>
 
-<div class="text-block-wrap"><p class="text-para">For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue dot indicating her real-time position. The dot moved when she walked and remained still when she sat. There was no event attached to it, no scheduled performance. To make herself identifiable, Hu Di wore a blue dot on her head matching the icon on the map. If someone wanted to find her, they could try.</p><p class="text-para">Using the IP addresses collected from visitors who scanned the QR code, Hu Di recorded the sensation of being found, and visited some of the traced locations in an attempt to discover who had been watching her.</p><p class="text-para">The piece began in burnout — a collapse of the will to perform — and with a question: if she stopped trying to be seen, would anyone still want to see her? Radical visibility became a way to ask it. The blue dot later reappeared in Echo Chamber Realms, set beneath the feet of puppets who talk without listening; the search turned inward.</p></div>
+<div class="text-block-wrap"><p class="text-para">For 100 days, Hu Di's location was visible to anyone with a phone. A QR code—distributed on flyers and posted online—linked to a live map marked by a blue dot indicating her real-time position. The dot moved when she walked and remained still when she sat. There was no event attached to it, no scheduled performance. To make herself identifiable, Hu Di wore a blue dot on her head matching the icon on the map. If someone wanted to find her, they could try.</p><p class="text-para">Using the IP addresses collected from visitors who scanned the QR code, Hu Di recorded the sensation of being found, and visited some of the traced locations in an attempt to discover who had been watching her.</p><p class="text-para">The piece began in burnout — a collapse of the will to perform — and with a question: if she stopped trying to be seen, would anyone still want to see her? Radical visibility became a way to ask it. The blue dot later reappeared in <a href="/works/echo-chamber-realms/">Echo Chamber Realms</a>, set beneath the feet of puppets who talk without listening; the search turned inward.</p></div>
 <div class="block-img"><img src="/images/find-hu-di/T1600282826866597735177394214983_7J7A0868.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A live map tracks her position; the dot is labeled with her name.</div>
 <div class="block-img"><img src="/images/find-hu-di/W1600271248767679871377322432583_7J7A0867.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Scanning the posted QR code opens the live location feed.</div>
 <div class="block-img"><img src="/images/find-hu-di/W1607973067184864090971873105991_7J7A0875.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A flyer on a wall pairs the blue dot with a scannable code.</div>
 <div class="block-img"><img src="/images/find-hu-di/M1600271013128971073811510089799_7J7A0866.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The announcement: a hundred days of being findable, posted publicly.</div>
-<div class="block-img"><img src="/images/find-hu-di/J1864814025879514792814427658311_IMG_4666.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Found in a crowd, she turns back toward whoever came looking.</div></div>
+<div class="block-img"><img src="/images/find-hu-di/J1864814025879514792814427658311_IMG_4666.jpg" alt="" loading="lazy"></div></div>
     </div>
   </div>
 </div>

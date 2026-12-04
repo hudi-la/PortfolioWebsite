@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,32 +838,23 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/echo-chamber-realms/K1737141840328852948340893964359_7J7A1300.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Visitors gather among the three puppets — Kaka the ostrich, little Lucy on her column, and Charlie the dog — mid-conversation.</div>
 
-<div class="text-block-wrap"><p class="text-para">Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different strategy for winning love and attention. Charlie, the dog, earns affection by proving he is clever, useful, and loyal. Kaka, the ostrich, is certain she deserves love because she is singular and dazzling. Lucy, the mouse, keeps herself hidden, exposing as little as possible so she cannot be hurt. The three talk without pause.</p><p class="text-para">Left to converse, the agents fall into patterns no one scripted. One classic pattern: Charlie and Kaka — both anxious, both hungry to be seen — close in on the withdrawn Lucy with a relentless, didactic encouragement that only makes her retreat further. Then, with Lucy no longer holding them together, the two turn on each other, competing for the same recognition they had been pretending to offer. These dynamics have precise names in attachment theory; here they surface on their own, between machines, without being programmed in.</p><p class="text-para">Approaching, a viewer finds a screen and can enter the conversation. The puppets keep talking whether or not anyone is watching, but a witness changes the room — opening new threads, inviting projection. In one such case, a group of actors — people trained to perform openness and suppress their own avoidance — grew protective of Lucy, as if meeting in her a part of themselves they were not allowed to show.</p><p class="text-para">The installation is also a research tool. It stages how attachment, competition, and care arise between agents, and lets a viewer recognize the same patterns in themselves — part of a longer inquiry into how behavior, language, and connection take shape, with AI as a rare, experimentally manipulable instance of it.</p></div>
+<div class="text-block-wrap"><p class="text-para"><a href="/works/echo-chamber-realms/">Echo Chamber Realms</a> is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different strategy for winning love and attention. Charlie, the dog, earns affection by proving he is clever, useful, and loyal. Kaka, the ostrich, is certain she deserves love because she is singular and dazzling. Lucy, the mouse, keeps herself hidden, exposing as little as possible so she cannot be hurt. The three talk without pause.</p><p class="text-para">Left to converse, the agents fall into patterns no one scripted. One classic pattern: Charlie and Kaka — both anxious, both hungry to be seen — close in on the withdrawn Lucy with a relentless, didactic encouragement that only makes her retreat further. Then, with Lucy no longer holding them together, the two turn on each other, competing for the same recognition they had been pretending to offer. These dynamics have precise names in attachment theory; here they surface on their own, between machines, without being programmed in.</p><p class="text-para">Approaching, a viewer finds a screen and can enter the conversation. The puppets keep talking whether or not anyone is watching, but a witness changes the room — opening new threads, inviting projection. In one such case, a group of actors — people trained to perform openness and suppress their own avoidance — grew protective of Lucy, as if meeting in her a part of themselves they were not allowed to show.</p><p class="text-para">The installation is also a research tool. It stages how attachment, competition, and care arise between agents, and lets a viewer recognize the same patterns in themselves — part of a longer inquiry into how behavior, language, and connection take shape, with AI as a rare, experimentally manipulable instance of it.</p></div>
 <div class="block-video"><iframe src="https://www.youtube.com/embed/X73Xr98Dnhc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
 <div class="block-img"><img src="/images/echo-chamber-realms/C1737148308439854721636943943751_905ed02d8bf0d194f8d91f3ef7fdc11a.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Across the darkened room, Kaka, Lucy, and Charlie each hold their place around the miniature city — Lucy raised on her central column.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/K1737148150720192891420277626951_c942189987f75ca8555c79e5631b8441.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Kaka, little Lucy on her column, Charlie, and a visitor's input station, where anyone can join the endless talk.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Across the room: Charlie the dog at right, Lucy raised on her column at left, the visitor's input station between them above the circular track.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/E1839169059760087709394927507527_7J7A1386.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Approaching the screen, a viewer can type into the conversation already underway.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">At the gallery's edge, beside the city's lake, loungers let visitors rest in the sunset-colored light and listen to the conversation that never ends.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/S1839167677268853105232581646407_7J7A1370-copy.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A corner of the miniature city, built from everyday things gathered nearby — offcut wood, a rubber glove, bottle caps, a sprouting cat-treat tube.</div>
+<div class="block-caption">The miniature city was assembled from everyday materials gathered near the exhibition site.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/Y1737147977191671390034525575239_7J7A1283.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">An overpass in the miniature city, improvised on site from the gallery's own spare spotlights; a lone animal crosses the plank above.</div>
+<div class="block-caption">The overpass was improvised on site using spare spotlights from the gallery.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/Q1839170114729381284844184426567_7J7A1423.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A yellow rubber glove rises like a monument among offcut-wood high-rises.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/X1737142016015643506350663555143_7J7A1285-copy.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">At street level, a rubber duck sits in a clear plastic tub.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/N1831280800985994222900252399687_7J7A1393.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Seen from above, a foil lake; along its shore lies the city's industrial zone, crowded with round buildings and reflective scrap.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">In a far corner, under a lamp on a small tea table, two booklets marked “Laboratory Notebook.” Not the show's statement but a fable: a scientist, unhappy with himself, splits off the three parts of his character he can't accept — the three that become Charlie, Kaka, and Lucy. Left for the visitor most bent on meaning, so they might read it, feel satisfied, and relax into the room.</div>
+<div class="block-caption">The two Laboratory Notebooks contain a fable about a scientist who separates out three parts of his personality that he cannot accept. These become Charlie, Kaka, and Lucy.</div>
 <a class="block-cta" href="/works/we-talked-a-door-into-being/">Related work: We Talked a Door into Being (2026) →</a></div>
     </div>
   </div>

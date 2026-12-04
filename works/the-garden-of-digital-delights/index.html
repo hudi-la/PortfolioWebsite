@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,45 +838,29 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7684.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The whole exhibition inside REEF: white pedestals set on the building's bare concrete floor.</div>
 
 <div class="text-block-wrap"><p class="text-para">A solo exhibition staged inside REEF, the downtown Los Angeles tower whose commercial life has been slowly emptying for years.</p><p class="text-para">REEF itself is the exhibition's subject. Once an emblem of the LA office tower — corporate tenants, brokers, glossy ground-floor retail — the building has been quietly hollowing out, and in the vacuum left by that decline an art community has taken root: studios on the upper floors, shows in former showrooms, workshops in vacant lobbies. The Garden reads the turnover both archaeologically and tenderly — the rise and fall of the skyscraper, the retreat of capital, and the incidental blooming in its wake.</p><p class="text-para">The white pedestals throughout the show are themselves salvage, left behind by the businesses that moved out of REEF and gathered with the help of the building's resident artists, then turned into the buildings of the miniature landscape. Miniature 3D-printed figures stand on these city-like structures and on digital product packaging. The rubbings are made on Chinese xuan paper, in the same way as a traditional Chinese ink rubbing — the thin paper pressed into the floor to hold the adhesive and residue left when the former furniture store's flooring was removed. Small-scale paintings interact with the miniature figures, resembling both creatures and residual traces. These forms seem to improvise themselves within the space, while remaining ambiguous between abstraction and material reality.</p></div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7693.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A rubbing hangs the full height of a white pedestal, a small painting and another pedestal facing it across the room.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7717.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Pale rubbing patches lie inset across the floor, holding residue lifted from the old store; in the distance, one pedestal carries a small installed door.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7706.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Two rubbings hang in the corner, a third lying flat — prints lifted from REEF's floor onto xuan paper.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7695.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Two very low pedestals leave a wide gully between them; on either bank, differently colored figures gaze across a divide they cannot cross.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8270.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A xuan-paper rubbing lies directly on the floor, drawing the residue beneath it up into a print.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8223.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A gate-pillar built from 3D-printed soldier figures rises from the exposed floor, among small frosted cones.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8245.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Figures wander the compartments of a 3D-printed electronics tray mounted like a city plan.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8265.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">In a pool made from phone packaging, tiny figures lie back as if swimming.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8249.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Miniature figures gather below a headphone-shaped package on its pedestal.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8251.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Two white packaging rings hold a seated figure each, facing across the empty wall.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8267.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A small orange figure sits inside a boxed frame.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8272.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The figures pass through 3D-printed doors built to their scale; through doors of different shapes, they re-emerge as different models of themselves.</div>
+<div class="block-caption">Passing through differently shaped doors, the miniature figures re-emerge as different models of themselves.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8279.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A painting blooms in color and in black and white, between abstraction and stain — as if the small figures' souls were drifting through it.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8273.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A painting hovers above its pedestal, where a row of tiny figures lines up at the edge.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8271.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Across the gallery the work's elements surface as if on their own — here a grey-stained panel on its pedestal, miniature figures trailing its edge.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/IMG_8262.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A small room of its own, lit purple: here the pedestals and packaging are all black, pressed close together in the tight space.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7733.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The form on the wall is not a thermostat but another product's packaging; on the pedestals sit life-size human teeth — beyond the miniature figures stand giants too: us.</div>
+<div class="block-caption">The wall-mounted form is reused product packaging. The teeth are human-scale, introducing a second scale alongside the miniature figures.</div>
 <div class="block-img"><img src="/images/the-garden-of-digital-delights/7J7A7734.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">On a nearby wall, two human teeth enlarged to four times life-size — a hint that larger humans exist too.</div></div>
+<div class="block-caption">The teeth in this section are enlarged to four times life-size.</div></div>
     </div>
   </div>
 </div>

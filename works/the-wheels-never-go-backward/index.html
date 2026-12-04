@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -813,42 +837,26 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
         <p class="proj-info">2023  ·  California Institute of the Arts, Valencia; Cevera Yoon Gallery, Los Angeles  ·  Toy train, farm animal figurines, miniature city, found materials, light</p>
       </div>
       <div class="proj-body">
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The whole miniature city, its circular track and the train laid out from above.</div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/X1473981299978787692426385315911_Copy-of-_DSC3966.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
 
 <div class="text-block-wrap"><p class="text-para">A toy train moves along a circular track laid through a miniature city. It pushes a cluster of farm animal figurines as it goes. Around the track, tiny human figures have been arranged in formations—rows, clusters, patterns—suggesting ceremony or governance, though what they are doing remains unclear. The sense of purpose accumulates, then disperses.</p><p class="text-para">When the gallery lights dim, the train's headlight throws the city's silhouette onto the wall in slow revolution. Buildings, figures, and animals rotate in shadow. No one is operating anything.</p><p class="text-para">The work has been shown twice. At CalArts, it occupied a corner of the gallery. At Cevera Yoon Gallery, it was installed in the bathroom—placed where visitors would encounter it while sitting on the toilet, alone, without the expectation of encountering art. There, an immersive, absurd experience unfolded.</p></div>
 <div class="block-video"><iframe src="https://www.youtube.com/embed/QcO-RzPfh78" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The city sits on stacked milk crates in a gallery corner, a pan hovering overhead.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The toy locomotive shoulders a cluster of farm animals along the rails.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A plywood pyramid rises among fur and glassware beside the track.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Yellow finger-cap towers loom over a row of tiny citizens.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A lone goose presides atop a wooden block; small figures climb toward it.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Human figures gather on a suspended pan, clustering and slipping at its lip.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A crowd clings to the pan's edge, some already going over.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">One suited figure stands alone on the stained enamel, casting a long shadow.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The headlight flares directly into the lens, a small sun on the track.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">When the lights drop, the city's silhouette swells across the wall.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The headlight throws the pot and skyline onto the wall in revolution.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">Buildings, animals, and figures rotate as shadow.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A single dark pyramid stretches up the projected wall.</div>
-<div class="block-img"><img src="/images/the-wheels-never-go-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">A wisp of cast light hovers like a figure no one is operating.</div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/G1473981091309218730623937435719_Copy-of-_DSC3965.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/K1473981648585357197389491755079_Copy-of-_DSC3972.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/C1473981732610276453136499365959_Copy-of-_DSC3974.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/S1473981300218595365384609486919_Copy-of-_DSC3970.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/P1473981541944729707274573862983_Copy-of-_DSC3971.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/K1473981300163255133163480832071_Copy-of-_DSC3967.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/E1473981300181701877237190383687_Copy-of-_DSC3968.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/U1473981300200148621310899935303_Copy-of-_DSC3969.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/C1473985180343637317599115499591_Copy-of-_DSC3981.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/L1473985180362084061672825051207_Copy-of-_DSC3982.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/P1473984568483583136726997948487_Copy-of-_DSC3976.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/A1473985180269850341304277293127_Copy-of-_DSC3976.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/C1473985180288297085377986844743_Copy-of-_DSC3977.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
+<div class="block-img credited-image"><img src="/images/the-wheels-never-go-backward/H1473985180325190573525405947975_Copy-of-_DSC3980.jpg" alt="" loading="lazy"><div class="photo-credit">Photo: Gi Ahn.</div></div>
 <div class="block-img"><img src="/images/the-wheels-never-go-backward/A1473985180306743829451696396359_Copy-of-_DSC3978.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The projection thins to a faint trace as the train rounds away.</div>
-<div class="block-caption">Found items: pan, rubber gloves, faux-fur fabric, light, toy train, wood, milk crates, hand tools.   Photography: Gi Ahn.</div></div>
+<div class="block-caption">Materials: pan, rubber gloves, faux-fur fabric, light, toy train, wood, milk crates, hand tools. <span class="photo-credit">Photo: Gi Ahn.</span></div></div>
     </div>
   </div>
 </div>

@@ -331,6 +331,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -632,6 +638,15 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   color:rgba(0,0,0,.55);
   margin:0 0 2.7rem;
 }
+.wp-app{padding:2rem 0;border-top:1px solid rgba(0,0,0,.1)}
+.wp-app .wp-entry-head{align-items:center;gap:.8rem}
+.wp-app-logo{width:64px;height:64px;object-fit:contain;padding:8px;border:1px solid rgba(0,0,0,.07);border-radius:16px;background:#fafaf8;flex-shrink:0}
+.wp-app .wp-name{font-size:1.35rem}
+.wp-app .wp-status{margin-left:auto}
+.wp-app-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
+.wp-app-links a{font-size:.85rem;color:var(--g);text-decoration:underline;text-underline-offset:4px}
+.wp-app-links a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:480px){.wp-app .wp-entry-head{gap:.65rem}.wp-app .wp-status{margin-left:0}.wp-app .wp-zh{flex-basis:100%}}
 .wp-entry{margin:0 0 3rem}
 .wp-entry:last-child{margin-bottom:0}
 .wp-entry-head{
@@ -793,6 +808,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -814,20 +838,14 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
       </div>
       <div class="proj-body">
 <div class="block-img"><img src="/images/peace-talk/A2589917574655617975122627811399_7J7A3525.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">An apparently empty white cube; the only event is overhead.</div>
 
 <div class="text-block-wrap"><p class="text-para">Visitors entering the space find what appears to be an empty white cube. The disturbance is overhead: a flock of 3D-printed pigeons has settled along the venue’s industrial ceiling pipes, perched at irregular intervals as birds do. They are cooing.</p><p class="text-para">The sounds are not bird calls. Audio played through the pigeons is built from the Trump–Biden presidential debate—the candidates' exchange algorithmically warped into comical pigeon coos: rhythmic, overlapping, absurd, and stripped of consequence. A parliament of sound without a floor.</p><p class="text-para">The room’s architecture enacts what it describes: authority elevated, indifferent to the people standing beneath it. Visitors tend to stop in the center and look up.</p></div>
 <div class="block-video"><iframe src="https://www.youtube.com/embed/u7fBjWpzkf8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
 <div class="block-img"><img src="/images/peace-talk/R2589919339049795137293820778567_7J7A3550.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A visitor stops at center and tilts back to look up.</div>
 <div class="block-img"><img src="/images/peace-talk/X2589988032677137039482278533191_7J7A3510.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A pigeon perches on the office tower's own exposed ceiling pipes — the piece is fitted to the site itself.</div>
 <div class="block-img"><img src="/images/peace-talk/J2589916721733512239014089742407_7J7A3512.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">A pigeon's form echoes the fire-sprinkler heads among the pipes — as if something strange had quietly slipped in.</div>
 <div class="block-img"><img src="/images/peace-talk/M2589918590204219465054572927047_7J7A3539.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">One bird perches beside a sprinkler head, cooing the debate.</div>
-<div class="block-img"><img src="/images/peace-talk/Z2589916835033414339738155767879_7J7A3513.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">Two hand-painted white pigeons stand face to face on the pipe — an exchange without a floor.</div></div>
+<div class="block-img"><img src="/images/peace-talk/Z2589916835033414339738155767879_7J7A3513.JPG" alt="" loading="lazy"></div></div>
     </div>
   </div>
 </div>
