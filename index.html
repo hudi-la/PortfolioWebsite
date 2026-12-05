@@ -817,7 +817,6 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .proj-body > .block-img{margin-bottom:1.8rem}
 .proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
 .proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
-.proj-body .text-block-wrap a{color:#21df3e;text-decoration:underline;text-underline-offset:.16em}
 </style>
 </head>
 <body>
@@ -3449,7 +3448,7 @@ function renderBlocks(blocks, container) {
         p.className = isMeta ? 'text-meta' : 'text-para';
         const parts = para.trim().split('Echo Chamber Realms');
         parts.forEach((part, i) => {
-          if (i) { const a=document.createElement('a'); a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; p.appendChild(a); }
+          if (i) { const span=document.createElement('span'); span.className='ework'; const a=document.createElement('a'); a.className='elink'; a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; span.appendChild(a); const img=document.createElement('img'); img.className='ethumb'; img.src='/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg'; img.alt=''; img.loading='lazy'; span.appendChild(img); p.appendChild(span); }
           p.appendChild(document.createTextNode(part));
         });
         wrap.appendChild(p);
@@ -3510,7 +3509,7 @@ function renderBlocks(blocks, container) {
         p.className = 'text-para';
         const parts = para.trim().split('Echo Chamber Realms');
         parts.forEach((part, i) => {
-          if (i) { const a=document.createElement('a'); a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; p.appendChild(a); }
+          if (i) { const span=document.createElement('span'); span.className='ework'; const a=document.createElement('a'); a.className='elink'; a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; span.appendChild(a); const img=document.createElement('img'); img.className='ethumb'; img.src='/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg'; img.alt=''; img.loading='lazy'; span.appendChild(img); p.appendChild(span); }
           p.appendChild(document.createTextNode(part));
         });
         wrap.appendChild(p);
