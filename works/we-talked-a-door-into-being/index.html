@@ -880,6 +880,45 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 function goHome(){location.href='/';}
 function closeMobileNav(){document.getElementById('m-nav')?.classList.remove('open');document.getElementById('m-backdrop')?.classList.remove('open');document.body.classList.remove('nav-open');}
 function toggleNav(){var n=document.getElementById('m-nav');if(!n)return;var o=n.classList.contains('open');if(o){closeMobileNav();}else{n.classList.add('open');document.getElementById('m-backdrop')?.classList.add('open');document.body.classList.add('nav-open');}}
+(function(){
+const box=document.createElement('div');box.id='thumb-preview';box.setAttribute('aria-hidden','true');box.innerHTML='<img alt="">';document.body.appendChild(box);
+document.querySelectorAll('.ework .ethumb').forEach(img=>{img.dataset.preview=img.src;const link=img.closest('.ework').querySelector('.elink');if(link){const a=document.createElement('a');a.href=link.href;a.setAttribute('aria-label',link.textContent);img.replaceWith(a);a.appendChild(img);}});
+})();
+(function setupThumbPreview(){
+  const canHover = window.matchMedia('(hover:hover)').matches;
+  if (!canHover) return;                       // touch devices: skip entirely
+  const box = document.getElementById('thumb-preview');
+  const img = box.querySelector('img');
+  const wrap = document;
+  let active = null;
+
+  function place(e){
+    const pad = 16, gap = 18;
+    const w = box.offsetWidth, h = box.offsetHeight;
+    // prefer to the right of the cursor; flip left if it would overflow
+    let x = e.clientX + gap;
+    if (x + w + pad > window.innerWidth) x = e.clientX - gap - w;
+    x = Math.max(pad, Math.min(x, window.innerWidth - w - pad));
+    // vertically center on the cursor, clamped to viewport
+    let y = e.clientY - h / 2;
+    y = Math.max(pad, Math.min(y, window.innerHeight - h - pad));
+    box.style.left = x + 'px';
+    box.style.top  = y + 'px';
+  }
+
+  wrap.addEventListener('mouseover', e => {
+    const t = e.target;
+    if (!t.classList || !t.classList.contains('ethumb') || !t.dataset.preview) return;
+    active = t;
+    if (img.src !== t.dataset.preview) img.src = t.dataset.preview;
+    place(e);
+    box.classList.add('show');
+  });
+  wrap.addEventListener('mousemove', e => { if (active) place(e); });
+  wrap.addEventListener('mouseout', e => {
+    if (e.target === active) { active = null; box.classList.remove('show'); }
+  });
+})();
 </script>
 </body>
 </html>

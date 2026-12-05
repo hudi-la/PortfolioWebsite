@@ -3250,7 +3250,7 @@ buildEssay();
   if (!canHover) return;                       // touch devices: skip entirely
   const box = document.getElementById('thumb-preview');
   const img = box.querySelector('img');
-  const wrap = document.getElementById('essay-wrap');
+  const wrap = document;
   let active = null;
 
   function place(e){
@@ -3448,7 +3448,7 @@ function renderBlocks(blocks, container) {
         p.className = isMeta ? 'text-meta' : 'text-para';
         const parts = para.trim().split('Echo Chamber Realms');
         parts.forEach((part, i) => {
-          if (i) { const span=document.createElement('span'); span.className='ework'; const a=document.createElement('a'); a.className='elink'; a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; span.appendChild(a); const img=document.createElement('img'); img.className='ethumb'; img.src='/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg'; img.alt=''; img.loading='lazy'; span.appendChild(img); p.appendChild(span); }
+          if (i) p.appendChild(makeWorkRef('echo-chamber-realms', 'Echo Chamber Realms'));
           p.appendChild(document.createTextNode(part));
         });
         wrap.appendChild(p);
@@ -3509,7 +3509,7 @@ function renderBlocks(blocks, container) {
         p.className = 'text-para';
         const parts = para.trim().split('Echo Chamber Realms');
         parts.forEach((part, i) => {
-          if (i) { const span=document.createElement('span'); span.className='ework'; const a=document.createElement('a'); a.className='elink'; a.href='/works/echo-chamber-realms/'; a.textContent='Echo Chamber Realms'; span.appendChild(a); const img=document.createElement('img'); img.className='ethumb'; img.src='/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg'; img.alt=''; img.loading='lazy'; span.appendChild(img); p.appendChild(span); }
+          if (i) p.appendChild(makeWorkRef('echo-chamber-realms', 'Echo Chamber Realms'));
           p.appendChild(document.createTextNode(part));
         });
         wrap.appendChild(p);
