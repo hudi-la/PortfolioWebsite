@@ -672,6 +672,14 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .wp-dot{width:6px;height:6px;border-radius:50%;background:var(--g);flex-shrink:0}
 .wp-entry .text-para{margin-bottom:.9em}
 .wp-entry .text-para:last-child{margin-bottom:0}
+.wp-entry:has(.wp-reading){margin-bottom:0}
+.wp-entry:has(.wp-reading) .wp-entry-head{margin-bottom:.7rem}
+.wp-reading{margin-top:1rem}
+.wp-reading .block-cta{margin:0}
+.wp-reading .block-caption{margin:.45rem 0 0}
+.wp-entry:has(.wp-reading) + .block-heading{
+  margin-top:3.2rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,.1);
+}
 
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
@@ -3001,9 +3009,8 @@ const PAGE_WRITING_PRACTICE = {
       name:"The Persona Commodity",
       status:"In progress",
       body:`A short book of several essays on projection, value, and identity in the age of AI. It begins from a puzzle — why AI displaces the very engineers and designers who raced to master it, yet leaves the early-career artist, never secure to begin with, untouched — and argues that what resists automation was never emotion, creativity, or taste, but the human being as the most efficient vessel for others' projection. Persona becomes the commodity; projection becomes the business model.
-From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a "persona" that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.` },
-    { type:"cta", label:"Read selected chapters ↗", href:"/documents/persona-commodity-selected-chapters.pdf" },
-    { type:"caption", content:"Book manuscript in progress, 2026 · PDF" },
+From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a "persona" that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.`,
+      reading:{label:"Read selected chapters ↗", href:"/documents/persona-commodity-selected-chapters.pdf", meta:"Book manuscript in progress, 2026 · PDF"} },
 
     { type:"heading", content:"Practice" },
     { type:"text", content:`I also build personal tools to support a more sustainable creative practice, and to make the conditions for pursuing that practice more equitable. Being able to read, express ideas, find opportunities, and sustain professional relationships should not depend so heavily on fluency in English or access to professional support.
@@ -3517,6 +3524,14 @@ function renderBlocks(blocks, container) {
         });
         wrap.appendChild(p);
       });
+      if (b.reading) {
+        const reading = document.createElement('div'); reading.className = 'wp-reading';
+        const a = document.createElement('a'); a.className = 'block-cta';
+        a.href = b.reading.href; a.textContent = b.reading.label;
+        const meta = document.createElement('div'); meta.className = 'block-caption';
+        meta.textContent = b.reading.meta;
+        reading.append(a, meta); wrap.appendChild(reading);
+      }
       if (b.links) {
         const links = document.createElement('div'); links.className = 'wp-app-links';
         b.links.forEach(link => {
