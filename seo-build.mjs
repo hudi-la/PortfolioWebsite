@@ -109,7 +109,7 @@ function renderBlock(b, state){
     case 'caption': return `<div class="block-caption">${esc(b.content)}${b.credit?` <span class="photo-credit">${esc(b.credit)}</span>`:''}</div>`;
     case 'text': {
       const paras = String(b.content).split(/\n+/).filter(p=>p.trim());
-      const ps = paras.map((para,idx)=>`<p class="${metaLine(para.trim(),idx)?'text-meta':'text-para'}">${esc(para.trim()).replaceAll('Echo Chamber Realms', '<span class="ework"><a class="elink" href="/works/echo-chamber-realms/">Echo Chamber Realms</a><img class="ethumb" src="/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg" alt="" loading="lazy"></span>')}</p>`).join('');
+      const ps = paras.map((para,idx)=>`<p class="${metaLine(para.trim(),idx)?'text-meta':'text-para'}">${b.noWorkLinks ? esc(para.trim()) : esc(para.trim()).replaceAll('Echo Chamber Realms', '<span class="ework"><a class="elink" href="/works/echo-chamber-realms/">Echo Chamber Realms</a><img class="ethumb" src="/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg" alt="" loading="lazy"></span>')}</p>`).join('');
       return `<div class="text-block-wrap">${ps}</div>`;
     }
     case 'lead':    return `<div class="bio-heading">${esc(b.content)}</div>`;
