@@ -323,6 +323,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}
   gap:.45rem;
   margin-bottom:.45rem;
 }
+
+.puppet-portraits{align-items:start;gap:1rem;margin-bottom:2rem}
+.puppet-portraits figure{margin:0;min-width:0}
+.puppet-portraits img{aspect-ratio:auto;height:auto;object-fit:contain}
+.puppet-portraits .block-caption{margin-top:.6rem}
+
 .block-grid img{width:100%;height:auto;display:block;object-fit:cover}
 .block-caption{
   font-size:.82rem;
@@ -794,6 +800,15 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
   /* phone: force single column for any multi-column grid */
   .block-grid{grid-template-columns:1fr!important;gap:.35rem}
 }
+
+.photo-credit{font-size:.68rem;line-height:1.5;color:#888;margin-top:.55rem;font-weight:400}
+.credited-grid figure{margin:0;min-width:0}
+.block-img.credited-image{margin-bottom:2rem}
+.block-grid.credited-grid{row-gap:2rem;margin-bottom:2rem}
+
+.proj-body > .block-img{margin-bottom:1.8rem}
+.proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
+.proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
 </style>
 </head>
 <body>
@@ -811,7 +826,8 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 <div class="bio-heading">Writing &amp; Practice</div>
 <p class="wp-intro">Two ongoing lines of work — one written, one built — out of the same questions as the art. Both are in progress, and shown here as they stand.</p>
 <h2 class="block-heading">Writing</h2>
-<div class="wp-entry"><div class="wp-entry-head"><span class="wp-name">The Persona Commodity</span><span class="wp-status"><span class="wp-dot"></span>In progress</span></div><p class="text-para">A short book of several essays on projection, value, and identity in the age of AI. It begins from a puzzle — why AI displaces the very engineers and designers who raced to master it, yet leaves the early-career artist, never secure to begin with, untouched — and argues that what resists automation was never emotion, creativity, or taste, but the human being as the most efficient vessel for others' projection. Persona becomes the commodity; projection becomes the business model.</p><p class="text-para">From there it follows projection as it evolves: how the vessel first requires a real person; then, through fiction, brand, and platform, detaches into a &quot;persona&quot; that can be consumed apart from any person; and how this round of technological rupture lets the vessel migrate again — onto AI, and finally back onto objects themselves — each migration re-capitalized by whoever owns the means. What is at stake is what an ordinary person's labor and identity are still worth, once the last thing that had to be human can be manufactured.</p></div>
+<div class="wp-entry"><div class="wp-entry-head"><span class="wp-name">Persona Commodity</span><span class="wp-status"><span class="wp-dot"></span>In progress</span></div><p class="text-para">A collection of essays on projection, value, and identity in the age of artificial intelligence.</p><div class="wp-app-links"><a href="/documents/persona-commodity-selected-chapters.pdf">Read selected chapters ↗</a></div></div>
+<div class="block-caption">Book manuscript in progress, 2026 · PDF</div>
 <h2 class="block-heading">Practice</h2>
 <div class="text-block-wrap"><p class="text-para">I also build personal tools to support a more sustainable creative practice, and to make the conditions for pursuing that practice more equitable. Being able to read, express ideas, find opportunities, and sustain professional relationships should not depend so heavily on fluency in English or access to professional support.</p><p class="text-para">I build tools in response to these frictions, beginning with the ones I encounter in my own practice. Fairwind helps carry the work of finding opportunities and following through. River gives ideas room to take shape in writing. Lantern helps readers stay with a text in its original language, with fewer interruptions and a steadier pace. Together, they explore how more of our attention can remain with the work itself.</p></div>
 <div class="wp-entry wp-app"><div class="wp-entry-head"><img class="wp-app-logo" src="/images/practice/fairwind.svg" alt="Fairwind logo" width="64" height="64"><a class="wp-name" href="https://fairwind.hudiworks.com/" target="_blank" rel="noopener">Fairwind</a><span class="wp-zh">Creative production</span><span class="wp-status"><span class="wp-dot"></span>In progress</span></div><p class="text-para">A creative producer for an artist’s practice. Fairwind helps carry the administrative work that runs through the creative process — keeping materials, opportunities, applications, and conversations connected as projects develop.</p><p class="text-para">Its purpose is to support making by reducing the mental load around it: the things to remember, the decisions to revisit, and the follow-ups that otherwise stay in the back of your mind. By helping organize and move this work forward, Fairwind leaves more attention and energy available for the creative work itself.</p><div class="wp-app-links"><a href="https://fairwind.hudiworks.com/" target="_blank" rel="noopener">Open Fairwind ↗</a></div></div>
@@ -823,6 +839,45 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 function goHome(){location.href='/';}
 function closeMobileNav(){document.getElementById('m-nav')?.classList.remove('open');document.getElementById('m-backdrop')?.classList.remove('open');document.body.classList.remove('nav-open');}
 function toggleNav(){var n=document.getElementById('m-nav');if(!n)return;var o=n.classList.contains('open');if(o){closeMobileNav();}else{n.classList.add('open');document.getElementById('m-backdrop')?.classList.add('open');document.body.classList.add('nav-open');}}
+(function(){
+const box=document.createElement('div');box.id='thumb-preview';box.setAttribute('aria-hidden','true');box.innerHTML='<img alt="">';document.body.appendChild(box);
+document.querySelectorAll('.ework .ethumb').forEach(img=>{img.dataset.preview=img.src;const link=img.closest('.ework').querySelector('.elink');if(link){const a=document.createElement('a');a.href=link.href;a.setAttribute('aria-label',link.textContent);img.replaceWith(a);a.appendChild(img);}});
+})();
+(function setupThumbPreview(){
+  const canHover = window.matchMedia('(hover:hover)').matches;
+  if (!canHover) return;                       // touch devices: skip entirely
+  const box = document.getElementById('thumb-preview');
+  const img = box.querySelector('img');
+  const wrap = document;
+  let active = null;
+
+  function place(e){
+    const pad = 16, gap = 18;
+    const w = box.offsetWidth, h = box.offsetHeight;
+    // prefer to the right of the cursor; flip left if it would overflow
+    let x = e.clientX + gap;
+    if (x + w + pad > window.innerWidth) x = e.clientX - gap - w;
+    x = Math.max(pad, Math.min(x, window.innerWidth - w - pad));
+    // vertically center on the cursor, clamped to viewport
+    let y = e.clientY - h / 2;
+    y = Math.max(pad, Math.min(y, window.innerHeight - h - pad));
+    box.style.left = x + 'px';
+    box.style.top  = y + 'px';
+  }
+
+  wrap.addEventListener('mouseover', e => {
+    const t = e.target;
+    if (!t.classList || !t.classList.contains('ethumb') || !t.dataset.preview) return;
+    active = t;
+    if (img.src !== t.dataset.preview) img.src = t.dataset.preview;
+    place(e);
+    box.classList.add('show');
+  });
+  wrap.addEventListener('mousemove', e => { if (active) place(e); });
+  wrap.addEventListener('mouseout', e => {
+    if (e.target === active) { active = null; box.classList.remove('show'); }
+  });
+})();
 </script>
 </body>
 </html>
