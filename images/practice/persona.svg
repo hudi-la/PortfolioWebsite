@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<rect width="400" height="600" fill="#122d29"/>
+<path d="M6 0V600" stroke="#081e19" stroke-width="6"/>
+<g fill="#faf5df" font-family="Georgia,serif">
+<text x="28" y="63" font-size="35" font-style="italic">The</text>
+<text x="26" y="123" font-size="67" letter-spacing="-3">Persona</text>
+<text x="26" y="182" font-size="63" letter-spacing="-3">Commodity</text>
+<text x="30" y="564" font-size="27">Hu Di</text></g>
+<defs><path id="face" d="M-18 231 C94 196 128 253 126 307 Q122 322 151 354 Q157 364 132 367 L133 380 L122 386 L132 393 Q124 399 127 414 Q128 432 88 429 Q66 429 83 492"/></defs>
+<g fill="none" stroke-width="2.3"><use href="#face" x="0" stroke="hsl(140,65%,82%)"/><use href="#face" x="9" stroke="hsl(138,65%,80%)"/><use href="#face" x="18" stroke="hsl(136,65%,78%)"/><use href="#face" x="27" stroke="hsl(134,65%,76%)"/><use href="#face" x="36" stroke="hsl(132,65%,74%)"/><use href="#face" x="45" stroke="hsl(130,65%,72%)"/><use href="#face" x="54" stroke="hsl(128,65%,70%)"/><use href="#face" x="63" stroke="hsl(126,65%,68%)"/><use href="#face" x="72" stroke="hsl(124,65%,66%)"/><use href="#face" x="81" stroke="hsl(122,65%,64%)"/><use href="#face" x="90" stroke="hsl(120,65%,62%)"/><use href="#face" x="99" stroke="hsl(118,65%,60%)"/><use href="#face" x="108" stroke="hsl(116,65%,58%)"/><use href="#face" x="117" stroke="hsl(114,65%,56%)"/><use href="#face" x="126" stroke="hsl(112,65%,54%)"/><use href="#face" x="135" stroke="hsl(110,65%,52%)"/><use href="#face" x="144" stroke="hsl(108,65%,50%)"/><use href="#face" x="153" stroke="hsl(106,65%,48%)"/><use href="#face" x="162" stroke="hsl(104,65%,46%)"/><use href="#face" x="171" stroke="hsl(102,65%,44%)"/><use href="#face" x="180" stroke="hsl(100,65%,42%)"/><use href="#face" x="189" stroke="hsl(98,65%,40%)"/><use href="#face" x="198" stroke="hsl(96,65%,38%)"/></g>
+<circle cx="355" cy="555" r="15" fill="#f3bc48"/></svg>
