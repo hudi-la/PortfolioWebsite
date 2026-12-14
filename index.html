@@ -835,6 +835,9 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .proj-body > .block-img{margin-bottom:1.8rem}
 .proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
 .proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
+#mit-portfolio{margin-inline:auto}
+body:has(> #mit-portfolio){overflow:visible}
+body:has(> #mit-portfolio) > :not(#mit-portfolio){display:none!important}
 </style>
 </head>
 <body>
@@ -3880,6 +3883,21 @@ function setActiveNav(key) {
 }
 
 function route(h) {
+  const portfolio = document.getElementById('mit-portfolio');
+  if (h === 'mit_portfolio') {
+    if (portfolio) return;
+    hideAllViews();
+    document.title = 'Research Portfolio — Hu Di';
+    const host = document.createElement('main');
+    host.id = 'mit-portfolio';
+    document.body.append(host);
+    window.scrollTo(0, 0);
+    import('./mit/page.js').then(({mount}) => {
+      if (host.isConnected) mount(host);
+    }).catch(() => { host.textContent = 'Unable to load the portfolio. Please reload the page.'; });
+    return;
+  }
+  portfolio?.remove();
   if (!h) goHome();
   else if (h === 'works') showWorks();
   else navigate(h);

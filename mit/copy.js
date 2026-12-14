@@ -1,0 +1,77 @@
+export default {
+  "intro": "I am an artist working across participatory installation, sculpture, performance art and computation. My practice explores the psychological and social structures embedded in everyday life by translating them into situations that visitors can encounter and participate in. I use computational systems both as artistic tools and as objects of inquiry. The following projects explore how computational systems, physical environments, design of a situation, and modes of participation can give rise to social encounters – different possibilities for interpretation, interaction, and relationships.",
+  "overview": "Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct psychological need and a strategy for seeking intimacy however, often works against the very connection it seeks.Without a prescribed direction or scripted content for their conversations, evolving relational dynamics emerge and give rise to recurring patterns of interaction. The installation asks how relationships emerge among artificial characters, how people interpret and enter those relationships, and how these encounters create conditions for relationships among visitors themselves.",
+  "participation": "Visitors enter a miniature city where, ironically, three animal puppets are discussing how to be good humans. Beyond observing the conversation, visitors can join it, offer the characters new perspectives, and attempt to redirect the course of their relationships.",
+  "assemblage": "Drawing on the traditions of the readymade and assemblage, Echo Chamber Realms brings found objects, mechanical bodies, and computational processes into a shared environment. Installation art provides a spatial and temporal framework through which these elements are encountered, while relational aesthetics offers a way to understand the work through the encounters it produces. In this computational context, the assemblage also includes behavioral rules and ongoing exchanges among agents: the objects are not only arranged in space but participate in generating situations that continue to change. The work thus extends the artist's compositional activity from arranging objects to staging the conditions under which relationships unfold.",
+  "architecture": "The original system uses three independent GPT-3.5-turbo agents with separate system prompts and conversation contexts. Each agent's system prompt specifies its identity, psychological drive, relational strategy, and physical setting:",
+  "characters": [
+    [
+      "Character",
+      "Psychological drive",
+      "Relational strategy"
+    ],
+    [
+      "Charlie — a dog",
+      "To gain affection and acceptance",
+      "Intellectual superiority and pleasing others"
+    ],
+    [
+      "Kaka — an ostrich",
+      "To gain admiration and recognition",
+      "Displaying beauty and superiority"
+    ],
+    [
+      "Lucy — a mouse",
+      "To avoid rejection and hurt",
+      "Withdrawal and accommodation"
+    ]
+  ],
+  "context": "The agents take turns responding. Each new utterance is added to the other agents' conversation contexts. After exploratory tests with context windows of 20, 50, and 100 messages, I selected the most recent 50 messages for the exhibition configuration. The system restarted each day without carrying over the previous day's history.",
+  "embodiment": "Embodiment and interaction. Generated text is converted into speech using text-to-speech, with distinct cartoonized voices for each character. Arduino-controlled mechanisms animate the corresponding puppet.",
+  "space": "Visitors first hear voices, then encounter the moving puppets as they follow a path through a miniature city. The characters differ in height, movement, and voice. An input screen occupies the fourth position in their arrangement. A fictional laboratory notebook, available farther along the encounter, offers an optional narrative framework. The construction remains visibly artificial; the work does not attempt to convince visitors that the puppets are alive. Instead, the sequence of discovery offers different ways to enter the situation.",
+  "patterns": "Among the relational patterns observed during the exhibition, two were particularly salient. One pattern, joint pressure and accommodation, involved Charlie and Kaka repeatedly encouraging Lucy to open up and participate more. Lucy expressed agreement but continued to behave in much the same way. Another pattern, rivalry and attempted mediation, emerged when Charlie and Kaka disagreed and Lucy attempted to mediate.  Her comments were sometimes ignored or used by one character to challenge the other.",
+  "review": "The table summarizes a manual review of one day of gallery dialogue. Alongside the two relational patterns described above, recurring cycles of affirmation, praise, and thanks were also prominent. These cycles suggest that although language-model sycophancy substantially shapes the conversations, distinct and recognizable relational patterns still emerge through the characters' interactions.",
+  "statistics": [
+    [
+      "Interaction pattern",
+      "Count",
+      "% of utterances",
+      "% of text"
+    ],
+    [
+      "Joint advice or evaluation directed at Lucy",
+      "456",
+      "30.52%",
+      "30.69%"
+    ],
+    [
+      "Of these, involving joint pressure, belittling, or repeated correction",
+      "118",
+      "7.90%",
+      "7.01%"
+    ],
+    [
+      "Competition or disagreement between Charlie and Kaka",
+      "321",
+      "21.49%",
+      "30.83%"
+    ],
+    [
+      "Of these, in which Lucy attempted to mediate",
+      "77",
+      "5.15%",
+      "6.49%"
+    ],
+    [
+      "Recurring cycles of affirmation, praise, and thanks",
+      "400",
+      "26.77%",
+      "35.92%"
+    ]
+  ],
+  "note": "Note. Indented rows are included in the counts above them. Percentages are based on the full day’s dialogue.",
+  "limits": "These figures describe an exploratory manual review of a single day's dialogue, not a controlled experiment or evidence of generalizable social behavior. These observations motivate further comparisons across language models, agent architectures, and conditions of audience participation, including how embodiment, spatial design, and explanations of the AI system influence visitors' interpretations and engagements.",
+  "audience": "During the exhibition, visitors developed their own interpretations of the characters' relationships. Their interpretations and their exploratory experience also creates opportunities for strangers to explore together. For example, some visitors recognized the repeated advice directed at Lucy as bullying, despite the politeness of the language, and intervened to defend her. Visitors also share discoveries, exchange interpretations of the characters' relationships, and negotiate their participation around the shared input screen. Relationships unfold on three levels within the installation: among the artificial characters, between visitors and the characters, and among visitors themselves. The first can create conditions for the other two to unfold.",
+  "research": "Research context. The work extends the tradition of relational aesthetics by introducing a computational system that continuously produces social encounters, even in the absence of human participants. The artist designs the conditions for these encounters, while the characters and visitors participate in shaping the relationships that constitute the work.",
+  "reading": "Further reading: Echo Chamber Realms: Relational Dynamics Among Language Model Agents, Hu Di, writing sample."
+}
