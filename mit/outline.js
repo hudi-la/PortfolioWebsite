@@ -1,6 +1,30 @@
 import copy from './copy.js'
 import photos from './photos.js'
 
+function renderDoor(body, blocks) {
+  // Calling renderBlocks again would clear the preceding work's lightbox entries.
+  const hero = blocks.find(block => block.type === 'image')
+  body.innerHTML = `
+    <div class="block-img credited-image">
+      <img loading="lazy">
+      <div class="photo-credit"></div>
+    </div>
+    <div class="text-block-wrap"></div>`
+  const img = body.querySelector('img')
+  img.src = hero.url
+  img.alt = hero.name
+  body.querySelector('.photo-credit').textContent = hero.credit
+  window.registerLb(img, hero.url)
+
+  const text = body.querySelector('.text-block-wrap')
+  for (const paragraph of copy.doorParagraphs) {
+    const p = document.createElement('p')
+    p.className = 'text-para'
+    p.textContent = paragraph
+    text.append(p)
+  }
+}
+
 function renderEcho(body) {
   const caption = 'Installation view with audience interaction'
   window.renderBlocks([
@@ -242,6 +266,7 @@ export function mount(host, pageMap, closeMobileNav) {
     const body = document.createElement('div')
     body.className = 'proj-body'
     if (purl === 'echo-chamber-realms') renderEcho(body)
+    if (purl === 'we-talked-a-door-into-being') renderDoor(body, blocks)
     section.append(header, body)
     main.append(section)
     return section
