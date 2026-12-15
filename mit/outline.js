@@ -321,6 +321,13 @@ function renderEcho(body) {
   renderArchitecture(body)
   renderSpatialDesign(body)
   renderObservations(body)
+
+  const reading = document.getElementById('echo-research').content.querySelector('.block-cta')
+  if (reading) {
+    body.append(reading.cloneNode(true))
+    const caption = reading.nextElementSibling
+    if (caption?.matches('.block-caption')) body.append(caption.cloneNode(true))
+  }
 }
 
 function renderObservations(body) {
