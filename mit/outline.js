@@ -1,5 +1,6 @@
 import copy from './copy.js'
 import photos from './photos.js'
+import { agentFlow } from './agent-flow.js'
 
 function renderDoor(body, blocks) {
   // Calling renderBlocks again would clear the preceding work's lightbox entries.
@@ -17,6 +18,7 @@ function renderDoor(body, blocks) {
 
   appendTextBlock(body, { paragraphs: copy.doorParagraphs })
   appendTextBlock(body, copy.doorExperience)
+  body.append(agentFlow())
 }
 
 function appendTextBlock(body, { title, paragraphs }) {
