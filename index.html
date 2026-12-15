@@ -835,9 +835,11 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .proj-body > .block-img{margin-bottom:1.8rem}
 .proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
 .proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
-#mit-portfolio{margin-inline:auto}
-body:has(> #mit-portfolio){overflow:visible}
-body:has(> #mit-portfolio) > :not(#mit-portfolio){display:none!important}
+/* MIT uses the project template with its own three-item index. */
+body:has(#mit-portfolio) :is(#nav-top,#m-nav-top){display:none}
+#mit-portfolio{padding:1.4rem var(--gutter) 4rem}
+#mit-portfolio section{scroll-margin-top:calc(var(--topbar-h) + 1.4rem + env(safe-area-inset-top))}
+#mit-portfolio section+section{margin-top:4rem}
 </style>
 </head>
 <body>
@@ -3888,15 +3890,16 @@ function route(h) {
     if (portfolio) return;
     hideAllViews();
     document.title = 'Research Portfolio — Hu Di';
-    const host = document.createElement('main');
+    const host = document.createElement('div');
     host.id = 'mit-portfolio';
-    document.body.append(host);
+    document.getElementById('main').append(host);
     window.scrollTo(0, 0);
-    import('./mit/page.js').then(({mount}) => {
-      if (host.isConnected) mount(host);
+    import('./mit/outline.js').then(({mount}) => {
+      if (host.isConnected) host.unmount = mount(host, pageMap, closeMobileNav);
     }).catch(() => { host.textContent = 'Unable to load the portfolio. Please reload the page.'; });
     return;
   }
+  portfolio?.unmount?.();
   portfolio?.remove();
   if (!h) goHome();
   else if (h === 'works') showWorks();
