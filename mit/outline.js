@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=nav-spacing">
+    <link rel="stylesheet" href="/mit/architecture.css?v=titles-only">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -560,8 +560,7 @@ export function mount(host, pageMap, closeMobileNav) {
     if (!link) return
     const pane = mobile.matches ? index.parentElement : index
     const bounds = pane.getBoundingClientRect()
-    const top = link.getBoundingClientRect().top
-    const bottom = (link.nextElementSibling?.matches('.research-meta') ? link.nextElementSibling : link).getBoundingClientRect().bottom
+    const { top, bottom } = link.getBoundingClientRect()
     if (top < bounds.top) pane.scrollTop += top - bounds.top
     else if (bottom > bounds.bottom) pane.scrollTop += bottom - bounds.bottom
   }
@@ -590,20 +589,6 @@ export function mount(host, pageMap, closeMobileNav) {
       heading.focus({preventScroll:true})
     })
     parent.append(link)
-    const info = heading.parentElement.querySelector('.proj-info').textContent
-    if (info) {
-      const meta = document.createElement('div')
-      meta.className = 'research-meta'
-      meta.setAttribute('aria-hidden', 'true')
-      const fields = document.createElement('ul')
-      for (const value of info.split(/\s*·\s*/)) {
-        const field = document.createElement('li')
-        field.textContent = value
-        fields.append(field)
-      }
-      meta.append(fields)
-      parent.append(meta)
-    }
     links.push(link)
     targets.push(target)
   }
@@ -670,7 +655,6 @@ export function mount(host, pageMap, closeMobileNav) {
   observer.observe(main)
   const navObserver = new ResizeObserver(revealActive)
   navObserver.observe(index)
-  index.querySelectorAll('.research-meta').forEach(meta => navObserver.observe(meta))
   mobile.addEventListener('change', placeIndex)
   return () => {
     navObserver.disconnect()
