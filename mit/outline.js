@@ -66,9 +66,11 @@ function doorGallery(blocks) {
   gallery.className = 'door-gallery'
   gallery.innerHTML = `
     <h2>Embodiment and Spatial</h2>
+    <p class="text-para"></p>
     <div class="block-grid puppet-portraits credited-grid"></div>
     <p class="block-caption"></p>
     <div class="block-grid door-details credited-grid"></div>`
+  gallery.querySelector('.text-para').textContent = copy.insideTent
   const portraits = gallery.querySelector('.puppet-portraits')
   const lead = fromProject('culturehub-249.jpg')
   if (lead) {
@@ -85,6 +87,37 @@ function doorGallery(blocks) {
   }
   const files = ['live-dialogue.jpg', 'nest-lamp-0129.jpg', 'selected-0137.jpg', 'selected-0070.jpg']
   gallery.querySelector('.door-details').append(...files.map(fromProject).filter(Boolean))
+
+  const start = blocks.findIndex(block => block.url?.endsWith('/gallery-overview.jpg'))
+  const end = blocks.findIndex(block => block.images?.some(image => image.url.endsWith('/detail-0342.jpg')))
+  if (start < 0 || end < start) return gallery
+
+  const outside = document.createElement('p')
+  outside.className = 'text-para'
+  outside.textContent = copy.outsideTent
+  gallery.append(outside)
+  const details = {
+    'detail-0300-straight.jpg': 'Tiny figures beside a cable and a red and white striped tower.',
+    'detail-0302-straight.jpg': 'A multicolored tuft on a thin stem beside a tripod.',
+    'detail-0296-straight.jpg': 'Miniature cows around a moka pot with whisks in the background.',
+    'detail-0305-straight.jpg': 'A tall cone surrounded by tiny white cones.',
+    'detail-0341.jpg': 'White branching forms on a miniature platform.',
+    'detail-0342.jpg': 'A strand of leaves pinned to a wooden upright.',
+  }
+  for (const block of blocks.slice(start, end + 1)) {
+    if (block.type === 'image') {
+      const figure = doorPhoto(block)
+      figure.className = 'block-img'
+      gallery.append(figure)
+    } else if (block.type === 'grid') {
+      const grid = document.createElement('div')
+      grid.className = 'block-grid door-details credited-grid'
+      for (const image of block.images) {
+        grid.append(doorPhoto({ ...image, name: image.name || details[image.url.split('/').pop()] }))
+      }
+      gallery.append(grid)
+    }
+  }
   return gallery
 }
 

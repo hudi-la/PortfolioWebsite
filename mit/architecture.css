@@ -151,6 +151,8 @@
 #mit-portfolio .agent-flow dialog img {min-width:520px; cursor:zoom-out}
 
 #mit-portfolio .door-gallery {margin-top:2.4rem}
+#mit-portfolio .door-gallery > .text-para {margin-bottom:1.4rem}
+#mit-portfolio .door-gallery > .door-details + .text-para {margin-top:2.4rem}
 #mit-portfolio .door-gallery figure {margin:0}
 #mit-portfolio .door-gallery figcaption {margin:.45rem 0 0}
 #mit-portfolio .door-gallery > .block-img {margin-bottom:2.4rem}

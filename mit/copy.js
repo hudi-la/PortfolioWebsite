@@ -4,6 +4,8 @@ export default {
     "More noticeably, equipped with a layered prompt architecture and a long-term memory system, the three characters began to develop an interest in the world beyond their immediate surroundings.",
     "With this sequel, I wanted to explore whether an artificial character's personality could take shape through experience rather than be defined in advance."
   ],
+  "insideTent": "Inside the tent, visitors sit on a sofa facing Charlie, Lucy and Kaka across a coffee table. On the table, a screen shows what the characters say aloud alongside the thoughts they keep to themselves.",
+  "outsideTent": "Outside the tent, a miniature city spreads across the gallery floor. Tiny cows stand beside a moka pot, and a row of whisks rises behind them. On top of a speaker, a single flower towers over a cluster of small white forms.",
   "doorExperience": {
     "title": "From short-term context to formative experience",
     "paragraphs": [
