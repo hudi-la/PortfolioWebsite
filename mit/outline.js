@@ -82,8 +82,7 @@ function renderArchitecture(body) {
         <figcaption class="block-caption">Puppets - AI-generated conversation interface</figcaption>
       </figure>
     </div>
-    <p class="text-para">${copy.context}</p>
-    <p class="text-para">${copy.embodiment}</p>`
+    <p class="text-para">${copy.dialogue}</p>`
   for (const key of ['ostrich', 'mouse', 'dog', 'screen']) {
     const [src, alt] = photos[key]
     const button = document.createElement('button')
