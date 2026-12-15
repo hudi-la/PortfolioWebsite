@@ -1,4 +1,37 @@
 import copy from './copy.js'
+import photos from './photos.js'
+
+function renderEcho(body) {
+  const caption = 'Installation view with audience interaction'
+  window.renderBlocks([
+    { type: 'image', url: photos.visitors[0], name: caption },
+    { type: 'caption', content: caption },
+    { type: 'text', content: [copy.overview, copy.participation].join('\n') },
+    { type: 'text', content: copy.assemblage, noWorkLinks: true },
+  ], body)
+
+  const video = document.createElement('div')
+  video.className = 'block-video'
+  video.innerHTML = `
+    <button type="button" aria-label="Play Echo Chamber Realms (2024)"
+      style="position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:#111">
+      <img src="${photos.poster[0]}" alt="" loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;object-position:center 58%">
+      <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" style="position:absolute;inset:0;margin:auto">
+        <circle cx="30" cy="30" r="29" fill="#0008" stroke="white"/>
+        <path d="M24 18L43 30L24 42Z" fill="white"/>
+      </svg>
+    </button>`
+  video.querySelector('button').onclick = () => {
+    const player = document.createElement('iframe')
+    player.title = 'Echo Chamber Realms (2024)'
+    player.allow = 'autoplay; fullscreen; picture-in-picture'
+    player.src = 'https://www.youtube.com/embed/X73Xr98Dnhc?autoplay=1'
+    video.replaceChildren(player)
+    player.focus()
+  }
+  body.lastElementChild.before(video)
+}
 
 export function mount(host, pageMap, closeMobileNav) {
   const works = [
@@ -30,6 +63,7 @@ export function mount(host, pageMap, closeMobileNav) {
     info.textContent = blocks.find(block => block.type === 'info')?.content || ''
     const body = document.createElement('div')
     body.className = 'proj-body'
+    if (purl === 'echo-chamber-realms') renderEcho(body)
     section.append(header, body)
     main.append(section)
     return section
