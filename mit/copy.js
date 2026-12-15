@@ -46,7 +46,7 @@ export default {
     {
       "purl": "the-wheels-never-go-backward",
       "title": "The Wheels Never Go Backwards",
-      "year": "2024",
+      "year": "2023",
       "paragraphs": [
         "The Wheels Never Go Backward is a kinetic installation that creates a surreal, microcosmic cityscape in perpetual motion. Built entirely from recycled materials, found objects, and toy components, the piece uses absurd scale shifts, ritualistic arrangements, and projected shadows to explore the socio-political tensions embedded in everyday systems.",
         "The sculpture contains a toy train that loops continuously through an assemblage of miniature city elements: frying pans, screws, hand tools, and makeshift architecture. The figures vary wildly in size—larger figures are poured into the city from a pan overhead, while smaller figures in the city have already entered into unconscious collective behavior. Gloved fingers from discarded rubber gloves become monuments to worship or submission. Cow models, disproportionately large, are pushed by the train’s cow-catcher as though the animals were debris in a mechanized system.",

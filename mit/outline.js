@@ -1,4 +1,4 @@
-import copy from './copy.js?v=selected-galleries'
+import copy from './copy.js?v=wheels-2023'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
