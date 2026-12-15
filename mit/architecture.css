@@ -142,7 +142,7 @@
   #mit-portfolio .dialogue-review td {white-space:nowrap}
 }
 
-#mit-portfolio .agent-flow {margin:2.5rem auto 0; max-width:620px}
+#mit-portfolio .agent-flow {margin:2.5rem auto 0; max-width:400px}
 #mit-portfolio .agent-flow > button {display:block; width:100%; background:white; border:0; cursor:zoom-in}
 #mit-portfolio .agent-flow dialog {margin:auto; border:0; padding:3rem 1rem 2rem; width:min(96vw,1100px); max-height:92dvh}
 #mit-portfolio .agent-flow dialog::backdrop {background:#000b}
