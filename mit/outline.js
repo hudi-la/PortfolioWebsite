@@ -63,6 +63,7 @@ function renderObservations(body) {
       </table>
       <p id="dialogue-note">${copy.note}</p>
       <p class="text-para">${copy.limits}</p>
+      <p class="text-para">${copy.audience}</p>
     </div>
     <dialog aria-label="Enlarged gallery dialogue"><button type="button" aria-label="Close">×</button><img alt=""></dialog>`
   part.querySelector('p').textContent = copy.patterns

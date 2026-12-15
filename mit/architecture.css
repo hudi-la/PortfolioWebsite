@@ -123,7 +123,7 @@
 #mit-portfolio .observations dialog img.actual {max-width:none; max-height:none; cursor:zoom-out}
 #mit-portfolio .dialogue-review {margin-top:2rem}
 #mit-portfolio .dialogue-review table {
-  width:100%; border-collapse:collapse; margin:1.5rem 0 .7rem;
+  width:min(100%, 760px); border-collapse:collapse; margin:1.5rem auto .7rem;
   font-size:.9rem; line-height:1.45; color:#333;
   text-align:right; font-variant-numeric:tabular-nums;
 }
@@ -133,7 +133,7 @@
 #mit-portfolio .dialogue-review tbody th {font-weight:400}
 #mit-portfolio .dialogue-review .subset {color:#555}
 #mit-portfolio .dialogue-review .subset th {padding-left:2em}
-#mit-portfolio #dialogue-note {font-size:.82rem; line-height:1.55; color:#555; margin-bottom:1.5rem}
+#mit-portfolio #dialogue-note {max-width:760px; margin-inline:auto; font-size:.82rem; line-height:1.55; color:#555; margin-bottom:1.5rem}
 @media(max-width:700px){
   #mit-portfolio .dialogue-review table {font-size:clamp(.75rem,3.3vw,.9rem)}
   #mit-portfolio .dialogue-review :is(th,td) {padding-inline:.22em}
