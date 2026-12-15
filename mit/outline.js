@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=nav-lines">
+    <link rel="stylesheet" href="/mit/architecture.css?v=nav-bullets">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -595,9 +595,13 @@ export function mount(host, pageMap, closeMobileNav) {
       const meta = document.createElement('div')
       meta.className = 'research-meta'
       meta.setAttribute('aria-hidden', 'true')
-      const text = document.createElement('span')
-      text.textContent = info.split(/\s*·\s*/).join('\n')
-      meta.append(text)
+      const fields = document.createElement('ul')
+      for (const value of info.split(/\s*·\s*/)) {
+        const field = document.createElement('li')
+        field.textContent = value
+        fields.append(field)
+      }
+      meta.append(fields)
       parent.append(meta)
     }
     links.push(link)
