@@ -526,7 +526,7 @@ export function mount(host, pageMap, closeMobileNav) {
 
   const links = works.map(({title}, i) => {
     const link = document.createElement('a')
-    link.href = '#/mit_portfolio'
+    link.href = '#/research_portfolio'
     link.textContent = title
     link.addEventListener('click', event => {
       event.preventDefault()

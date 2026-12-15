@@ -3887,6 +3887,10 @@ function setActiveNav(key) {
 function route(h) {
   const portfolio = document.getElementById('mit-portfolio');
   if (h === 'mit_portfolio') {
+    h = 'research_portfolio';
+    history.replaceState(history.state, '', '#/' + h);
+  }
+  if (h === 'research_portfolio') {
     if (portfolio) return;
     hideAllViews();
     document.title = 'Research Portfolio — Hu Di';
@@ -3894,7 +3898,7 @@ function route(h) {
     host.id = 'mit-portfolio';
     document.getElementById('main').append(host);
     window.scrollTo(0, 0);
-    import('./mit/outline.js?v=outside-thumbnails').then(({mount}) => {
+    import('./mit/outline.js?v=research-portfolio').then(({mount}) => {
       if (host.isConnected) host.unmount = mount(host, pageMap, closeMobileNav);
     }).catch(() => { host.textContent = 'Unable to load the portfolio. Please reload the page.'; });
     return;
