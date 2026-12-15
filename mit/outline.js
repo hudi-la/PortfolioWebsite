@@ -1,3 +1,5 @@
+import copy from './copy.js'
+
 export function mount(host, pageMap, closeMobileNav) {
   const works = [
     pageMap['echo-chamber-realms'],
@@ -7,10 +9,13 @@ export function mount(host, pageMap, closeMobileNav) {
   host.innerHTML = `
     <div class="works-layout">
       <nav class="work-index" aria-label="Works"></nav>
-      <div class="proj-main"></div>
+      <div class="proj-main">
+        <div class="text-block-wrap"><p class="text-para"></p></div>
+      </div>
     </div>`
 
   const main = host.querySelector('.proj-main')
+  main.querySelector('.text-para').textContent = copy.intro
   const template = document.querySelector('#proj-view .proj-header')
   const sections = works.map(({ purl, title, blocks }) => {
     const section = document.createElement('section')
