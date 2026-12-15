@@ -1,7 +1,7 @@
 export default {
   "doorParagraphs": [
     "In 2026, Echo Chamber Realms evolved into its sequel, We Talked a Door Into Being, presented at CultureHub in Los Angeles. The installation brings the characters into a more intimate setting. Frequent moves led me to make smaller puppets that were easier to store and transport. This practical change opened up a new spatial possibility: a coffee table, a sofa, and a blanket-fort-like enclosure where visitors could spend time close to the characters, noticing small gestures and meeting their moving eyes.",
-    "But what struck me most was that the three characters, equipped with a layered prompt architecture and a long-term memory system, began to develop an interest in the world beyond their immediate surroundings.",
+    "More noticeably, equipped with a layered prompt architecture and a long-term memory system, the three characters began to develop an interest in the world beyond their immediate surroundings.",
     "With this sequel, I wanted to explore whether an artificial character's personality could take shape through experience rather than be defined in advance."
   ],
   "doorExperience": {
