@@ -8,21 +8,32 @@ function renderDoor(body, blocks) {
     <div class="block-img credited-image">
       <img loading="lazy">
       <div class="photo-credit"></div>
-    </div>
-    <div class="text-block-wrap"></div>`
+    </div>`
   const img = body.querySelector('img')
   img.src = hero.url
   img.alt = hero.name
   body.querySelector('.photo-credit').textContent = hero.credit
   window.registerLb(img, hero.url)
 
-  const text = body.querySelector('.text-block-wrap')
-  for (const paragraph of copy.doorParagraphs) {
+  appendTextBlock(body, { paragraphs: copy.doorParagraphs })
+  appendTextBlock(body, copy.doorExperience)
+}
+
+function appendTextBlock(body, { title, paragraphs }) {
+  const text = document.createElement('div')
+  text.className = 'text-block-wrap'
+  if (title) {
+    const heading = document.createElement('h2')
+    heading.textContent = title
+    text.append(heading)
+  }
+  for (const paragraph of paragraphs) {
     const p = document.createElement('p')
     p.className = 'text-para'
     p.textContent = paragraph
     text.append(p)
   }
+  body.append(text)
 }
 
 function renderEcho(body) {

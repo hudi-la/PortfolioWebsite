@@ -1,5 +1,5 @@
 #mit-portfolio .architecture {container-type:inline-size}
-#mit-portfolio :is(.architecture,.spatial-design,.observations) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
+#mit-portfolio :is(.architecture,.spatial-design,.observations,.text-block-wrap) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
 #mit-portfolio .agent-pair {
   display:grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
