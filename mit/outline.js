@@ -236,8 +236,8 @@ function renderEcho(body) {
   video.innerHTML = `
     <button type="button" aria-label="Play Echo Chamber Realms (2024)"
       style="position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:#111">
-      <img src="${photos.duck[0]}" alt="" loading="lazy"
-        style="width:100%;height:100%;object-fit:cover;object-position:center 58%">
+      <img src="/images/echo-chamber-realms/K1737148150720192891420277626951_c942189987f75ca8555c79e5631b8441.JPG" alt="" loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;object-position:center 45%">
       <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" style="position:absolute;inset:0;margin:auto">
         <circle cx="30" cy="30" r="29" fill="#0008" stroke="white"/>
         <path d="M24 18L43 30L24 42Z" fill="white"/>
