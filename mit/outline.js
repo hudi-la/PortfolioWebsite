@@ -1,4 +1,4 @@
-import copy from './copy.js?v=work-tracking'
+import copy from './copy.js?v=find-study'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 

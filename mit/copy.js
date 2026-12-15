@@ -36,7 +36,8 @@ export default {
       "paragraphs": [
         "For one hundred days, I made my location visible on a public map. Flyers and online posts invited people to open the map through a QR code. To make myself recognizable in person, I wore a blue dot matching the marker that moved across their screens.",
         "The marker moved through my ordinary day. There was no scheduled performance for someone to attend. A viewer could check the map and close it, keep watching, or decide to go looking. Each action meant something different, and most were invisible to me.",
-        "I began the project at a point when I had lost the desire to perform for others. Making my whereabouts public let me ask what someone would do with that invitation. The work took shape in the gap between a location anyone could look up and a person someone might choose to find."
+        "I began the project at a point when I had lost the desire to perform for others. Making my whereabouts public let me ask what someone would do with that invitation. The work took shape in the gap between a location anyone could look up and a person someone might choose to find.",
+        "In the lead-up to Echo Chamber Realms, I used Find Hu Di to explore my own experience of loneliness, self-disclosure, and intimacy in a digital space."
       ]
     },
     {
