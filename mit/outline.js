@@ -63,6 +63,27 @@ function renderSpatialDesign(body) {
     paragraph.textContent = text
     part.append(paragraph)
   }
+  const group = document.createElement('div')
+  group.className = 'route-views'
+  const images = [
+    ['/mit/plan.png', 'Visitor route and sightline to the Laboratory Notebook'],
+    ['/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg', 'View across the miniature city toward the chairs and lamp'],
+    ['/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG', 'Laboratory Notebook on the side table'],
+  ]
+  for (const [src, alt] of images) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.setAttribute('aria-label', 'Enlarge ' + alt)
+    const img = new Image()
+    img.alt = alt
+    img.loading = 'lazy'
+    img.src = src
+    window.registerLb(img, src)
+    button.append(img)
+    button.onclick = event => { if (event.target === button) img.click() }
+    group.append(button)
+  }
+  part.append(group)
   body.append(part)
 }
 
