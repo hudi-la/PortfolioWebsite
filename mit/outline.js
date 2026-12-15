@@ -65,25 +65,36 @@ function renderSpatialDesign(body) {
   }
   const group = document.createElement('div')
   group.className = 'route-views'
-  const images = [
-    ['/mit/plan.png', 'Visitor route and sightline to the Laboratory Notebook'],
-    ['/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg', 'View across the miniature city toward the chairs and lamp'],
-    ['/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG', 'Laboratory Notebook on the side table'],
-  ]
-  for (const [src, alt] of images) {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.setAttribute('aria-label', 'Enlarge ' + alt)
-    const img = new Image()
-    img.alt = alt
-    img.loading = 'lazy'
-    img.src = src
-    window.registerLb(img, src)
-    button.append(img)
-    button.onclick = event => { if (event.target === button) img.click() }
-    group.append(button)
+  group.innerHTML = `
+    <button type="button" class="route-plan" aria-label="Enlarge floor plan showing the route from the input screen at A to the Laboratory Notebook at B">
+      <img src="/mit/plan.png" loading="lazy" alt="Visitor route and sightline from A to B">
+      <span class="route-marker" aria-hidden="true">A</span>
+    </button>
+    <figure>
+      <button type="button" aria-label="Enlarge view from A toward B">
+        <img src="/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg" loading="lazy" alt="Chairs and a lamp beyond the miniature city">
+      </button>
+      <figcaption class="block-caption">View from the input screen (A) toward the side table (B).</figcaption>
+    </figure>
+    <figure>
+      <button type="button" aria-label="Enlarge the Laboratory Notebook at B">
+        <img src="/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG" loading="lazy" alt="Laboratory Notebook under the lamp">
+      </button>
+      <figcaption class="block-caption">At B, visitors find the Laboratory Notebook on the table.</figcaption>
+    </figure>`
+  const plan = group.querySelector('.route-plan')
+  const zoom = document.createElement('dialog')
+  zoom.className = 'plan-zoom'
+  const enlarged = plan.cloneNode(true)
+  enlarged.setAttribute('aria-label', 'Close floor plan')
+  zoom.append(enlarged)
+  plan.onclick = () => zoom.showModal()
+  zoom.onclick = () => zoom.close()
+  for (const img of group.querySelectorAll('figure img')) {
+    window.registerLb(img, img.src)
+    img.parentElement.onclick = event => { if (event.target !== img) img.click() }
   }
-  part.append(group)
+  part.append(group, zoom)
   body.append(part)
 }
 

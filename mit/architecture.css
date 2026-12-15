@@ -46,31 +46,61 @@
 #mit-portfolio .route-views {
   display:grid;
   margin-top:1.8rem;
-  grid-template-columns:1.22164035fr 1fr;
+  grid-template-columns:1.3fr 1fr;
   grid-template-rows:repeat(2,minmax(0,1fr));
-  aspect-ratio:1.61835009;
-  gap:1.6%;
+  gap:1rem;
 }
-#mit-portfolio .route-views button {
+#mit-portfolio .route-views figure {display:grid; grid-template-rows:1fr auto; min-height:0}
+#mit-portfolio .route-views figcaption {margin:.35rem 0 0; line-height:1.35}
+#mit-portfolio :is(.route-views button,.route-plan) {
   position:relative;
   overflow:hidden;
   background:white;
   border:0;
   cursor:zoom-in;
+  width:100%;
 }
-#mit-portfolio .route-views img {
+#mit-portfolio .route-views figure img {
   position:absolute;
   inset:0;
   height:100%;
   object-fit:cover;
   margin:0;
 }
-#mit-portfolio .route-views button:first-child {grid-row:1/3}
-/* Original 2048 x 1447 figure. The plan and legend occupy [81,1236) x [80,1399). */
-#mit-portfolio .route-views button:first-child img {
+#mit-portfolio .route-plan {
+  display:block;
+  grid-row:1/3;
+  aspect-ratio:1155/1319;
+  container-type:inline-size;
+}
+#mit-portfolio .route-plan img {
+  position:absolute;
   width:calc(100% * 2048 / 1155);
-  height:calc(100% * 1447 / 1319);
+  height:auto;
   left:calc(-100% * 81 / 1155);
   top:calc(-100% * 80 / 1319);
-  object-fit:fill;
+}
+/* Map annotations use the 1155 x 1319 visible area, including in the enlarged view. */
+#mit-portfolio .route-plan::after,
+#mit-portfolio .route-marker {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  aspect-ratio:1;
+}
+#mit-portfolio .route-plan::after {
+  content:'';
+  left:27.82%; top:52.77%; width:4.95%; background:#e5ede3;
+}
+#mit-portfolio .route-marker {
+  left:47.4%; top:12.45%; width:4.5%;
+  display:grid; place-items:center;
+  background:#213036; color:white; font:bold 2.4cqw Arial,sans-serif;
+}
+#mit-portfolio .plan-zoom {margin:auto; border:0; width:min(95vw,81dvh)}
+#mit-portfolio .plan-zoom::backdrop {background:#000b}
+#mit-portfolio .plan-zoom .route-plan {cursor:zoom-out}
+@media(max-width:650px) {
+  #mit-portfolio .route-views {grid-template-columns:1fr; grid-template-rows:auto}
+  #mit-portfolio .route-views figure button {aspect-ratio:3/2}
 }
