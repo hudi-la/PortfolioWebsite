@@ -31,6 +31,47 @@ function renderEcho(body) {
     player.focus()
   }
   body.lastElementChild.before(video)
+  renderArchitecture(body)
+}
+
+function renderArchitecture(body) {
+  const [headers, ...roles] = copy.characters
+  const part = document.createElement('div')
+  part.className = 'architecture'
+  part.innerHTML = `
+    <link rel="stylesheet" href="/mit/architecture.css">
+    <h2>Agent architecture.</h2>
+    <p class="text-para">${copy.architecture}</p>
+    <div class="agent-pair">
+      <table aria-label="Character drives and relational strategies">
+        <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+        <tbody>${roles.map(([who, drive, strategy]) => `
+          <tr><th scope="row">${who}</th><td>${drive}</td><td>${strategy}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <figure>
+        <div class="agent-photos"></div>
+        <figcaption class="block-caption">Puppets - AI-generated conversation interface</figcaption>
+      </figure>
+    </div>
+    <p class="text-para">${copy.context}</p>
+    <p class="text-para">${copy.embodiment}</p>`
+  for (const key of ['ostrich', 'mouse', 'dog', 'screen']) {
+    const [src, alt] = photos[key]
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.setAttribute('aria-label', 'Enlarge ' + alt)
+    const img = new Image()
+    img.className = key
+    img.alt = alt
+    img.loading = 'lazy'
+    img.src = src
+    window.registerLb(img, src)
+    button.append(img)
+    button.onclick = event => { if (event.target === button) img.click() }
+    part.querySelector('.agent-photos').append(button)
+  }
+  body.append(part)
 }
 
 export function mount(host, pageMap, closeMobileNav) {
