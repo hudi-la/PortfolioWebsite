@@ -15,6 +15,10 @@ export default {
     "/mit/ecr/lucy.jpg",
     "Lucy, the mouse"
   ],
+  "city": [
+    "/images/echo-chamber-realms/S1839167677268853105232581646407_7J7A1370-copy.jpg",
+    "Miniature city beneath Kaka"
+  ],
   "duck": [
     "/images/echo-chamber-realms/X1737142016015643506350663555143_7J7A1285-copy.jpg",
     "Rubber duck at street level"

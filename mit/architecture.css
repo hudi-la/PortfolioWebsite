@@ -1,5 +1,5 @@
 #mit-portfolio .architecture {container-type:inline-size}
-#mit-portfolio .architecture h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
+#mit-portfolio :is(.architecture,.spatial-design) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
 #mit-portfolio .agent-pair {
   display:grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
@@ -41,3 +41,5 @@
   #mit-portfolio .agent-pair {grid-template-columns:100%; gap:1.4rem}
   #mit-portfolio .agent-pair figure {width:min(100%,480px); margin-inline:auto}
 }
+#mit-portfolio .spatial-design {margin-top:2.4rem}
+#mit-portfolio .spatial-design img {display:block; width:100%; height:auto; margin-bottom:.45rem}

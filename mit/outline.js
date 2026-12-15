@@ -32,6 +32,32 @@ function renderEcho(body) {
   }
   body.lastElementChild.before(video)
   renderArchitecture(body)
+  renderSpatialDesign(body)
+}
+
+function renderSpatialDesign(body) {
+  const part = document.createElement('div')
+  part.className = 'spatial-design'
+  part.innerHTML = '<h2>Spatial design.</h2>'
+  const views = [
+    [photos.duck, 'Details: Miniature cityscape constructed from personal items'],
+    [photos.bridge, 'Details: Miniature cityscape constructed from local collected materials'],
+    [photos.city, 'The miniature city was assembled from everyday materials gathered near the exhibition site.'],
+  ]
+  for (const [[src, alt], caption] of views) {
+    const figure = document.createElement('figure')
+    const img = new Image(1400, 933)
+    img.src = src
+    img.alt = alt
+    img.loading = 'lazy'
+    window.registerLb(img, src)
+    const label = document.createElement('figcaption')
+    label.className = 'block-caption'
+    label.textContent = caption
+    figure.append(img, label)
+    part.append(figure)
+  }
+  body.append(part)
 }
 
 function renderArchitecture(body) {
