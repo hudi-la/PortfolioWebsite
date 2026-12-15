@@ -526,7 +526,7 @@ export function mount(host, pageMap, closeMobileNav) {
 
   const links = works.map(({title}, i) => {
     const link = document.createElement('a')
-    link.href = '#/research_portfolio'
+    link.href = location.pathname === '/research_portfolio' ? '/research_portfolio' : '/#/research_portfolio'
     link.textContent = title
     link.addEventListener('click', event => {
       event.preventDefault()

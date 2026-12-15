@@ -48,6 +48,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Serve the shared site shell at the portfolio's standalone URL.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (url.pathname === '/research_portfolio/') {
+        url.pathname = '/research_portfolio';
+        return Response.redirect(url.href, 302);
+      }
+      if (url.pathname === '/research_portfolio') {
+        url.pathname = '/';
+        return env.ASSETS.fetch(new Request(url.href, request));
+      }
+    }
+
     if (url.pathname === '/api/apply' && request.method === 'POST') {
       let data;
       try { data = await request.json(); } catch { return new Response('bad request', { status: 400 }); }

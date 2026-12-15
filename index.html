@@ -3857,6 +3857,10 @@ function navigate(purl) {
 }
 
 function goHome() {
+  if (location.pathname === '/research_portfolio') {
+    location.assign('/');
+    return;
+  }
   window.location.hash = '';
   document.title = SITE_TITLE;
   setActiveNav('home');
@@ -3898,7 +3902,7 @@ function route(h) {
     host.id = 'mit-portfolio';
     document.getElementById('main').append(host);
     window.scrollTo(0, 0);
-    import('./mit/outline.js?v=research-portfolio').then(({mount}) => {
+    import('./mit/outline.js?v=direct-portfolio').then(({mount}) => {
       if (host.isConnected) host.unmount = mount(host, pageMap, closeMobileNav);
     }).catch(() => { host.textContent = 'Unable to load the portfolio. Please reload the page.'; });
     return;
@@ -3914,7 +3918,8 @@ window.addEventListener('hashchange', () => {
   closeMobileNav();
   route(window.location.hash.replace('#/','').replace(/^#$/,''));
 });
-route(window.location.hash.replace('#/','').replace(/^#$/,''));
+const initialRoute = window.location.hash.replace('#/','').replace(/^#$/,'');
+route(initialRoute || (location.pathname === '/research_portfolio' ? 'research_portfolio' : ''));
 
 // Mobile nav
 let _navScrollY = 0;
