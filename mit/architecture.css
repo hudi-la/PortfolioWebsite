@@ -152,10 +152,10 @@
 
 #mit-portfolio .door-gallery {margin-top:2.4rem}
 #mit-portfolio .door-gallery > .text-para {margin-bottom:1.4rem}
-#mit-portfolio .door-gallery > .door-details + .text-para {margin-top:2.4rem}
-#mit-portfolio .door-gallery figure {margin:0}
-#mit-portfolio .door-gallery figcaption {margin:.45rem 0 0}
-#mit-portfolio .door-gallery > .block-img {margin-bottom:2.4rem}
+#mit-portfolio .agent-flow + .text-block-wrap {margin-top:2.4rem}
+#mit-portfolio :is(.door-gallery,.door-screens) figure {margin:0}
+#mit-portfolio :is(.door-gallery,.door-screens) figcaption {margin:.45rem 0 0}
+#mit-portfolio :is(.door-gallery,.door-screens) > .block-img {margin-bottom:2.4rem}
 #mit-portfolio .door-gallery .puppet-portraits {margin-bottom:1.25rem}
 #mit-portfolio .door-gallery .door-details {
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;

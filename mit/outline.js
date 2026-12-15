@@ -12,7 +12,9 @@ function renderDoor(body, blocks) {
     credit: 'Photo: Siqi Fan.',
   })
   appendTextBlock(body, copy.doorExperience)
-  body.append(agentFlow(), doorGallery(blocks))
+  body.append(agentFlow())
+  appendTextBlock(body, { paragraphs: [copy.privateThoughts] })
+  body.append(doorScreens(blocks), doorGallery(blocks))
 }
 
 function doorPhoto({ url, name, credit }, description = '') {
@@ -51,17 +53,36 @@ function appendDoorImage(body, { url, name, credit }) {
   body.append(photo)
 }
 
-function doorGallery(blocks) {
-  // Use the original captions and bylines, including standalone captions after images.
-  function fromProject(file) {
-    const index = blocks.findIndex(block => block.url?.endsWith('/' + file))
-    if (index < 0) return null
-    const image = blocks[index]
+function projectPhoto(blocks, file, alt) {
+  const path = '/' + file
+  for (const [index, block] of blocks.entries()) {
+    const image = block.type === 'image' ? block : block.images?.find(item => item.url.endsWith(path))
+    if (!image?.url.endsWith(path)) continue
     const next = blocks[index + 1]
-    const caption = next?.type === 'caption' ? next : null
-    return doorPhoto({ ...image, credit: caption?.credit || image.credit }, caption?.content)
+    const caption = block.type === 'image' && next?.type === 'caption' ? next : null
+    return doorPhoto({
+      ...image, name: alt || image.name, credit: caption?.credit || image.credit,
+    }, caption?.content)
   }
+  return null
+}
 
+function doorScreens(blocks) {
+  const screens = document.createElement('div')
+  screens.className = 'door-screens'
+  const photos = [
+    projectPhoto(blocks, 'live-dialogue.jpg'),
+    projectPhoto(blocks, 'culturehub-249.jpg'),
+    projectPhoto(blocks, 'visitors-592.jpg', 'A visitor watches the display outside the tent while another sits inside.'),
+  ]
+  for (const figure of photos.filter(Boolean)) {
+    figure.className = 'block-img'
+    screens.append(figure)
+  }
+  return screens
+}
+
+function doorGallery(blocks) {
   const gallery = document.createElement('div')
   gallery.className = 'door-gallery'
   gallery.innerHTML = `
@@ -72,11 +93,6 @@ function doorGallery(blocks) {
     <div class="block-grid door-details credited-grid"></div>`
   gallery.querySelector('.text-para').textContent = copy.insideTent
   const portraits = gallery.querySelector('.puppet-portraits')
-  const lead = fromProject('culturehub-249.jpg')
-  if (lead) {
-    lead.className = 'block-img'
-    portraits.before(lead)
-  }
   const index = blocks.findIndex(block => block.portraits)
   if (index >= 0) {
     const group = blocks[index]
@@ -85,8 +101,13 @@ function doorGallery(blocks) {
     const note = blocks[index + 1]
     if (note?.type === 'caption') portraits.nextElementSibling.textContent = note.content
   }
-  const files = ['live-dialogue.jpg', 'nest-lamp-0129.jpg', 'selected-0137.jpg', 'selected-0070.jpg']
-  gallery.querySelector('.door-details').append(...files.map(fromProject).filter(Boolean))
+  const files = ['nest-lamp-0129.jpg', 'selected-0137.jpg']
+  gallery.querySelector('.door-details').append(...files.map(file => projectPhoto(blocks, file)).filter(Boolean))
+  const overhead = projectPhoto(blocks, 'selected-0070.jpg')
+  if (overhead) {
+    overhead.className = 'block-img'
+    gallery.append(overhead)
+  }
 
   const start = blocks.findIndex(block => block.url?.endsWith('/gallery-overview.jpg'))
   const end = blocks.findIndex(block => block.images?.some(image => image.url.endsWith('/detail-0342.jpg')))
