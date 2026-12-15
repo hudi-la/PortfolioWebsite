@@ -3890,9 +3890,13 @@ function setActiveNav(key) {
 
 function route(h) {
   const portfolio = document.getElementById('mit-portfolio');
-  if (h === 'mit_portfolio') {
+  // Accept shared portfolio links with an extra slash, spaces or tracking parameters.
+  const key = h.split('?')[0].replace(/%20/gi, ' ').trim().replace(/^\/+|\/+$/g, '').trim();
+  if (/^(research|mit)[ _-]+portfolio$/i.test(key)) {
     h = 'research_portfolio';
-    history.replaceState(history.state, '', '#/' + h);
+    if (location.hash && location.hash !== '#/' + h) {
+      history.replaceState(history.state, '', '#/' + h);
+    }
   }
   if (h === 'research_portfolio') {
     if (portfolio) return;
