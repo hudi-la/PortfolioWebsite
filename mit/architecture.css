@@ -155,10 +155,10 @@
 #mit-portfolio .agent-flow + .text-block-wrap {margin-top:2.4rem}
 #mit-portfolio :is(.door-gallery,.door-screens) figure {margin:0}
 #mit-portfolio :is(.door-gallery,.door-screens) figcaption {margin:.45rem 0 0}
-/* Match the three original aspect ratios so the photographs align without cropping. */
+/* Match the original aspect ratios so the photographs align without cropping. */
 #mit-portfolio .door-screens {
   display:grid;
-  grid-template-columns:1.5fr 1.5fr 1.777778fr;
+  grid-template-columns:1.5fr 1.777778fr;
   gap:clamp(.4rem,1vw,1rem);
 }
 #mit-portfolio .door-screens figure {min-width:0; overflow-wrap:anywhere}

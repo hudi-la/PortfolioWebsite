@@ -72,7 +72,6 @@ function doorScreens(blocks) {
   screens.className = 'door-screens'
   const photos = [
     projectPhoto(blocks, 'live-dialogue.jpg'),
-    projectPhoto(blocks, 'culturehub-249.jpg'),
     projectPhoto(blocks, 'visitors-592.jpg', 'A visitor watches the display outside the tent while another sits inside.'),
   ]
   for (const figure of photos.filter(Boolean)) {
@@ -93,6 +92,11 @@ function doorGallery(blocks) {
     <div class="block-grid door-details credited-grid"></div>`
   gallery.querySelector('.text-para').textContent = copy.insideTent
   const portraits = gallery.querySelector('.puppet-portraits')
+  const lead = projectPhoto(blocks, 'culturehub-249.jpg')
+  if (lead) {
+    lead.className = 'block-img'
+    portraits.before(lead)
+  }
   const index = blocks.findIndex(block => block.portraits)
   if (index >= 0) {
     const group = blocks[index]
@@ -396,7 +400,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=screen-row">
+    <link rel="stylesheet" href="/mit/architecture.css?v=screen-pair">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
