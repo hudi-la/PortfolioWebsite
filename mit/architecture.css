@@ -178,6 +178,7 @@
 #mit-portfolio .outside-stage {position:relative; min-width:0}
 #mit-portfolio .outside-track {
   display:flex;
+  aspect-ratio:3/2;
   overflow-x:auto;
   scroll-snap-type:x mandatory;
   overscroll-behavior-x:contain;
@@ -187,7 +188,7 @@
 #mit-portfolio .outside-slide {
   flex:0 0 100%;
   min-width:0;
-  aspect-ratio:3/2;
+  height:100%;
   display:flex;
   justify-content:center;
   gap:1%;

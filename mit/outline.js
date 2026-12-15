@@ -14,7 +14,7 @@ function renderDoor(body, blocks) {
   appendTextBlock(body, copy.doorExperience)
   body.append(agentFlow())
   appendTextBlock(body, { paragraphs: [copy.privateThoughts] })
-  body.append(doorScreens(blocks), doorGallery(blocks))
+  body.append(doorScreens(blocks), doorGallery(blocks), exhibitionObservations(blocks))
 }
 
 function doorPhoto({ url, name, credit }, description = '') {
@@ -53,18 +53,42 @@ function appendDoorImage(body, { url, name, credit }) {
   body.append(photo)
 }
 
-function projectPhoto(blocks, file, alt) {
+function projectImage(blocks, file, alt) {
   const path = '/' + file
   for (const [index, block] of blocks.entries()) {
     const image = block.type === 'image' ? block : block.images?.find(item => item.url.endsWith(path))
     if (!image?.url.endsWith(path)) continue
     const next = blocks[index + 1]
     const caption = block.type === 'image' && next?.type === 'caption' ? next : null
-    return doorPhoto({
-      ...image, name: alt || image.name, credit: caption?.credit || image.credit,
-    }, caption?.content)
+    return { ...image, name: alt || image.name, credit: caption?.credit || image.credit, description: caption?.content }
   }
   return null
+}
+
+function projectPhoto(blocks, file) {
+  const image = projectImage(blocks, file, visitorDescriptions[file])
+  return image && doorPhoto(image, image.description)
+}
+
+const visitorDescriptions = {
+  'visitors-79.jpg': 'Two visitors sit beside the lamp inside the tent.',
+  'visitors-592.jpg': 'A visitor watches the display outside the tent while another sits inside.',
+  'visitors-1087.jpg': 'A visitor leans through the tent opening as others look on.',
+  'visitors-159.jpg': 'A view across the gallery toward visitors seated inside the tent.',
+  'visitors-203.jpg': 'Visitors sit together on the sofa facing the puppets.',
+  'visitors-818.jpg': 'Two visitors crouch beside miniature objects on the gallery floor.',
+}
+
+function exhibitionObservations(blocks) {
+  const part = document.createElement('div')
+  part.className = 'door-gallery exhibition-observations'
+  const title = document.createElement('h2')
+  title.textContent = 'Exhibition observations.'
+  const files = ['tent-threshold.jpg', 'culturehub-923.jpg', ...Object.keys(visitorDescriptions)]
+  const slides = files.map(file => projectImage(blocks, file, visitorDescriptions[file]))
+    .filter(Boolean).map(image => [image])
+  if (slides.length) part.append(title, photoGallery(slides, 'Exhibition observations'))
+  return part
 }
 
 function doorScreens(blocks) {
@@ -72,7 +96,7 @@ function doorScreens(blocks) {
   screens.className = 'door-screens'
   const photos = [
     projectPhoto(blocks, 'live-dialogue.jpg'),
-    projectPhoto(blocks, 'visitors-592.jpg', 'A visitor watches the display outside the tent while another sits inside.'),
+    projectPhoto(blocks, 'visitors-592.jpg'),
   ]
   for (const figure of photos.filter(Boolean)) {
     figure.className = 'block-img'
@@ -140,15 +164,15 @@ function doorGallery(blocks) {
       }
     }
   }
-  gallery.append(outsideGallery(slides))
+  gallery.append(photoGallery(slides, 'Outside the tent'))
   return gallery
 }
 
-function outsideGallery(slides) {
+function photoGallery(slides, label) {
   const view = document.createElement('div')
   view.className = 'outside-gallery'
   view.setAttribute('role', 'region')
-  view.setAttribute('aria-label', 'Outside the tent')
+  view.setAttribute('aria-label', label)
   view.setAttribute('aria-roledescription', 'carousel')
   view.innerHTML = `
     <div class="outside-stage">
@@ -433,7 +457,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=outside-thumbnails">
+    <link rel="stylesheet" href="/mit/architecture.css?v=audience">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
