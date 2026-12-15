@@ -121,3 +121,23 @@
 #mit-portfolio .observations dialog button {position:fixed; top:3dvh; right:2vw; width:40px; height:40px; background:white; border:0; font-size:26px; cursor:pointer}
 #mit-portfolio .observations dialog img {display:block; max-width:96vw; max-height:94dvh; cursor:zoom-in}
 #mit-portfolio .observations dialog img.actual {max-width:none; max-height:none; cursor:zoom-out}
+#mit-portfolio .dialogue-review {margin-top:2rem}
+#mit-portfolio .dialogue-review table {
+  width:100%; border-collapse:collapse; margin:1.5rem 0 .7rem;
+  font-size:.9rem; line-height:1.45; color:#333;
+  text-align:right; font-variant-numeric:tabular-nums;
+}
+#mit-portfolio .dialogue-review :is(th,td) {padding:.75em .5em; border-bottom:1px solid #ddd}
+#mit-portfolio .dialogue-review th:first-child {text-align:left; padding-left:0; width:58%}
+#mit-portfolio .dialogue-review thead th {font-weight:600; border-block:1px solid #777; vertical-align:bottom}
+#mit-portfolio .dialogue-review tbody th {font-weight:400}
+#mit-portfolio .dialogue-review .subset {color:#555}
+#mit-portfolio .dialogue-review .subset th {padding-left:2em}
+#mit-portfolio #dialogue-note {font-size:.82rem; line-height:1.55; color:#555; margin-bottom:1.5rem}
+@media(max-width:700px){
+  #mit-portfolio .dialogue-review table {font-size:clamp(.75rem,3.3vw,.9rem)}
+  #mit-portfolio .dialogue-review :is(th,td) {padding-inline:.22em}
+  #mit-portfolio .dialogue-review th:first-child {width:42%}
+  #mit-portfolio .dialogue-review .subset th {padding-left:1em}
+  #mit-portfolio .dialogue-review td {white-space:nowrap}
+}

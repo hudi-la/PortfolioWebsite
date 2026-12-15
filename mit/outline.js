@@ -37,6 +37,7 @@ function renderEcho(body) {
 }
 
 function renderObservations(body) {
+  const [headers, ...rows] = copy.statistics
   const part = document.createElement('div')
   part.className = 'observations'
   part.innerHTML = `
@@ -49,6 +50,19 @@ function renderObservations(body) {
       <button type="button" aria-label="Enlarge the second dialogue log">
         <img loading="lazy" src="/mit/mediation.png" width="1500" height="1190" alt="Rivalry and attempted mediation in two gallery exchanges">
       </button>
+    </div>
+    <div class="dialogue-review">
+      <p class="text-para">${copy.review}</p>
+      <table aria-label="Interaction patterns in one day of gallery dialogue" aria-describedby="dialogue-note">
+        <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(([pattern, ...values]) => `
+          <tr class="${pattern.startsWith('Of these') ? 'subset' : ''}">
+            <th scope="row">${pattern}</th>${values.map(v => `<td>${v}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <p id="dialogue-note">${copy.note}</p>
+      <p class="text-para">${copy.limits}</p>
     </div>
     <dialog aria-label="Enlarged gallery dialogue"><button type="button" aria-label="Close">×</button><img alt=""></dialog>`
   part.querySelector('p').textContent = copy.patterns
