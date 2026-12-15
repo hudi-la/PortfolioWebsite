@@ -1,4 +1,4 @@
-import copy from './copy.js?v=find-study'
+import copy from './copy.js?v=portfolio-intro'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -514,13 +514,11 @@ export function mount(host, pageMap, closeMobileNav) {
   host.innerHTML = `
     <div class="works-layout">
       <nav class="work-index" aria-label="Works"></nav>
-      <div class="proj-main">
-        <div class="text-block-wrap"><p class="text-para"></p></div>
-      </div>
+      <div class="proj-main"></div>
     </div>`
 
   const main = host.querySelector('.proj-main')
-  main.querySelector('.text-para').textContent = copy.intro
+  appendTextBlock(main, { paragraphs: [copy.intro, copy.projectOverview] })
   const template = document.querySelector('#proj-view .proj-header')
   function appendHeader(container, { purl, title, blocks }) {
     const header = template.cloneNode(true)
