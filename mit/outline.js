@@ -43,12 +43,14 @@ function renderArchitecture(body) {
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
-      <table aria-label="Character drives and relational strategies">
-        <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
-        <tbody>${roles.map(([who, drive, strategy]) => `
-          <tr><th scope="row">${who}</th><td>${drive}</td><td>${strategy}</td></tr>`).join('')}
-        </tbody>
-      </table>
+      <ul class="agent-roles">
+        ${roles.map(([who, drive, strategy]) => `
+          <li>
+            <strong>${who}</strong>
+            <p><span>${headers[1]}</span> ${drive}</p>
+            <p><span>${headers[2]}</span> ${strategy}</p>
+          </li>`).join('')}
+      </ul>
       <figure>
         <div class="agent-photos"></div>
         <figcaption class="block-caption">Puppets - AI-generated conversation interface</figcaption>

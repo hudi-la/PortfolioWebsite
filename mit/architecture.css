@@ -7,22 +7,21 @@
   align-items:start;
   margin:1.6rem 0;
 }
-#mit-portfolio .agent-pair table {
-  border-collapse:collapse;
-  color:rgba(0,0,0,.76);
+#mit-portfolio .agent-roles {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1.5rem;
+  min-height:35cqw;
+  padding-left:1.1rem;
+  list-style:disc;
   font-size:.9rem;
-  line-height:1.45;
-  width:100%;
-  height:calc(37.75cqw * .93);
+  line-height:1.6;
+  color:rgba(0,0,0,.8);
 }
-#mit-portfolio .agent-pair :is(th,td) {
-  border:1px solid #aaa;
-  padding:.6em .7em;
-  text-align:left;
-  font-weight:400;
-}
-#mit-portfolio .agent-pair thead th {font-weight:600}
-#mit-portfolio .agent-pair th:first-child {width:25%}
+#mit-portfolio .agent-roles li {padding-left:.25rem}
+#mit-portfolio .agent-roles strong {display:block; font-size:1rem; font-weight:600; color:#111; margin-bottom:.25rem}
+#mit-portfolio .agent-roles span {color:#666; font-style:italic; margin-right:.4em}
 #mit-portfolio .agent-pair figure {margin:0}
 #mit-portfolio .agent-photos {
   display:grid;
@@ -36,9 +35,10 @@
 #mit-portfolio .agent-photos .mouse {transform:scale(1.42); transform-origin:50% 48%}
 #mit-portfolio .agent-photos .screen {transform:scale(1.32); transform-origin:50% 66%}
 #mit-portfolio .agent-pair figcaption {margin:.3rem 0 0}
+@container (min-width:600px) {
+  #mit-portfolio .agent-roles p {display:grid; grid-template-columns:9.6em 1fr}
+}
 @container (max-width:790px) {
   #mit-portfolio .agent-pair {grid-template-columns:100%; gap:1.4rem}
-  #mit-portfolio .agent-pair table {height:auto; font-size:clamp(.78rem,3.6cqw,.9rem)}
-  #mit-portfolio .agent-pair :is(th,td) {padding:.65em .32em; overflow-wrap:anywhere}
   #mit-portfolio .agent-pair figure {width:min(100%,480px); margin-inline:auto}
 }
