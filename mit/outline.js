@@ -1,4 +1,4 @@
-import copy from './copy.js?v=portfolio-intro'
+import copy from './copy.js?v=spatial-sequence'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
