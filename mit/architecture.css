@@ -1,13 +1,13 @@
-#mit-portfolio .architecture {container-type:inline-size}
-#mit-portfolio :is(.architecture,.spatial-design,.observations,.text-block-wrap,.door-gallery) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
-#mit-portfolio .agent-pair {
+:is(#mit-portfolio,#echo-detail) .architecture {container-type:inline-size}
+:is(#mit-portfolio,#echo-detail) :is(.architecture,.spatial-design,.observations,.text-block-wrap,.door-gallery) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
+:is(#mit-portfolio,#echo-detail) .agent-pair {
   display:grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   gap: 2.6%;
   align-items:start;
   margin:1.6rem 0;
 }
-#mit-portfolio .agent-roles {
+:is(#mit-portfolio,#echo-detail) .agent-roles {
   display:flex;
   flex-direction:column;
   gap:.85em;
@@ -17,42 +17,42 @@
   line-height:1.6;
   color:rgba(0,0,0,.8);
 }
-#mit-portfolio .agent-roles li {padding-left:.25rem}
-#mit-portfolio .agent-roles strong {display:block; font-size:1rem; font-weight:600; color:#111; margin-bottom:.25rem}
-#mit-portfolio .agent-roles span {color:#666; font-style:italic; margin-right:.4em}
-#mit-portfolio .agent-pair figure {margin:0}
-#mit-portfolio .agent-photos {
+:is(#mit-portfolio,#echo-detail) .agent-roles li {padding-left:.25rem}
+:is(#mit-portfolio,#echo-detail) .agent-roles strong {display:block; font-size:1rem; font-weight:600; color:#111; margin-bottom:.25rem}
+:is(#mit-portfolio,#echo-detail) .agent-roles span {color:#666; font-style:italic; margin-right:.4em}
+:is(#mit-portfolio,#echo-detail) .agent-pair figure {margin:0}
+:is(#mit-portfolio,#echo-detail) .agent-photos {
   display:grid;
   grid-template-columns:repeat(2, minmax(0,1fr));
   gap:1.9%;
   grid-template-rows:repeat(2,minmax(0,1fr));
   aspect-ratio:4/3;
 }
-#mit-portfolio .agent-photos button {display:block; min-height:0; overflow:hidden; border:0; cursor:zoom-in}
-#mit-portfolio .agent-photos img {display:block; width:100%; height:100%; object-fit:cover}
-#mit-portfolio .agent-photos .ostrich {object-position:center top}
-#mit-portfolio .agent-photos .mouse {transform:scale(1.12); transform-origin:50% 48%}
-#mit-portfolio .agent-photos .screen {transform:scale(1.08); transform-origin:50% 66%}
-#mit-portfolio .agent-pair figcaption {margin:.3rem 0 0}
+:is(#mit-portfolio,#echo-detail) .agent-photos button {display:block; min-height:0; overflow:hidden; border:0; cursor:zoom-in}
+:is(#mit-portfolio,#echo-detail) .agent-photos img {display:block; width:100%; height:100%; object-fit:cover}
+:is(#mit-portfolio,#echo-detail) .agent-photos .ostrich {object-position:center top}
+:is(#mit-portfolio,#echo-detail) .agent-photos .mouse {transform:scale(1.12); transform-origin:50% 48%}
+:is(#mit-portfolio,#echo-detail) .agent-photos .screen {transform:scale(1.08); transform-origin:50% 66%}
+:is(#mit-portfolio,#echo-detail) .agent-pair figcaption {margin:.3rem 0 0}
 @container (min-width:600px) {
-  #mit-portfolio .agent-roles p {display:grid; grid-template-columns:9.6em 1fr}
+  :is(#mit-portfolio,#echo-detail) .agent-roles p {display:grid; grid-template-columns:9.6em 1fr}
 }
 @container (max-width:790px) {
-  #mit-portfolio .agent-pair {grid-template-columns:100%; gap:1.4rem}
-  #mit-portfolio .agent-pair figure {width:min(100%,480px); margin-inline:auto}
+  :is(#mit-portfolio,#echo-detail) .agent-pair {grid-template-columns:100%; gap:1.4rem}
+  :is(#mit-portfolio,#echo-detail) .agent-pair figure {width:min(100%,480px); margin-inline:auto}
 }
-#mit-portfolio .spatial-design {margin-top:2.4rem}
-#mit-portfolio .spatial-design img {display:block; width:100%; height:auto; margin-bottom:.45rem}
-#mit-portfolio .route-views {
+:is(#mit-portfolio,#echo-detail) .spatial-design {margin-top:2.4rem}
+:is(#mit-portfolio,#echo-detail) .spatial-design img {display:block; width:100%; height:auto; margin-bottom:.45rem}
+:is(#mit-portfolio,#echo-detail) .route-views {
   display:grid;
   margin-top:1.8rem;
   grid-template-columns:1.3fr 1fr;
   grid-template-rows:repeat(2,minmax(0,1fr));
   gap:1rem;
 }
-#mit-portfolio .route-views figure {display:grid; grid-template-rows:1fr auto; min-height:0}
-#mit-portfolio .route-views figcaption {margin:.35rem 0 0; line-height:1.35}
-#mit-portfolio :is(.route-views button,.route-plan) {
+:is(#mit-portfolio,#echo-detail) .route-views figure {display:grid; grid-template-rows:1fr auto; min-height:0}
+:is(#mit-portfolio,#echo-detail) .route-views figcaption {margin:.35rem 0 0; line-height:1.35}
+:is(#mit-portfolio,#echo-detail) :is(.route-views button,.route-plan) {
   position:relative;
   overflow:hidden;
   background:white;
@@ -60,20 +60,20 @@
   cursor:zoom-in;
   width:100%;
 }
-#mit-portfolio .route-views figure img {
+:is(#mit-portfolio,#echo-detail) .route-views figure img {
   position:absolute;
   inset:0;
   height:100%;
   object-fit:cover;
   margin:0;
 }
-#mit-portfolio .route-plan {
+:is(#mit-portfolio,#echo-detail) .route-plan {
   display:block;
   grid-row:1/3;
   aspect-ratio:1155/1319;
   container-type:inline-size;
 }
-#mit-portfolio .route-plan img {
+:is(#mit-portfolio,#echo-detail) .route-plan img {
   position:absolute;
   width:calc(100% * 2048 / 1155);
   height:auto;
@@ -81,32 +81,32 @@
   top:calc(-100% * 80 / 1319);
 }
 /* Map annotations use the 1155 x 1319 visible area, including in the enlarged view. */
-#mit-portfolio .route-plan::after,
-#mit-portfolio .route-marker {
+:is(#mit-portfolio,#echo-detail) .route-plan::after,
+:is(#mit-portfolio,#echo-detail) .route-marker {
   position:absolute;
   transform:translate(-50%,-50%);
   border-radius:50%;
   aspect-ratio:1;
 }
-#mit-portfolio .route-plan::after {
+:is(#mit-portfolio,#echo-detail) .route-plan::after {
   content:'';
   left:27.82%; top:52.77%; width:4.95%; background:#e5ede3;
 }
-#mit-portfolio .route-marker {
+:is(#mit-portfolio,#echo-detail) .route-marker {
   left:47.4%; top:12.45%; width:4.5%;
   display:grid; place-items:center;
   background:#213036; color:white; font:bold 2.4cqw Arial,sans-serif;
 }
-#mit-portfolio .plan-zoom {margin:auto; border:0; width:min(95vw,81dvh)}
-#mit-portfolio .plan-zoom::backdrop {background:#000b}
-#mit-portfolio .plan-zoom .route-plan {cursor:zoom-out}
+:is(#mit-portfolio,#echo-detail) .plan-zoom {margin:auto; border:0; width:min(95vw,81dvh)}
+:is(#mit-portfolio,#echo-detail) .plan-zoom::backdrop {background:#000b}
+:is(#mit-portfolio,#echo-detail) .plan-zoom .route-plan {cursor:zoom-out}
 @media(max-width:650px) {
-  #mit-portfolio .route-views {grid-template-columns:1fr; grid-template-rows:auto}
-  #mit-portfolio .route-views figure button {aspect-ratio:3/2}
+  :is(#mit-portfolio,#echo-detail) .route-views {grid-template-columns:1fr; grid-template-rows:auto}
+  :is(#mit-portfolio,#echo-detail) .route-views figure button {aspect-ratio:3/2}
 }
-#mit-portfolio .route-layer {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-#mit-portfolio .observations {margin-top:2.4rem}
-#mit-portfolio .dialogue-logs {
+:is(#mit-portfolio,#echo-detail) .route-layer {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+:is(#mit-portfolio,#echo-detail) .observations {margin-top:2.4rem}
+:is(#mit-portfolio,#echo-detail) .dialogue-logs {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:3%;
@@ -114,69 +114,69 @@
   margin:1.5rem auto 0;
   max-width:800px;
 }
-#mit-portfolio .dialogue-logs button {border:0; background:white; cursor:zoom-in}
-#mit-portfolio .dialogue-logs img {display:block; width:100%; height:auto}
-#mit-portfolio .observations dialog {margin:auto; border:0; max-width:96vw; max-height:94dvh; overscroll-behavior:contain}
-#mit-portfolio .observations dialog::backdrop {background:#000b}
-#mit-portfolio .observations dialog button {position:fixed; top:3dvh; right:2vw; width:40px; height:40px; background:white; border:0; font-size:26px; cursor:pointer}
-#mit-portfolio .observations dialog img {display:block; max-width:96vw; max-height:94dvh; cursor:zoom-in}
-#mit-portfolio .observations dialog img.actual {max-width:none; max-height:none; cursor:zoom-out}
-#mit-portfolio .dialogue-review {margin-top:2rem}
-#mit-portfolio .dialogue-review table {
+:is(#mit-portfolio,#echo-detail) .dialogue-logs button {border:0; background:white; cursor:zoom-in}
+:is(#mit-portfolio,#echo-detail) .dialogue-logs img {display:block; width:100%; height:auto}
+:is(#mit-portfolio,#echo-detail) .observations dialog {margin:auto; border:0; max-width:96vw; max-height:94dvh; overscroll-behavior:contain}
+:is(#mit-portfolio,#echo-detail) .observations dialog::backdrop {background:#000b}
+:is(#mit-portfolio,#echo-detail) .observations dialog button {position:fixed; top:3dvh; right:2vw; width:40px; height:40px; background:white; border:0; font-size:26px; cursor:pointer}
+:is(#mit-portfolio,#echo-detail) .observations dialog img {display:block; max-width:96vw; max-height:94dvh; cursor:zoom-in}
+:is(#mit-portfolio,#echo-detail) .observations dialog img.actual {max-width:none; max-height:none; cursor:zoom-out}
+:is(#mit-portfolio,#echo-detail) .dialogue-review {margin-top:2rem}
+:is(#mit-portfolio,#echo-detail) .dialogue-review table {
   width:min(100%, 760px); border-collapse:collapse; margin:1.5rem auto .7rem;
   font-size:.9rem; line-height:1.45; color:#333;
   text-align:right; font-variant-numeric:tabular-nums;
 }
-#mit-portfolio .dialogue-review :is(th,td) {padding:.75em .5em; border-bottom:1px solid #ddd}
-#mit-portfolio .dialogue-review th:first-child {text-align:left; padding-left:0; width:58%}
-#mit-portfolio .dialogue-review thead th {font-weight:600; border-block:1px solid #777; vertical-align:bottom}
-#mit-portfolio .dialogue-review tbody th {font-weight:400}
-#mit-portfolio .dialogue-review .subset {color:#555}
-#mit-portfolio .dialogue-review .subset th {padding-left:2em}
-#mit-portfolio #dialogue-note {max-width:760px; margin-inline:auto; font-size:.82rem; line-height:1.55; color:#555; margin-bottom:1.5rem}
+:is(#mit-portfolio,#echo-detail) .dialogue-review :is(th,td) {padding:.75em .5em; border-bottom:1px solid #ddd}
+:is(#mit-portfolio,#echo-detail) .dialogue-review th:first-child {text-align:left; padding-left:0; width:58%}
+:is(#mit-portfolio,#echo-detail) .dialogue-review thead th {font-weight:600; border-block:1px solid #777; vertical-align:bottom}
+:is(#mit-portfolio,#echo-detail) .dialogue-review tbody th {font-weight:400}
+:is(#mit-portfolio,#echo-detail) .dialogue-review .subset {color:#555}
+:is(#mit-portfolio,#echo-detail) .dialogue-review .subset th {padding-left:2em}
+:is(#mit-portfolio,#echo-detail) #dialogue-note {max-width:760px; margin-inline:auto; font-size:.82rem; line-height:1.55; color:#555; margin-bottom:1.5rem}
 @media(max-width:700px){
-  #mit-portfolio .dialogue-review table {font-size:clamp(.75rem,3.3vw,.9rem)}
-  #mit-portfolio .dialogue-review :is(th,td) {padding-inline:.22em}
-  #mit-portfolio .dialogue-review th:first-child {width:42%}
-  #mit-portfolio .dialogue-review .subset th {padding-left:1em}
-  #mit-portfolio .dialogue-review td {white-space:nowrap}
+  :is(#mit-portfolio,#echo-detail) .dialogue-review table {font-size:clamp(.75rem,3.3vw,.9rem)}
+  :is(#mit-portfolio,#echo-detail) .dialogue-review :is(th,td) {padding-inline:.22em}
+  :is(#mit-portfolio,#echo-detail) .dialogue-review th:first-child {width:42%}
+  :is(#mit-portfolio,#echo-detail) .dialogue-review .subset th {padding-left:1em}
+  :is(#mit-portfolio,#echo-detail) .dialogue-review td {white-space:nowrap}
 }
 
-#mit-portfolio .agent-flow {margin:2.5rem auto 0; max-width:400px}
-#mit-portfolio .agent-flow > button {display:block; width:100%; background:white; border:0; cursor:zoom-in}
-#mit-portfolio .agent-flow dialog {margin:auto; border:0; padding:3rem 1rem 2rem; width:min(96vw,1100px); max-height:92dvh}
-#mit-portfolio .agent-flow dialog::backdrop {background:#000b}
-#mit-portfolio .agent-flow dialog button {position:absolute; top:0; right:0; width:44px; height:44px; background:white; color:#222; border:none; font-size:26px; cursor:pointer}
-#mit-portfolio .agent-flow img {display:block; width:100%; height:auto}
-#mit-portfolio .agent-flow dialog img {min-width:520px; cursor:zoom-out}
+:is(#mit-portfolio,#echo-detail) .agent-flow {margin:2.5rem auto 0; max-width:400px}
+:is(#mit-portfolio,#echo-detail) .agent-flow > button {display:block; width:100%; background:white; border:0; cursor:zoom-in}
+:is(#mit-portfolio,#echo-detail) .agent-flow dialog {margin:auto; border:0; padding:3rem 1rem 2rem; width:min(96vw,1100px); max-height:92dvh}
+:is(#mit-portfolio,#echo-detail) .agent-flow dialog::backdrop {background:#000b}
+:is(#mit-portfolio,#echo-detail) .agent-flow dialog button {position:absolute; top:0; right:0; width:44px; height:44px; background:white; color:#222; border:none; font-size:26px; cursor:pointer}
+:is(#mit-portfolio,#echo-detail) .agent-flow img {display:block; width:100%; height:auto}
+:is(#mit-portfolio,#echo-detail) .agent-flow dialog img {min-width:520px; cursor:zoom-out}
 
-#mit-portfolio .door-gallery {margin-top:2.4rem}
-#mit-portfolio .door-gallery > .text-para {margin-bottom:1.4rem}
-#mit-portfolio .agent-flow + .text-block-wrap {margin-top:2.4rem}
-#mit-portfolio :is(.door-gallery,.door-screens) figure {margin:0}
-#mit-portfolio :is(.door-gallery,.door-screens) figcaption {margin:.45rem 0 0}
+:is(#mit-portfolio,#echo-detail) .door-gallery {margin-top:2.4rem}
+:is(#mit-portfolio,#echo-detail) .door-gallery > .text-para {margin-bottom:1.4rem}
+:is(#mit-portfolio,#echo-detail) .agent-flow + .text-block-wrap {margin-top:2.4rem}
+:is(#mit-portfolio,#echo-detail) :is(.door-gallery,.door-screens) figure {margin:0}
+:is(#mit-portfolio,#echo-detail) :is(.door-gallery,.door-screens) figcaption {margin:.45rem 0 0}
 /* Match the original aspect ratios so the photographs align without cropping. */
-#mit-portfolio .door-screens {
+:is(#mit-portfolio,#echo-detail) .door-screens {
   display:grid;
   grid-template-columns:1.5fr 1.777778fr;
   gap:clamp(.4rem,1vw,1rem);
 }
-#mit-portfolio .door-screens figure {min-width:0; overflow-wrap:anywhere}
-#mit-portfolio .door-gallery > .block-img {margin-bottom:2.4rem}
-#mit-portfolio .door-gallery .puppet-portraits {margin-bottom:1.25rem}
-#mit-portfolio .door-gallery .door-details {
+:is(#mit-portfolio,#echo-detail) .door-screens figure {min-width:0; overflow-wrap:anywhere}
+:is(#mit-portfolio,#echo-detail) .door-gallery > .block-img {margin-bottom:2.4rem}
+:is(#mit-portfolio,#echo-detail) .door-gallery .puppet-portraits {margin-bottom:1.25rem}
+:is(#mit-portfolio,#echo-detail) .door-gallery .door-details {
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   gap:1.8rem clamp(.5rem,1.2vw,1rem);
 }
 
-#mit-portfolio .outside-gallery {
+:is(#mit-portfolio,#echo-detail) .outside-gallery {
   display:grid;
   grid-template-columns:minmax(0,1fr) 9%;
   column-gap:clamp(8px,1vw,14px);
   container-type:inline-size;
 }
-#mit-portfolio .outside-stage {position:relative; min-width:0}
-#mit-portfolio .outside-track {
+:is(#mit-portfolio,#echo-detail) .outside-stage {position:relative; min-width:0}
+:is(#mit-portfolio,#echo-detail) .outside-track {
   display:flex;
   /* Keep adjacent photos outside the viewport after fractional snap rounding. */
   column-gap:6px;
@@ -186,8 +186,8 @@
   overscroll-behavior-x:contain;
   scrollbar-width:none;
 }
-#mit-portfolio .outside-track::-webkit-scrollbar {display:none}
-#mit-portfolio .outside-slide {
+:is(#mit-portfolio,#echo-detail) .outside-track::-webkit-scrollbar {display:none}
+:is(#mit-portfolio,#echo-detail) .outside-slide {
   flex:0 0 100%;
   min-width:0;
   height:100%;
@@ -197,57 +197,57 @@
   scroll-snap-align:start;
 
 }
-#mit-portfolio .outside-slide figure {height:100%; min-width:0; width:44.44%}
-#mit-portfolio .outside-slide figure:only-child {width:100%}
-#mit-portfolio .outside-slide img {display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in}
-#mit-portfolio .outside-slide img:focus-visible {outline-offset:-3px}
-#mit-portfolio .outside-stage button {
+:is(#mit-portfolio,#echo-detail) .outside-slide figure {height:100%; min-width:0; width:44.44%}
+:is(#mit-portfolio,#echo-detail) .outside-slide figure:only-child {width:100%}
+:is(#mit-portfolio,#echo-detail) .outside-slide img {display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in}
+:is(#mit-portfolio,#echo-detail) .outside-slide img:focus-visible {outline-offset:-3px}
+:is(#mit-portfolio,#echo-detail) .outside-stage button {
   position:absolute; top:50%; transform:translateY(-50%);
   width:clamp(34px,5cqw,46px); aspect-ratio:1;
   display:grid; place-items:center; border:1px solid #fff9; border-radius:50%;
   background:#111a; color:white; cursor:pointer;
 }
-#mit-portfolio .outside-stage button:first-of-type {left:1.5%}
-#mit-portfolio .outside-stage button:last-of-type {right:1.5%}
-#mit-portfolio .outside-stage button:hover {background:#111e}
-#mit-portfolio .outside-stage svg {width:51%; fill:none; stroke:currentColor; stroke-width:2}
-#mit-portfolio .outside-thumbs {
+:is(#mit-portfolio,#echo-detail) .outside-stage button:first-of-type {left:1.5%}
+:is(#mit-portfolio,#echo-detail) .outside-stage button:last-of-type {right:1.5%}
+:is(#mit-portfolio,#echo-detail) .outside-stage button:hover {background:#111e}
+:is(#mit-portfolio,#echo-detail) .outside-stage svg {width:51%; fill:none; stroke:currentColor; stroke-width:2}
+:is(#mit-portfolio,#echo-detail) .outside-thumbs {
   position:relative; height:0; min-height:100%; overflow-y:auto; scrollbar-width:thin;
   display:grid; grid-template-rows:repeat(var(--slide-count),minmax(0,1fr)); gap:clamp(4px,.7cqw,8px);
 }
-#mit-portfolio .outside-thumbs button {
+:is(#mit-portfolio,#echo-detail) .outside-thumbs button {
   min-height:0; min-width:0; padding:0; position:relative; display:flex;
   gap:1px; border:0; background:white; cursor:pointer; opacity:.76;
 }
-#mit-portfolio .outside-thumbs img {flex:1; min-width:0; width:100%; height:100%; object-fit:cover}
-#mit-portfolio .outside-thumbs button:is(:hover,[aria-current]) {opacity:1}
-#mit-portfolio .outside-thumbs button[aria-current]::after {
+:is(#mit-portfolio,#echo-detail) .outside-thumbs img {flex:1; min-width:0; width:100%; height:100%; object-fit:cover}
+:is(#mit-portfolio,#echo-detail) .outside-thumbs button:is(:hover,[aria-current]) {opacity:1}
+:is(#mit-portfolio,#echo-detail) .outside-thumbs button[aria-current]::after {
   content:""; position:absolute; inset:0; border:2px solid var(--g); box-shadow:inset 0 0 0 2px white;
 }
-#mit-portfolio .outside-thumbs button:focus-visible {outline-offset:-3px}
-#mit-portfolio .outside-controls {
+:is(#mit-portfolio,#echo-detail) .outside-thumbs button:focus-visible {outline-offset:-3px}
+:is(#mit-portfolio,#echo-detail) .outside-controls {
   grid-column:1/-1; display:flex; justify-content:space-between; align-items:center;
   margin-top:.55rem; font-size:.83rem; font-variant-numeric:tabular-nums;
 }
-#mit-portfolio .outside-controls .photo-credit {margin:0}
+:is(#mit-portfolio,#echo-detail) .outside-controls .photo-credit {margin:0}
 @media (max-width:640px) {
-  #mit-portfolio .outside-gallery {grid-template-columns:minmax(0,1fr) 18%}
-  #mit-portfolio .outside-thumbs {grid-template-rows:none; grid-auto-rows:max(40px,21%); scrollbar-width:none}
+  :is(#mit-portfolio,#echo-detail) .outside-gallery {grid-template-columns:minmax(0,1fr) 18%}
+  :is(#mit-portfolio,#echo-detail) .outside-thumbs {grid-template-rows:none; grid-auto-rows:max(40px,21%); scrollbar-width:none}
 }
 @media (prefers-reduced-motion:no-preference) {
-  #mit-portfolio .outside-track {scroll-behavior:smooth}
+  :is(#mit-portfolio,#echo-detail) .outside-track {scroll-behavior:smooth}
 }
 
 .research-subnav {list-style:none; margin:0; padding:0 0 0 1.15rem}
 .research-subnav a {display:block; text-wrap:pretty}
 #m-nav .research-subnav a {font-size:.96rem; line-height:1.45; padding:.65rem 0; font-weight:400}
-#mit-portfolio .other-work + .other-work {margin-top:clamp(4rem,8vw,7rem)}
-#mit-portfolio .other-work figure {margin:0}
-#mit-portfolio .other-work .outside-controls {gap:1rem; align-items:baseline}
-#mit-portfolio .other-work [aria-live] {white-space:nowrap}
-#mit-portfolio .other-work .outside-thumbs {grid-template-rows:repeat(var(--slide-count),minmax(40px,1fr))}
+:is(#mit-portfolio,#echo-detail) .other-work + .other-work {margin-top:clamp(4rem,8vw,7rem)}
+:is(#mit-portfolio,#echo-detail) .other-work figure {margin:0}
+:is(#mit-portfolio,#echo-detail) .other-work .outside-controls {gap:1rem; align-items:baseline}
+:is(#mit-portfolio,#echo-detail) .other-work [aria-live] {white-space:nowrap}
+:is(#mit-portfolio,#echo-detail) .other-work .outside-thumbs {grid-template-rows:repeat(var(--slide-count),minmax(40px,1fr))}
 
 .research-index > * {flex-shrink:0}
 #m-nav .research-index a {display:block; white-space:normal; line-height:1.4; padding:.65rem 0; color:#777}
 #m-nav .research-index a.active {color:var(--g); font-weight:700; text-decoration:none}
-#mit-portfolio .other-work .block-video {margin:2rem 0 0}
+:is(#mit-portfolio,#echo-detail) .other-work .block-video {margin:2rem 0 0}

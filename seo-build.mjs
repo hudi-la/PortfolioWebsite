@@ -52,6 +52,7 @@ const imgAbs = u => u ? (u.startsWith('http') ? u : '/' + u.replace(/^\/+/,'')) 
 function pageDescription(p){
   let raw = '';
   for (const b of p.blocks){
+    if (b.type === 'echoResearch') { raw = b.description; break; }
     if (b.type === 'lead' || b.type === 'note') { raw = b.content; break; }
     if (b.type === 'text') { raw = b.content; break; }
     if (b.type === 'entry' && b.body) { raw = b.body; break; }
@@ -88,6 +89,7 @@ function metaLine(para, idx){
 function photoCredit(b){return b.credit ? `<div class="photo-credit">${esc(b.credit)}</div>` : ''; }
 function renderBlock(b, state){
   switch(b.type){
+    case 'echoResearch': return html.split('<template id="echo-research">')[1].split('</template>')[0];
     case 'title': return '';           // shown in header
     case 'info':  return '';           // shown in proj-info
     case 'image': {
@@ -330,6 +332,7 @@ function buildArtPage(purl){
         <p class="proj-info">${esc(info)}</p>
       </div>
       <div class="proj-body">${body}</div>
+      ${purl === 'echo-chamber-realms' ? `<script>${html.slice(html.indexOf('function bindEcho('),html.indexOf('function renderBlocks('))}bindEcho(document.getElementById('echo-detail'));</script>` : ''}
     </div>
   </div>
 </div>`;

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Echo Chamber Realms — Hu Di</title>
-<meta name="description" content="Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different…"/>
+<meta name="description" content="Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct…"/>
 <meta name="author" content="Hu Di"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <link rel="canonical" href="https://hudiworks.com/works/echo-chamber-realms/"/>
@@ -12,13 +12,13 @@
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Hu Di"/>
 <meta property="og:title" content="Echo Chamber Realms — Hu Di"/>
-<meta property="og:description" content="Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different…"/>
+<meta property="og:description" content="Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct…"/>
 <meta property="og:url" content="https://hudiworks.com/works/echo-chamber-realms/"/>
 <meta property="og:image" content="https://hudiworks.com/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:creator" content="@hudi_la_"/>
 <meta name="twitter:title" content="Echo Chamber Realms — Hu Di"/>
-<meta name="twitter:description" content="Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different…"/>
+<meta name="twitter:description" content="Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct…"/>
 <meta name="twitter:image" content="https://hudiworks.com/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg"/>
 <script type="application/ld+json">
 {
@@ -27,7 +27,7 @@
   "name": "Echo Chamber Realms",
   "url": "https://hudiworks.com/works/echo-chamber-realms/",
   "image": "https://hudiworks.com/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg",
-  "description": "Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different…",
+  "description": "Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct…",
   "creator": {
     "@type": "Person",
     "name": "Hu Di",
@@ -677,10 +677,20 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .wp-reading{margin-top:1rem}
 .wp-reading .block-cta{margin:0}
 .wp-reading .block-caption{margin:.45rem 0 0}
-.wp-entry:has(.wp-reading) + .block-heading{
-  margin-top:3.2rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,.1);
+.info-body:has(.wp-reading) .block-heading{
+  margin:2.6rem 0 1.4rem;padding-top:1.5rem;border-top:1px solid #ccc;
 }
-
+.wp-book{display:grid;grid-template-columns:26% minmax(0,1fr);gap:4%;align-items:start}
+.wp-book::before{content:"";aspect-ratio:2/3;width:100%;background:url('/images/practice/persona.svg') center/contain no-repeat;box-shadow:0 8px 20px #0002}
+.wp-book .wp-name{font-size:1.35rem}
+.wp-entry.wp-app{border:0;padding:0;margin:2rem 0 0}
+.wp-app .wp-name{font-size:1.15rem}
+.wp-app .wp-entry-head{margin-bottom:.65rem}
+.wp-app .wp-app-links{margin-top:.65rem}
+@media(max-width:700px){
+  .wp-book{grid-template-columns:1fr;gap:1.35rem}
+  .wp-book::before{width:min(58%,220px)}
+}
 @media(max-width:900px){
   .block-icon-cards{grid-template-columns:1fr 1fr}
   .format-card{grid-template-columns:5rem 1fr}
@@ -825,6 +835,11 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
 .proj-body > .block-img{margin-bottom:1.8rem}
 .proj-body > .block-img:has(+ .block-caption){margin-bottom:.45rem}
 .proj-body > .block-grid{row-gap:1.8rem;margin-bottom:1.8rem}
+/* MIT uses the project template with its own three-item index. */
+body:has(#mit-portfolio) :is(#nav-top,#m-nav-top){display:none}
+#mit-portfolio{padding:1.4rem var(--gutter) 4rem}
+#mit-portfolio :is(section,.other-work){scroll-margin-top:calc(var(--topbar-h) + 1.4rem + env(safe-area-inset-top))}
+#mit-portfolio section+section{margin-top:clamp(6rem,10vw,9rem)}
 </style>
 </head>
 <body>
@@ -845,27 +860,184 @@ a.wp-name:hover{text-decoration:underline;text-underline-offset:3px}
         <p class="proj-info">April 2024  ·  Interactive installation  ·  AI dialogue system, puppets, recycled materials, miniature city, video &amp; sound</p>
       </div>
       <div class="proj-body">
-<div class="block-img"><img src="/images/echo-chamber-realms/K1737141840328852948340893964359_7J7A1300.jpg" alt="" loading="lazy"></div>
 
-<div class="text-block-wrap"><p class="text-para">Echo Chamber Realms is a participatory installation built around three human-scale puppets, each driven by a language-model agent given a different strategy for winning love and attention. Charlie, the dog, earns affection by proving he is clever, useful, and loyal. Kaka, the ostrich, is certain she deserves love because she is singular and dazzling. Lucy, the mouse, keeps herself hidden, exposing as little as possible so she cannot be hurt. The three talk without pause.</p><p class="text-para">Left to converse, the agents fall into patterns no one scripted. One classic pattern: Charlie and Kaka — both anxious, both hungry to be seen — close in on the withdrawn Lucy with a relentless, didactic encouragement that only makes her retreat further. Then, with Lucy no longer holding them together, the two turn on each other, competing for the same recognition they had been pretending to offer. These dynamics have precise names in attachment theory; here they surface on their own, between machines, without being programmed in.</p><p class="text-para">Approaching, a viewer finds a screen and can enter the conversation. The puppets keep talking whether or not anyone is watching, but a witness changes the room — opening new threads, inviting projection. In one such case, a group of actors — people trained to perform openness and suppress their own avoidance — grew protective of Lucy, as if meeting in her a part of themselves they were not allowed to show.</p><p class="text-para">The installation is also a research tool. It stages how attachment, competition, and care arise between agents, and lets a viewer recognize the same patterns in themselves — part of a longer inquiry into how behavior, language, and connection take shape, with AI as a rare, experimentally manipulable instance of it.</p></div>
-<a class="block-cta" href="https://docs.google.com/document/d/17VY6ae4DerHyeqR5gTrTc6yBCTnjsEpjwa1Ko9Ff69Y/view" target="_blank" rel="noopener">Further reading: Echo Chamber Realms: Relational Dynamics Among Language Model Agents ↗</a>
-<div class="block-caption">An essay by Hu Di on the system design, recurring patterns in the agents’ dialogue, and audience responses.</div>
-<div class="block-video"><iframe src="https://www.youtube.com/embed/X73Xr98Dnhc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+<div id="echo-detail"><div class="block-img"><img src="/images/echo-chamber-realms/K1737141840328852948340893964359_7J7A1300.jpg" alt="Installation view with audience interaction" loading="lazy"></div><div class="block-caption">Installation view with audience interaction</div><div class="text-block-wrap"><p class="text-para">Three mechanical puppets, each driven by an independent language-model agent, converse continuously in a gallery. Each character has a distinct psychological need and a strategy for seeking intimacy however, often works against the very connection it seeks.Without a prescribed direction or scripted content for their conversations, evolving relational dynamics emerge and give rise to recurring patterns of interaction. The installation asks how relationships emerge among artificial characters, how people interpret and enter those relationships, and how these encounters create conditions for relationships among visitors themselves.</p><p class="text-para">Visitors enter a miniature city where, ironically, three animal puppets are discussing how to be good humans. Beyond observing the conversation, visitors can join it, offer the characters new perspectives, and attempt to redirect the course of their relationships.</p></div><div class="block-video">
+    <button type="button" aria-label="Play Echo Chamber Realms (2024)" style="position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:#111">
+      <img src="/images/echo-chamber-realms/K1737148150720192891420277626951_c942189987f75ca8555c79e5631b8441.JPG" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 45%">
+      <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" style="position:absolute;inset:0;margin:auto">
+        <circle cx="30" cy="30" r="29" fill="#0008" stroke="white"></circle>
+        <path d="M24 18L43 30L24 42Z" fill="white"></path>
+      </svg>
+    </button></div><div class="text-block-wrap"><p class="text-para">Drawing on the traditions of the readymade and assemblage, Echo Chamber Realms brings found objects, mechanical bodies, and computational processes into a shared environment. Installation art provides a spatial and temporal framework through which these elements are encountered, while relational aesthetics offers a way to understand the work through the encounters it produces. In this computational context, the assemblage also includes behavioral rules and ongoing exchanges among agents: the objects are not only arranged in space but participate in generating situations that continue to change. The work thus extends the artist's compositional activity from arranging objects to staging the conditions under which relationships unfold.</p></div><div class="architecture">
+    <link rel="stylesheet" href="/mit/architecture.css?v=echo-detail">
+    <h2>Agent architecture.</h2>
+    <p class="text-para">The original system uses three independent GPT-3.5-turbo agents with separate system prompts and conversation contexts. Each agent's system prompt specifies its identity, psychological drive, relational strategy, and physical setting:</p>
+    <div class="agent-pair">
+      <ul class="agent-roles">
+
+          <li>
+            <strong>Charlie — a dog</strong>
+            <p><span>Psychological drive</span> To gain affection and acceptance</p>
+            <p><span>Relational strategy</span> Intellectual superiority and pleasing others</p>
+          </li>
+          <li>
+            <strong>Kaka — an ostrich</strong>
+            <p><span>Psychological drive</span> To gain admiration and recognition</p>
+            <p><span>Relational strategy</span> Displaying beauty and superiority</p>
+          </li>
+          <li>
+            <strong>Lucy — a mouse</strong>
+            <p><span>Psychological drive</span> To avoid rejection and hurt</p>
+            <p><span>Relational strategy</span> Withdrawal and accommodation</p>
+          </li>
+      </ul>
+      <figure>
+        <div class="agent-photos"><button type="button" aria-label="Enlarge Kaka, the ostrich"><img class="ostrich" alt="Kaka, the ostrich" loading="lazy" src="/mit/ecr/kaka.jpg"></button><button type="button" aria-label="Enlarge Lucy, the mouse"><img class="mouse" alt="Lucy, the mouse" loading="lazy" src="/mit/ecr/lucy.jpg"></button><button type="button" aria-label="Enlarge Charlie, the dog"><img class="dog" alt="Charlie, the dog" loading="lazy" src="/mit/ecr/charlie.jpg"></button><button type="button" aria-label="Enlarge Visitor input screen beside Charlie"><img class="screen" alt="Visitor input screen beside Charlie" loading="lazy" src="/images/echo-chamber-realms/E1839169059760087709394927507527_7J7A1386.JPG"></button></div>
+        <figcaption class="block-caption">Puppets - AI-generated conversation interface</figcaption>
+      </figure>
+    </div>
+    <p class="text-para">The agents take turns responding. Generated text is converted into speech using text-to-speech, with distinct cartoonized voices for each character. Each agent maintains its own conversation context, which includes the chat history. Arduino-controlled mechanisms animate the corresponding puppet. During gallery hours, the agents continue talking to one another whether or not any visitors are present. The system restarts each day without carrying over the previous day's history. Each morning, the first words the puppets hear are “Let’s talk about socialization.”</p></div><div class="spatial-design"><h2>Spatial design.</h2><figure><img width="1400" height="933" src="/images/echo-chamber-realms/X1737142016015643506350663555143_7J7A1285-copy.jpg" alt="Rubber duck at street level" loading="lazy"><figcaption class="block-caption">Details: Miniature cityscape constructed from personal items</figcaption></figure><figure><img width="1400" height="933" src="/images/echo-chamber-realms/Y1737147977191671390034525575239_7J7A1283.jpg" alt="Overpass built from spotlights" loading="lazy"><figcaption class="block-caption">Details: Miniature cityscape constructed from local collected materials</figcaption></figure><figure><img width="1400" height="933" src="/images/echo-chamber-realms/S1839167677268853105232581646407_7J7A1370-copy.jpg" alt="Miniature city beneath Kaka" loading="lazy"><figcaption class="block-caption">The miniature city was assembled from everyday materials gathered near the exhibition site.</figcaption></figure><p class="text-para">Visitors enter an intricately detailed miniature city assembled from found objects gathered in the local community. Hearing several voices in conversation, they feel as though they have stepped into another world. Only as they move deeper into the gallery do they discover that the voices belong to the puppets surrounding them. Most visitors react with surprise and quickly begin to participate.</p><p class="text-para">For visitors who remain hesitant to explore, what appears to be an exhibition statement is visible from the center of the installation. On closer inspection, it turns out to be a fictional laboratory notebook, offering an alternative narrative framework through which to engage with the work.</p><div class="route-views">
+    <button type="button" class="route-plan" aria-label="Enlarge floor plan showing the route from the input screen at A to the Laboratory Notebook at B">
+      <img src="/mit/plan.png" loading="lazy" alt="Visitor route and sightline from A to B">
+      <svg class="route-layer" viewBox="0 0 534 610" aria-hidden="true">
+        <!-- Continue the printed route from the edge of the central area. -->
+        <path d="M188 213 Q199 200 212 190" fill="none" stroke="white" stroke-width="11"></path>
+        <path d="M184 218 C201 197 205 157 236 139" fill="none" stroke="#096d73" stroke-width="3.4" stroke-linecap="round"></path>
+        <path d="M241 136 L234 145 L229 137 Z" fill="#096d73"></path>
+        <g fill="#628369">
+          <rect x="83" y="59" width="8" height="14" rx="1"></rect>
+          <rect x="101" y="76" width="7" height="11" rx="1"></rect>
+          <rect x="119" y="43" width="8" height="16" rx="1"></rect>
+          <rect x="143" y="54" width="7" height="10" rx="1"></rect>
+          <rect x="164" y="32" width="9" height="14" rx="1"></rect>
+          <rect x="94" y="117" width="8" height="15" rx="1"></rect>
+          <rect x="106" y="159" width="7" height="12" rx="1"></rect>
+          <rect x="307" y="32" width="8" height="14" rx="1"></rect>
+          <rect x="328" y="44" width="7" height="10" rx="1"></rect>
+          <rect x="347" y="36" width="8" height="16" rx="1"></rect>
+          <rect x="377" y="46" width="9" height="12" rx="1"></rect>
+          <rect x="368" y="100" width="7" height="15" rx="1"></rect>
+          <rect x="389" y="117" width="8" height="11" rx="1"></rect>
+          <rect x="376" y="167" width="8" height="15" rx="1"></rect>
+        </g>
+      </svg>
+      <span class="route-marker" aria-hidden="true">A</span>
+    </button>
+    <figure>
+      <button type="button" aria-label="Enlarge view from A toward B">
+        <img src="/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg" loading="lazy" alt="Chairs and a lamp beyond the miniature city">
+      </button>
+      <figcaption class="block-caption">View from the input screen (A) toward the side table (B).</figcaption>
+    </figure>
+    <figure>
+      <button type="button" aria-label="Enlarge the Laboratory Notebook at B">
+        <img src="/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG" loading="lazy" alt="Laboratory Notebook under the lamp">
+      </button>
+      <figcaption class="block-caption">At B, visitors find the Laboratory Notebook on the table.</figcaption>
+    </figure></div><dialog class="plan-zoom"><button type="button" class="route-plan" aria-label="Close floor plan">
+      <img src="/mit/plan.png" loading="lazy" alt="Visitor route and sightline from A to B">
+      <svg class="route-layer" viewBox="0 0 534 610" aria-hidden="true">
+        <!-- Continue the printed route from the edge of the central area. -->
+        <path d="M188 213 Q199 200 212 190" fill="none" stroke="white" stroke-width="11"></path>
+        <path d="M184 218 C201 197 205 157 236 139" fill="none" stroke="#096d73" stroke-width="3.4" stroke-linecap="round"></path>
+        <path d="M241 136 L234 145 L229 137 Z" fill="#096d73"></path>
+        <g fill="#628369">
+          <rect x="83" y="59" width="8" height="14" rx="1"></rect>
+          <rect x="101" y="76" width="7" height="11" rx="1"></rect>
+          <rect x="119" y="43" width="8" height="16" rx="1"></rect>
+          <rect x="143" y="54" width="7" height="10" rx="1"></rect>
+          <rect x="164" y="32" width="9" height="14" rx="1"></rect>
+          <rect x="94" y="117" width="8" height="15" rx="1"></rect>
+          <rect x="106" y="159" width="7" height="12" rx="1"></rect>
+          <rect x="307" y="32" width="8" height="14" rx="1"></rect>
+          <rect x="328" y="44" width="7" height="10" rx="1"></rect>
+          <rect x="347" y="36" width="8" height="16" rx="1"></rect>
+          <rect x="377" y="46" width="9" height="12" rx="1"></rect>
+          <rect x="368" y="100" width="7" height="15" rx="1"></rect>
+          <rect x="389" y="117" width="8" height="11" rx="1"></rect>
+          <rect x="376" y="167" width="8" height="15" rx="1"></rect>
+        </g>
+      </svg>
+      <span class="route-marker" aria-hidden="true">A</span>
+    </button></dialog></div><div class="observations">
+    <h2>Observations and Research Questions.</h2>
+    <p class="text-para">Among the relational patterns observed during the exhibition, two were particularly salient. One pattern, joint pressure and accommodation, involved Charlie and Kaka repeatedly encouraging Lucy to open up and participate more. Lucy expressed agreement but continued to behave in much the same way. Another pattern, rivalry and attempted mediation, emerged when Charlie and Kaka disagreed and Lucy attempted to mediate.  Her comments were sometimes ignored or used by one character to challenge the other.</p>
+    <div class="dialogue-logs">
+      <button type="button" aria-label="Enlarge the first dialogue log">
+        <img loading="lazy" src="/mit/pressure.png" width="1500" height="992" alt="Joint pressure and accommodation in the gallery dialogue">
+      </button>
+      <button type="button" aria-label="Enlarge the second dialogue log">
+        <img loading="lazy" src="/mit/mediation.png" width="1500" height="1190" alt="Rivalry and attempted mediation in two gallery exchanges">
+      </button>
+    </div>
+    <div class="dialogue-review">
+      <p class="text-para">The table summarizes a manual review of one day of gallery dialogue. Alongside the two relational patterns described above, recurring cycles of affirmation, praise, and thanks were also prominent. These cycles suggest that although language-model sycophancy substantially shapes the conversations, distinct and recognizable relational patterns still emerge through the characters' interactions.</p>
+      <table aria-label="Interaction patterns in one day of gallery dialogue" aria-describedby="dialogue-note">
+        <thead><tr><th scope="col">Interaction pattern</th><th scope="col">Count</th><th scope="col">% of utterances</th><th scope="col">% of text</th></tr></thead>
+        <tbody>
+          <tr class="">
+            <th scope="row">Joint advice or evaluation directed at Lucy</th><td>456</td><td>30.52%</td><td>30.69%</td>
+          </tr>
+          <tr class="subset">
+            <th scope="row">Of these, involving joint pressure, belittling, or repeated correction</th><td>118</td><td>7.90%</td><td>7.01%</td>
+          </tr>
+          <tr class="">
+            <th scope="row">Competition or disagreement between Charlie and Kaka</th><td>321</td><td>21.49%</td><td>30.83%</td>
+          </tr>
+          <tr class="subset">
+            <th scope="row">Of these, in which Lucy attempted to mediate</th><td>77</td><td>5.15%</td><td>6.49%</td>
+          </tr>
+          <tr class="">
+            <th scope="row">Recurring cycles of affirmation, praise, and thanks</th><td>400</td><td>26.77%</td><td>35.92%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="dialogue-note">Note. Indented rows are included in the counts above them. Percentages are based on the full day’s dialogue.</p>
+      <p class="text-para">These figures describe an exploratory manual review of a single day's dialogue, not a controlled experiment or evidence of generalizable social behavior. These observations motivate further comparisons across language models, agent architectures, and conditions of audience participation, including how embodiment, spatial design, and explanations of the AI system influence visitors' interpretations and engagements.</p>
+      <p class="text-para">During the exhibition, visitors developed their own interpretations of the characters' relationships. Their interpretations and their exploratory experience also creates opportunities for strangers to explore together. For example, some visitors recognized the repeated advice directed at Lucy as bullying, despite the politeness of the language, and intervened to defend her. Visitors also share discoveries, exchange interpretations of the characters' relationships, and negotiate their participation around the shared input screen. Relationships unfold on three levels within the installation: among the artificial characters, between visitors and the characters, and among visitors themselves. The first can create conditions for the other two to unfold.</p>
+    </div>
+    <dialog aria-label="Enlarged gallery dialogue"><button type="button" aria-label="Close">×</button><img alt=""></dialog></div></div>
 <div class="block-img"><img src="/images/echo-chamber-realms/C1737148308439854721636943943751_905ed02d8bf0d194f8d91f3ef7fdc11a.jpg" alt="" loading="lazy"></div>
 <div class="block-img"><img src="/images/echo-chamber-realms/K1737148150720192891420277626951_c942189987f75ca8555c79e5631b8441.JPG" alt="" loading="lazy"></div>
 <div class="block-img"><img src="/images/echo-chamber-realms/X1737148215781859239393866176583_a437c358958c9e8ce567767cf9f32e4c.jpg" alt="" loading="lazy"></div>
-<div class="block-img"><img src="/images/echo-chamber-realms/E1839169059760087709394927507527_7J7A1386.JPG" alt="" loading="lazy"></div>
-<div class="block-img"><img src="/images/echo-chamber-realms/T1839172460417357697750767917127_7J7A1422.jpg" alt="" loading="lazy"></div>
-<div class="block-img"><img src="/images/echo-chamber-realms/S1839167677268853105232581646407_7J7A1370-copy.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The miniature city was assembled from everyday materials gathered near the exhibition site.</div>
-<div class="block-img"><img src="/images/echo-chamber-realms/Y1737147977191671390034525575239_7J7A1283.jpg" alt="" loading="lazy"></div>
-<div class="block-caption">The overpass was improvised on site using spare spotlights from the gallery.</div>
 <div class="block-img"><img src="/images/echo-chamber-realms/Q1839170114729381284844184426567_7J7A1423.JPG" alt="" loading="lazy"></div>
-<div class="block-img"><img src="/images/echo-chamber-realms/X1737142016015643506350663555143_7J7A1285-copy.jpg" alt="" loading="lazy"></div>
 <div class="block-img"><img src="/images/echo-chamber-realms/N1831280800985994222900252399687_7J7A1393.JPG" alt="" loading="lazy"></div>
-<div class="block-img"><img src="/images/echo-chamber-realms/H1839168741719773134568548096071_7J7A1392.JPG" alt="" loading="lazy"></div>
-<div class="block-caption">The two Laboratory Notebooks contain a fable about a scientist who separates out three parts of his personality that he cannot accept. These become Charlie, Kaka, and Lucy.</div>
+<a class="block-cta" href="https://docs.google.com/document/d/17VY6ae4DerHyeqR5gTrTc6yBCTnjsEpjwa1Ko9Ff69Y/view" target="_blank" rel="noopener">Further reading: Echo Chamber Realms: Relational Dynamics Among Language Model Agents ↗</a>
+<div class="block-caption">An essay by Hu Di on the system design, recurring patterns in the agents’ dialogue, and audience responses.</div>
 <a class="block-cta" href="/works/we-talked-a-door-into-being/">Related work: We Talked a Door into Being (2026) →</a></div>
+      <script>function bindEcho(root, register) {
+  root.querySelector('.block-video button').onclick = e => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Echo Chamber Realms (2024)';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.src = 'https://www.youtube.com/embed/X73Xr98Dnhc?autoplay=1';
+    e.currentTarget.replaceWith(frame);
+    frame.focus();
+  };
+  const plan = root.querySelector('.plan-zoom');
+  root.querySelector('.route-views .route-plan').onclick = () => plan.showModal();
+  plan.onclick = () => plan.close();
+  const viewer = root.querySelector('.observations dialog');
+  const full = viewer.querySelector('img');
+  viewer.onclick = e => e.target === full ? full.classList.toggle('actual') : viewer.close();
+  viewer.onclose = () => full.classList.remove('actual');
+  for (const img of root.parentElement.querySelectorAll('img')) {
+    if (img.closest('dialog,.block-video,.route-plan')) continue;
+    const button = img.closest('button');
+    if (register && !img.closest('.dialogue-logs')) {
+      register(img, img.src);
+      if (button) button.onclick = e => { if (e.target !== img) img.click(); };
+    } else {
+      (button || img).onclick = () => {
+        full.src = img.src;
+        full.alt = img.alt;
+        viewer.showModal();
+        viewer.scrollTo(0,0);
+      };
+    }
+  }
+}
+bindEcho(document.getElementById('echo-detail'));</script>
     </div>
   </div>
 </div>
