@@ -57,6 +57,12 @@ function renderSpatialDesign(body) {
     figure.append(img, label)
     part.append(figure)
   }
+  for (const text of copy.spatialParagraphs) {
+    const paragraph = document.createElement('p')
+    paragraph.className = 'text-para'
+    paragraph.textContent = text
+    part.append(paragraph)
+  }
   body.append(part)
 }
 
