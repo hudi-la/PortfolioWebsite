@@ -250,6 +250,8 @@
 .research-index > * {flex-shrink:0}
 .research-index .research-meta {
   display:grid;
+  padding-inline-start:1.15rem;
+  white-space:pre-line;
   grid-template-rows:0fr;
   opacity:0;
   font-size:.76rem;
