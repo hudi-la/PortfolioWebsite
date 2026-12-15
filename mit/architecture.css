@@ -142,62 +142,10 @@
   #mit-portfolio .dialogue-review td {white-space:nowrap}
 }
 
-#mit-portfolio .agent-flow {margin:2.5rem 0 0; container-type:inline-size}
+#mit-portfolio .agent-flow {margin:2.5rem auto 0; max-width:620px}
 #mit-portfolio .agent-flow > button {display:block; width:100%; background:white; border:0; cursor:zoom-in}
-#mit-portfolio .agent-flow dialog {margin:auto; border:0; padding:3rem 1rem 2rem; width:min(96vw,1340px); max-height:92dvh}
+#mit-portfolio .agent-flow dialog {margin:auto; border:0; padding:3rem 1rem 2rem; width:min(96vw,1100px); max-height:92dvh}
 #mit-portfolio .agent-flow dialog::backdrop {background:#000b}
 #mit-portfolio .agent-flow dialog button {position:absolute; top:0; right:0; width:44px; height:44px; background:white; color:#222; border:none; font-size:26px; cursor:pointer}
-#mit-portfolio .flow-map {
-  --gap:2.5em; --rail:2em; --ink:#24312d;
-  display:grid; grid-template-columns:1fr 1.27fr 1fr; gap:var(--gap) 1em;
-  padding:0 calc(var(--rail) + 3px); font:400 clamp(14px,1.62cqw,18px)/1.45 Arial,sans-serif;
-  color:var(--ink); text-align:center;
-}
-#mit-portfolio dialog .flow-map {min-width:760px; font-size:clamp(16px,1.45vw,21px)}
-#mit-portfolio .flow-map strong {display:block; font-size:1.12em; line-height:1.25; margin-bottom:.45em; color:var(--tone,inherit)}
-#mit-portfolio .flow-map > span {
-  position:relative; display:flex; flex-direction:column; justify-content:center;
-  padding:1.15em .85em; background:var(--tint,#f3f4f2);
-}
-#mit-portfolio .flow-public {--tone:#14684f; --tint:#e4f2eb; grid-column:1}
-#mit-portfolio .flow-private {--tone:#764922; --tint:#f9ede0; grid-column:3}
-#mit-portfolio .flow-beliefs {border-top:1px solid #c8ccc9; padding-top:.45em; margin-top:.5em}
-#mit-portfolio .flow-map .flow-agent {grid-column:1/-1; background:var(--ink); color:white; padding:1.3em 6%}
-#mit-portfolio .flow-output {grid-row:3; width:145%}
-#mit-portfolio .flow-output.flow-private {justify-self:end}
-#mit-portfolio .flow-map :is(.flow-input,.flow-output)::after {
-  content:""; position:absolute; left:50%; transform:translateX(-50%); width:12px; height:var(--gap);
-  background:var(--tone,var(--ink)); clip-path:polygon(44% 0,56% 0,56% 75%,95% 75%,50% 100%,5% 75%,44% 75%);
-}
-#mit-portfolio .flow-input::after {top:100%}
-#mit-portfolio .flow-output::after {bottom:100%}
-/* Return each output to its own input, even when the text wraps. */
-#mit-portfolio .flow-map :is(.flow-public,.flow-private)::before {
-  content:""; position:absolute; right:100%; top:50%; width:var(--rail);
-  height:calc(50% + var(--gap) + 1px); box-sizing:border-box;
-  border:solid var(--tone); border-width:1.5px 0 0 1.5px; border-radius:.55em 0 0;
-}
-#mit-portfolio .flow-map .flow-private::before {right:auto; left:100%; transform:scaleX(-1)}
-#mit-portfolio .flow-map .flow-output::before {top:auto; bottom:50%; border-width:0 0 1.5px 1.5px; border-radius:0 0 0 .55em}
-#mit-portfolio .flow-agent::before,#mit-portfolio .flow-agent::after {
-  content:""; position:absolute; top:0; bottom:0; left:calc(-1 * var(--rail)); border-left:1.5px solid #14684f;
-}
-#mit-portfolio .flow-agent::after {left:auto; right:calc(-1 * var(--rail)); border-color:#764922}
-#mit-portfolio .flow-input i {position:absolute; right:100%; top:calc(50% - 5px); border:6px solid transparent; border-left:9px solid var(--tone); border-right:0}
-#mit-portfolio .flow-private i {right:auto; left:100%; transform:rotate(180deg)}
-@container (max-width:700px) {
-  #mit-portfolio button > .flow-map {grid-template-columns:1fr 1fr; --rail:1em; --gap:1.9em; column-gap:1.1em; font-size:13px}
-  #mit-portfolio button > .flow-map .flow-system {grid-area:1/1/2/3}
-  #mit-portfolio button > .flow-map .flow-system::after {
-    display:none;
-  }
-  #mit-portfolio button > .flow-map::before {
-    content:""; grid-area:2/1/3/3; justify-self:center; width:10px;
-    margin-block:calc(-1 * var(--gap)); background:var(--ink);
-    clip-path:polygon(43% 0,57% 0,57% calc(100% - 9px),100% calc(100% - 9px),50% 100%,0 calc(100% - 9px),43% calc(100% - 9px));
-  }
-  #mit-portfolio button > .flow-map .flow-input:not(.flow-system) {grid-row:2}
-  #mit-portfolio button > .flow-map .flow-private {grid-column:2}
-  #mit-portfolio button > .flow-map .flow-output {grid-row:4; width:auto}
-  #mit-portfolio button > .flow-map > span {padding:1em .45em}
-}
+#mit-portfolio .agent-flow img {display:block; width:100%; height:auto}
+#mit-portfolio .agent-flow dialog img {min-width:520px; cursor:zoom-out}

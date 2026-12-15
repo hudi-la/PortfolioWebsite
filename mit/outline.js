@@ -4,21 +4,27 @@ import { agentFlow } from './agent-flow.js'
 
 function renderDoor(body, blocks) {
   // Calling renderBlocks again would clear the preceding work's lightbox entries.
-  const hero = blocks.find(block => block.type === 'image')
-  body.innerHTML = `
-    <div class="block-img credited-image">
-      <img loading="lazy">
-      <div class="photo-credit"></div>
-    </div>`
-  const img = body.querySelector('img')
-  img.src = hero.url
-  img.alt = hero.name
-  body.querySelector('.photo-credit').textContent = hero.credit
-  window.registerLb(img, hero.url)
-
+  appendDoorImage(body, blocks.find(block => block.type === 'image'))
   appendTextBlock(body, { paragraphs: copy.doorParagraphs })
+  appendDoorImage(body, {
+    url: '/images/we-talked-a-door-into-being/visitors-in-conversation.jpg',
+    name: 'Two visitors facing the puppets inside the tent, beside the lamp and screen.',
+    credit: 'Photo: Siqi Fan.',
+  })
   appendTextBlock(body, copy.doorExperience)
   body.append(agentFlow())
+}
+
+function appendDoorImage(body, { url, name, credit }) {
+  const photo = document.createElement('div')
+  photo.className = 'block-img credited-image'
+  photo.innerHTML = '<img loading="lazy" width="2600" height="1733"><div class="photo-credit"></div>'
+  const img = photo.querySelector('img')
+  img.src = url
+  img.alt = name
+  photo.querySelector('.photo-credit').textContent = credit
+  window.registerLb(img, url)
+  body.append(photo)
 }
 
 function appendTextBlock(body, { title, paragraphs }) {

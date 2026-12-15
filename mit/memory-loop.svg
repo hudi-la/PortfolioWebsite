@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="500" viewBox="0 0 620 500" role="img" aria-labelledby="title desc">
+  <title id="title">How experience shapes a character</title>
+  <desc id="desc">Early memory shapes belief. Belief shapes strategy. Strategy informs both public utterances and private thoughts. Both become new memory, which in turn shapes belief.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 1 11 6 0 11Z" fill="#45544d"/>
+    </marker>
+    <marker id="return" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 1 13 7 0 13Z" fill="#11744d"/>
+    </marker>
+  </defs>
+  <rect width="620" height="500" fill="white"/>
+  <g stroke="#45544d" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M278 62V99"/>
+    <path d="M278 158V195"/>
+    <path d="M278 254V270Q278 278 270 278H154Q142 278 142 290V304"/>
+    <path d="M278 254V270Q278 278 286 278H402Q414 278 414 290V304"/>
+    <path d="M142 364V382Q142 394 154 394H270Q278 394 278 402V422"/>
+    <path d="M414 364V382Q414 394 402 394H286Q278 394 278 402V422"/>
+  </g>
+  <path d="M395 454H563Q593 454 593 424V160Q593 130 563 130H397" fill="none" stroke="#11744d" stroke-width="2.6" marker-end="url(#return)"/>
+  <g fill="#e3f3eb" stroke="#87bda5">
+    <rect x="161" y="6" width="234" height="56" rx="28"/>
+    <rect x="161" y="426" width="234" height="56" rx="28"/>
+  </g>
+  <g fill="#263a32">
+    <rect x="161" y="102" width="234" height="56" rx="5"/>
+    <rect x="161" y="198" width="234" height="56" rx="5"/>
+  </g>
+  <g fill="#f5f6f5" stroke="#bdc7c1">
+    <rect x="19" y="308" width="246" height="56" rx="5"/>
+    <rect x="291" y="308" width="246" height="56" rx="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="23" text-anchor="middle" fill="#1a3329">
+    <text x="278" y="42">Early memory</text>
+    <text x="278" y="138" fill="white">Belief</text>
+    <text x="278" y="234" fill="white">Strategy</text>
+    <text x="142" y="344">Public utterance</text>
+    <text x="414" y="344">Private thought</text>
+    <text x="278" y="462">New memory</text>
+  </g>
+</svg>
