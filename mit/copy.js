@@ -1,4 +1,60 @@
 export default {
+  "otherWorks": [
+    {
+      "purl": "peace-talk",
+      "title": "Peace Talk",
+      "year": "2025",
+      "paragraphs": [
+        "Peace Talk occupies a gallery that looks nearly empty from the floor. Cooing draws the eye toward small white pigeons perched on the sprinkler pipes. The sound is made from a U.S. presidential debate. The voices lose their words, while interruptions, timing, and the effort to hold the floor remain audible.",
+        "The work leaves the gallery floor clear. Looking up to find who is making the sound becomes part of listening. The pipes carry a scene of public speech above the people gathered below. What remains of debate, as a form of democratic procedure, when we hear the struggle to speak and the words themselves have disappeared?"
+      ]
+    },
+    {
+      "purl": "on-the-back-of-silver-dragon",
+      "title": "On the Back of Silver Dragon",
+      "year": "2024",
+      "paragraphs": [
+        "On the Back of Silver Dragon is a kinetic mixed-media installation combining AI-generated imagery, recycled materials, and miniature urban landscapes to explore class structure, instrumentalized vision, and vulnerability in contemporary life.",
+        "The centerpiece of the work is a wind-driven sculpture resembling a silver dragon. Under the force of an electric fan, a sheet of plastic film flutters up and down, tossing the small figurines on it back and forth in chaotic motion. In contrast, larger figurines are positioned steadily on the dragon’s head, posed with deliberate gendered body language—offering an implicit critique of gender roles, class divisions, and systems of power.",
+        "Behind the dragon, three video screens display AI-generated transitions between idyllic farmland and alienated urban environments. Upon closer inspection, the farm animals dissolve into formless color smears—resembling alien creatures. These images challenge the authenticity of digital utopias and expose the distortions embedded within machine-generated visions.",
+        "Scattered throughout the space is a miniature city made from wood and a lone toy fire truck extends its ladder toward the flying dragon—an image of aspiration tinged with absurdity and futility.",
+        "Improvised in response to the exhibition site, the work uses wind, light, and motion to generate a tactile sense of instability, questioning the reality we build on the backs of spectacle, labor, and illusion."
+      ]
+    },
+    {
+      "purl": "make-a-friend-and-have-hotpot",
+      "title": "Make a Friend and Have Hot Pot Together",
+      "year": "2025",
+      "paragraphs": [
+        "Make a Friend and Have Hotpot is a floor-based interactive installation in which audience members are invited to physically assemble disjointed, fragmented human bodies using modular cardboard blocks.",
+        "The work explores how social proximity is constructed through fragmented recognition and embodied projection—inviting participants into a playful yet psychologically charged interaction. This process extends into larger questions of how bodies are culturally coded, socially accepted, or politically misrecognized.",
+        "Each modular piece is constructed from repurposed cardboard boxes sourced from WEEEE, an online Asian grocery platform. The surfaces are covered with collaged imagery using textures derived from 3D scans of the artist’s own body—distorted, disjointed, and often unrecognizable. These bodily collages are layered with visual elements such as hotpot, lion dances, astronauts, and cats—blending symbols of intimacy, fantasy, and everyday cultural affection.",
+        "The installation begins with loosely assembled human figures encircling a hotpot. Viewers are invited to disrupt this formation and rearrange the pieces—moving, rotating, and “making a friend” in both literal and symbolic ways.",
+        "Using a soft, almost toy-like visual language, the work examines how we perceive bodies, imagine others, and perform rituals of social closeness. It operates as a psychological experiment in recognition and reconstruction—offering a quiet critique of how digital-era intimacy and bodily identity are both consumed and constructed."
+      ]
+    },
+    {
+      "purl": "find-hu-di",
+      "title": "Find Hudi",
+      "year": "2024",
+      "paragraphs": [
+        "For one hundred days, I made my location visible on a public map. Flyers and online posts invited people to open the map through a QR code. To make myself recognizable in person, I wore a blue dot matching the marker that moved across their screens.",
+        "The marker moved through my ordinary day. There was no scheduled performance for someone to attend. A viewer could check the map and close it, keep watching, or decide to go looking. Each action meant something different, and most were invisible to me.",
+        "I began the project at a point when I had lost the desire to perform for others. Making my whereabouts public let me ask what someone would do with that invitation. The work took shape in the gap between a location anyone could look up and a person someone might choose to find."
+      ]
+    },
+    {
+      "purl": "the-wheels-never-go-backward",
+      "title": "The Wheels Never Go Backwards",
+      "year": "2024",
+      "paragraphs": [
+        "The Wheels Never Go Backward is a kinetic installation that creates a surreal, microcosmic cityscape in perpetual motion. Built entirely from recycled materials, found objects, and toy components, the piece uses absurd scale shifts, ritualistic arrangements, and projected shadows to explore the socio-political tensions embedded in everyday systems.",
+        "The sculpture contains a toy train that loops continuously through an assemblage of miniature city elements: frying pans, screws, hand tools, and makeshift architecture. The figures vary wildly in size—larger figures are poured into the city from a pan overhead, while smaller figures in the city have already entered into unconscious collective behavior. Gloved fingers from discarded rubber gloves become monuments to worship or submission. Cow models, disproportionately large, are pushed by the train’s cow-catcher as though the animals were debris in a mechanized system.",
+        "As the train moves, attached lights project complex shadow play onto the walls, extending the narrative into the room and enveloping the viewer in an immersive allegory. The glowing movement echoes both industrial rhythm and dreamlike drift.",
+        "The work critiques social stratification, labor alienation, and the illusion of progress, dramatized by the toy train’s endless circuit. The title references the false promise of historical advancement, suggesting that the systems we inhabit often go in circles—even as we pretend they move us forward."
+      ]
+    }
+  ],
   "doorParagraphs": [
     "In 2026, Echo Chamber Realms evolved into its sequel, We Talked a Door Into Being, presented at CultureHub in Los Angeles. The installation brings the characters into a more intimate setting. Frequent moves led me to make smaller puppets that were easier to store and transport. This practical change opened up a new spatial possibility: a coffee table, a sofa, and a blanket-fort-like enclosure where visitors could spend time close to the characters, noticing small gestures and meeting their moving eyes.",
     "More noticeably, equipped with a layered prompt architecture and a long-term memory system, the three characters began to develop an interest in the world beyond their immediate surroundings.",

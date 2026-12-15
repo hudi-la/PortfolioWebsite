@@ -246,3 +246,8 @@
   scroll-margin-top:calc(var(--topbar-h) + 1.4rem + env(safe-area-inset-top));
 }
 #mit-portfolio .other-work-title:focus {color:var(--g)}
+#mit-portfolio .other-work + .other-work {margin-top:clamp(4rem,8vw,7rem)}
+#mit-portfolio .other-work figure {margin:0}
+#mit-portfolio .other-work .outside-controls {gap:1rem; align-items:baseline}
+#mit-portfolio .other-work [aria-live] {white-space:nowrap}
+#mit-portfolio .other-work .outside-thumbs {grid-template-rows:repeat(var(--slide-count),minmax(40px,1fr))}

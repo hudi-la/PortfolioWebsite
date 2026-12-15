@@ -1,4 +1,4 @@
-import copy from './copy.js?v=ongoing-research'
+import copy from './copy.js?v=selected-galleries'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=doc-works">
+    <link rel="stylesheet" href="/mit/architecture.css?v=selected-galleries">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -572,23 +572,33 @@ export function mount(host, pageMap, closeMobileNav) {
   const links = []
   works.forEach(({title}, i) => addLink(index, title, sections[i], sections[i].querySelector('h1')))
 
-  const otherWorks = [
-    'Peace Talk',
-    'On the Back of Silver Dragon',
-    'Make a Friend and Have Hot Pot Together',
-    'Find Hudi',
-    'The Wheels Never Go Backwards',
-  ]
   const subnav = document.createElement('ul')
   subnav.className = 'research-subnav'
   index.append(subnav)
   const selected = main.querySelector('#mit-selected').closest('section').querySelector('.proj-body')
-  for (const title of otherWorks) {
+  for (const { purl, title, year, paragraphs } of copy.otherWorks) {
+    const article = document.createElement('article')
+    article.className = 'other-work'
     const heading = document.createElement('h2')
     heading.className = 'other-work-title'
     heading.tabIndex = -1
-    heading.textContent = title
-    selected.append(heading)
+    heading.textContent = title + ' (' + year + ')'
+    article.append(heading)
+    appendTextBlock(article, { paragraphs })
+
+    const { blocks } = pageMap[purl]
+    const slides = []
+    for (const [i, block] of blocks.entries()) {
+      if (block.type !== 'image') continue
+      const caption = blocks[i + 1]?.type === 'caption' ? blocks[i + 1] : null
+      slides.push([{
+        url: block.url,
+        name: block.name || title + ', photograph ' + (slides.length + 1),
+        credit: [caption?.content, block.credit || caption?.credit].filter(Boolean).join(' '),
+      }])
+    }
+    if (slides.length) article.append(photoGallery(slides, title))
+    selected.append(article)
     const item = document.createElement('li')
     subnav.append(item)
     addLink(item, title, heading, heading)
