@@ -1,5 +1,5 @@
 #mit-portfolio .architecture {container-type:inline-size}
-#mit-portfolio :is(.architecture,.spatial-design,.observations,.text-block-wrap) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
+#mit-portfolio :is(.architecture,.spatial-design,.observations,.text-block-wrap,.door-gallery) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
 #mit-portfolio .agent-pair {
   display:grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
@@ -149,3 +149,13 @@
 #mit-portfolio .agent-flow dialog button {position:absolute; top:0; right:0; width:44px; height:44px; background:white; color:#222; border:none; font-size:26px; cursor:pointer}
 #mit-portfolio .agent-flow img {display:block; width:100%; height:auto}
 #mit-portfolio .agent-flow dialog img {min-width:520px; cursor:zoom-out}
+
+#mit-portfolio .door-gallery {margin-top:2.4rem}
+#mit-portfolio .door-gallery figure {margin:0}
+#mit-portfolio .door-gallery figcaption {margin:.45rem 0 0}
+#mit-portfolio .door-gallery > .block-img {margin-bottom:2.4rem}
+#mit-portfolio .door-gallery .puppet-portraits {margin-bottom:1.25rem}
+#mit-portfolio .door-gallery .door-details {
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:1.8rem clamp(.5rem,1.2vw,1rem);
+}

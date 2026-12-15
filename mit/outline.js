@@ -12,7 +12,31 @@ function renderDoor(body, blocks) {
     credit: 'Photo: Siqi Fan.',
   })
   appendTextBlock(body, copy.doorExperience)
-  body.append(agentFlow())
+  body.append(agentFlow(), doorGallery(blocks))
+}
+
+function doorPhoto({ url, name, credit }, description = '') {
+  const photo = document.createElement('figure')
+  const img = document.createElement('img')
+  img.loading = 'lazy'
+  img.src = url
+  img.alt = name
+  window.registerLb(img, url)
+  photo.append(img)
+
+  const caption = document.createElement('figcaption')
+  if (description) {
+    caption.className = 'block-caption'
+    caption.textContent = description
+  }
+  if (credit) {
+    const byline = document.createElement('span')
+    byline.className = 'photo-credit'
+    byline.textContent = credit
+    caption.append(description ? ' ' : '', byline)
+  }
+  if (caption.hasChildNodes()) photo.append(caption)
+  return photo
 }
 
 function appendDoorImage(body, { url, name, credit }) {
@@ -25,6 +49,43 @@ function appendDoorImage(body, { url, name, credit }) {
   photo.querySelector('.photo-credit').textContent = credit
   window.registerLb(img, url)
   body.append(photo)
+}
+
+function doorGallery(blocks) {
+  // Use the original captions and bylines, including standalone captions after images.
+  function fromProject(file) {
+    const index = blocks.findIndex(block => block.url?.endsWith('/' + file))
+    if (index < 0) return null
+    const image = blocks[index]
+    const next = blocks[index + 1]
+    const caption = next?.type === 'caption' ? next : null
+    return doorPhoto({ ...image, credit: caption?.credit || image.credit }, caption?.content)
+  }
+
+  const gallery = document.createElement('div')
+  gallery.className = 'door-gallery'
+  gallery.innerHTML = `
+    <h2>Embodiment and Spatial</h2>
+    <div class="block-grid puppet-portraits credited-grid"></div>
+    <p class="block-caption"></p>
+    <div class="block-grid door-details credited-grid"></div>`
+  const portraits = gallery.querySelector('.puppet-portraits')
+  const lead = fromProject('culturehub-249.jpg')
+  if (lead) {
+    lead.className = 'block-img'
+    portraits.before(lead)
+  }
+  const index = blocks.findIndex(block => block.portraits)
+  if (index >= 0) {
+    const group = blocks[index]
+    portraits.style.gridTemplateColumns = group.columns
+    for (const image of group.images) portraits.append(doorPhoto(image, image.name))
+    const note = blocks[index + 1]
+    if (note?.type === 'caption') portraits.nextElementSibling.textContent = note.content
+  }
+  const files = ['live-dialogue.jpg', 'nest-lamp-0129.jpg', 'selected-0137.jpg', 'selected-0070.jpg']
+  gallery.querySelector('.door-details').append(...files.map(fromProject).filter(Boolean))
+  return gallery
 }
 
 function appendTextBlock(body, { title, paragraphs }) {
