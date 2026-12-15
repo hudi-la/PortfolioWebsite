@@ -1,4 +1,4 @@
-import copy from './copy.js'
+import copy from './copy.js?v=private-thoughts'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -125,21 +125,84 @@ function doorGallery(blocks) {
     'detail-0341.jpg': 'White branching forms on a miniature platform.',
     'detail-0342.jpg': 'A strand of leaves pinned to a wooden upright.',
   }
+  const slides = []
   for (const block of blocks.slice(start, end + 1)) {
-    if (block.type === 'image') {
-      const figure = doorPhoto(block)
-      figure.className = 'block-img'
-      gallery.append(figure)
-    } else if (block.type === 'grid') {
-      const grid = document.createElement('div')
-      grid.className = 'block-grid door-details credited-grid'
-      for (const image of block.images) {
-        grid.append(doorPhoto({ ...image, name: image.name || details[image.url.split('/').pop()] }))
+    if (block.type === 'image') slides.push([block])
+    if (block.type === 'grid') {
+      for (let i = 0; i < block.images.length; i += 2) {
+        slides.push(block.images.slice(i, i + 2).map(image => ({
+          ...image, name: image.name || details[image.url.split('/').pop()],
+        })))
       }
-      gallery.append(grid)
     }
   }
+  gallery.append(outsideGallery(slides))
   return gallery
+}
+
+function outsideGallery(slides) {
+  const view = document.createElement('div')
+  view.className = 'outside-gallery'
+  view.setAttribute('role', 'region')
+  view.setAttribute('aria-label', 'Outside the tent')
+  view.setAttribute('aria-roledescription', 'carousel')
+  view.innerHTML = `
+    <div class="outside-track" tabindex="0" aria-label="Gallery photographs"></div>
+    <div class="outside-controls">
+      <span class="photo-credit"></span>
+      <button type="button" aria-label="Previous slide">←</button>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="Next slide">→</button>
+    </div>`
+  const track = view.firstElementChild
+  const [prev, next] = view.querySelectorAll('button')
+  const count = view.querySelector('[aria-live]')
+  const credit = view.querySelector('.photo-credit')
+  for (const photos of slides) {
+    const slide = document.createElement('div')
+    slide.className = 'outside-slide'
+    for (const { url, name } of photos) {
+      const figure = doorPhoto({ url, name })
+      const img = figure.firstElementChild
+      img.setAttribute('role', 'button')
+      img.tabIndex = 0
+      img.onkeydown = event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          img.click()
+        }
+      }
+      slide.append(figure)
+    }
+    track.append(slide)
+  }
+  let current = -1
+  function update() {
+    const index = Math.round(track.scrollLeft / track.getBoundingClientRect().width) || 0
+    if (index === current || !slides[index]) return
+    current = index
+    count.textContent = (index + 1) + ' / ' + slides.length
+    credit.textContent = [...new Set(slides[index].map(photo => photo.credit))].join(' ')
+  }
+  function move(step) {
+    const index = (current + step + slides.length) % slides.length
+    track.scrollTo({
+      left: index * track.getBoundingClientRect().width,
+      behavior: Math.abs(index - current) > 1 ? 'instant' : 'auto',
+    })
+  }
+  track.addEventListener('scroll', update, { passive: true })
+  prev.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  view.onkeydown = event => {
+    if (document.querySelector('#lightbox.open')) return
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault()
+      move(event.key === 'ArrowRight' ? 1 : -1)
+    }
+  }
+  update()
+  return view
 }
 
 function appendTextBlock(body, { title, paragraphs }) {
@@ -333,7 +396,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css">
+    <link rel="stylesheet" href="/mit/architecture.css?v=tent-gallery">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">

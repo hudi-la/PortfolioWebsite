@@ -161,3 +161,33 @@
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   gap:1.8rem clamp(.5rem,1.2vw,1rem);
 }
+
+#mit-portfolio .outside-track {
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+#mit-portfolio .outside-track::-webkit-scrollbar {display:none}
+#mit-portfolio .outside-slide {
+  flex:0 0 100%;
+  min-width:0;
+  aspect-ratio:3/2;
+  display:flex;
+  justify-content:center;
+  gap:1%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+#mit-portfolio .outside-slide figure {height:100%; min-width:0; width:44.44%}
+#mit-portfolio .outside-slide figure:only-child {width:100%}
+#mit-portfolio .outside-slide img {display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in}
+#mit-portfolio .outside-slide img:focus-visible {outline-offset:-3px}
+#mit-portfolio .outside-controls {display:flex; align-items:center; font-size:.83rem; font-variant-numeric:tabular-nums}
+#mit-portfolio .outside-controls .photo-credit {margin:0 auto 0 0}
+#mit-portfolio .outside-controls button {background:none; border:0; width:44px; height:44px; font-size:1.35rem; cursor:pointer; color:#333}
+#mit-portfolio .outside-controls button:hover {color:var(--g)}
+@media (prefers-reduced-motion:no-preference) {
+  #mit-portfolio .outside-track {scroll-behavior:smooth}
+}
