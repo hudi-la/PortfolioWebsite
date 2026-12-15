@@ -65,9 +65,9 @@ function projectImage(blocks, file, alt) {
   return null
 }
 
-function projectPhoto(blocks, file) {
+function projectPhoto(blocks, file, caption) {
   const image = projectImage(blocks, file, visitorDescriptions[file])
-  return image && doorPhoto(image, image.description)
+  return image && doorPhoto(image, caption ?? image.description)
 }
 
 const visitorDescriptions = {
@@ -98,7 +98,7 @@ function doorScreens(blocks) {
   screens.className = 'door-screens'
   const photos = [
     projectPhoto(blocks, 'live-dialogue.jpg'),
-    projectPhoto(blocks, 'visitors-592.jpg'),
+    projectPhoto(blocks, 'visitors-592.jpg', 'Screens inside and outside the tent show the same real-time visualization of the characters’ spoken dialogue and private thoughts.'),
   ]
   for (const figure of photos.filter(Boolean)) {
     figure.className = 'block-img'
