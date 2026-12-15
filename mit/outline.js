@@ -1,4 +1,4 @@
-import copy from './copy.js?v=wheels-2023'
+import copy from './copy.js?v=work-tracking'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=selected-galleries">
+    <link rel="stylesheet" href="/mit/architecture.css?v=work-tracking">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -515,22 +515,31 @@ export function mount(host, pageMap, closeMobileNav) {
   const main = host.querySelector('.proj-main')
   main.querySelector('.text-para').textContent = copy.intro
   const template = document.querySelector('#proj-view .proj-header')
-  const sections = works.map(({ purl, title, blocks }) => {
-    const section = document.createElement('section')
+  function appendHeader(container, { purl, title, blocks }) {
     const header = template.cloneNode(true)
-    const heading = header.querySelector('.proj-title')
+    const heading = document.createElement(container.matches('article') ? 'h2' : 'h1')
+    heading.className = 'proj-title'
+    header.querySelector('.proj-title').replaceWith(heading)
     heading.id = 'mit-' + purl
     heading.tabIndex = -1
     heading.textContent = title
-    section.setAttribute('aria-labelledby', heading.id)
+    container.setAttribute('aria-labelledby', heading.id)
     const info = header.querySelector('.proj-info')
     info.removeAttribute('id')
     info.textContent = blocks.find(block => block.type === 'info')?.content || ''
+    container.append(header)
+    return heading
+  }
+
+  const sections = works.map(work => {
+    const { purl, blocks } = work
+    const section = document.createElement('section')
+    appendHeader(section, work)
     const body = document.createElement('div')
     body.className = 'proj-body'
     if (purl === 'echo-chamber-realms') renderEcho(body)
     if (purl === 'we-talked-a-door-into-being') renderDoor(body, blocks)
-    section.append(header, body)
+    section.append(body)
     main.append(section)
     return section
   })
@@ -540,17 +549,32 @@ export function mount(host, pageMap, closeMobileNav) {
   const mobile = matchMedia('(max-width: 900px)')
 
   function placeIndex() {
-    index.className = mobile.matches ? 'nav-top' : 'work-index'
+    index.className = mobile.matches ? 'nav-top research-index' : 'work-index research-index'
     if (mobile.matches) document.getElementById('m-nav').append(index)
     else layout.prepend(index)
   }
 
+  let active = -1
+  function revealActive() {
+    const link = links[active]
+    if (!link) return
+    const pane = mobile.matches ? index.parentElement : index
+    const bounds = pane.getBoundingClientRect()
+    const top = link.getBoundingClientRect().top
+    const bottom = (link.nextElementSibling?.matches('.research-meta') ? link.nextElementSibling : link).getBoundingClientRect().bottom
+    if (top < bounds.top) pane.scrollTop += top - bounds.top
+    else if (bottom > bounds.bottom) pane.scrollTop += bottom - bounds.bottom
+  }
+
   function select(i) {
+    if (i === active) return
+    active = i
     links.forEach((link, j) => {
       link.classList.toggle('active', i === j)
       if (i === j) link.setAttribute('aria-current', 'location')
       else link.removeAttribute('aria-current')
     })
+    revealActive()
   }
 
   function addLink(parent, title, target, heading) {
@@ -566,9 +590,21 @@ export function mount(host, pageMap, closeMobileNav) {
       heading.focus({preventScroll:true})
     })
     parent.append(link)
+    const info = heading.parentElement.querySelector('.proj-info').textContent
+    if (info) {
+      const meta = document.createElement('div')
+      meta.className = 'research-meta'
+      meta.setAttribute('aria-hidden', 'true')
+      const text = document.createElement('span')
+      text.textContent = info
+      meta.append(text)
+      parent.append(meta)
+    }
     links.push(link)
+    targets.push(target)
   }
 
+  const targets = []
   const links = []
   works.forEach(({title}, i) => addLink(index, title, sections[i], sections[i].querySelector('h1')))
 
@@ -576,17 +612,13 @@ export function mount(host, pageMap, closeMobileNav) {
   subnav.className = 'research-subnav'
   index.append(subnav)
   const selected = main.querySelector('#mit-selected').closest('section').querySelector('.proj-body')
-  for (const { purl, title, year, paragraphs } of copy.otherWorks) {
+  for (const { purl, title, paragraphs } of copy.otherWorks) {
     const article = document.createElement('article')
     article.className = 'other-work'
-    const heading = document.createElement('h2')
-    heading.className = 'other-work-title'
-    heading.tabIndex = -1
-    heading.textContent = title + ' (' + year + ')'
-    article.append(heading)
+    const { blocks } = pageMap[purl]
+    const heading = appendHeader(article, { purl, title, blocks })
     appendTextBlock(article, { paragraphs })
 
-    const { blocks } = pageMap[purl]
     const slides = []
     for (const [i, block] of blocks.entries()) {
       if (block.type !== 'image') continue
@@ -601,13 +633,33 @@ export function mount(host, pageMap, closeMobileNav) {
     selected.append(article)
     const item = document.createElement('li')
     subnav.append(item)
-    addLink(item, title, heading, heading)
+    addLink(item, title, article, heading)
   }
 
-  select(0)
+  // Follow the last heading to reach the reading area below the fixed header.
+  function syncIndex() {
+    if (document.body.classList.contains('nav-open')) return
+    const line = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + Math.min(64, innerHeight * .1)
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+    const i = atEnd ? targets.length - 1 : targets.findLastIndex(target => target.getBoundingClientRect().top <= line)
+    select(Math.max(0, i))
+  }
+
   placeIndex()
+  syncIndex()
+  window.addEventListener('scroll', syncIndex, { passive: true })
+  window.addEventListener('resize', syncIndex)
+  const observer = new ResizeObserver(syncIndex)
+  observer.observe(main)
+  const navObserver = new ResizeObserver(revealActive)
+  navObserver.observe(index)
+  index.querySelectorAll('.research-meta').forEach(meta => navObserver.observe(meta))
   mobile.addEventListener('change', placeIndex)
   return () => {
+    navObserver.disconnect()
+    observer.disconnect()
+    window.removeEventListener('scroll', syncIndex)
+    window.removeEventListener('resize', syncIndex)
     mobile.removeEventListener('change', placeIndex)
     index.remove()
   }

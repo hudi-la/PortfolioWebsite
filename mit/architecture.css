@@ -241,13 +241,28 @@
 .research-subnav {list-style:none; margin:0; padding:0 0 0 1.15rem}
 .research-subnav a {display:block; text-wrap:pretty}
 #m-nav .research-subnav a {font-size:.96rem; line-height:1.45; padding:.65rem 0; font-weight:400}
-#mit-portfolio .other-work-title {
-  font-size:1rem; font-weight:600; margin-bottom:1.35rem;
-  scroll-margin-top:calc(var(--topbar-h) + 1.4rem + env(safe-area-inset-top));
-}
-#mit-portfolio .other-work-title:focus {color:var(--g)}
 #mit-portfolio .other-work + .other-work {margin-top:clamp(4rem,8vw,7rem)}
 #mit-portfolio .other-work figure {margin:0}
 #mit-portfolio .other-work .outside-controls {gap:1rem; align-items:baseline}
 #mit-portfolio .other-work [aria-live] {white-space:nowrap}
 #mit-portfolio .other-work .outside-thumbs {grid-template-rows:repeat(var(--slide-count),minmax(40px,1fr))}
+
+.research-index > * {flex-shrink:0}
+.research-index .research-meta {
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  font-size:.76rem;
+  font-weight:400;
+  line-height:1.5;
+  color:rgba(0,0,0,.51);
+}
+.research-meta > span {min-height:0; overflow:hidden}
+.research-meta > span::after {content:''; display:block; height:.65rem}
+.research-index a.active + .research-meta {grid-template-rows:1fr; opacity:1}
+#m-nav .research-index a {display:block; white-space:normal; line-height:1.4; padding:.6rem 0; color:#777}
+#m-nav .research-index a.active {color:var(--g); font-weight:700; text-decoration:none}
+#m-nav .research-index .research-meta {font-size:.84rem}
+@media (prefers-reduced-motion:no-preference) {
+  .research-index .research-meta {transition:grid-template-rows .28s ease, opacity .2s ease}
+}

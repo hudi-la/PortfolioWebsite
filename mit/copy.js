@@ -3,7 +3,6 @@ export default {
     {
       "purl": "peace-talk",
       "title": "Peace Talk",
-      "year": "2025",
       "paragraphs": [
         "Peace Talk occupies a gallery that looks nearly empty from the floor. Cooing draws the eye toward small white pigeons perched on the sprinkler pipes. The sound is made from a U.S. presidential debate. The voices lose their words, while interruptions, timing, and the effort to hold the floor remain audible.",
         "The work leaves the gallery floor clear. Looking up to find who is making the sound becomes part of listening. The pipes carry a scene of public speech above the people gathered below. What remains of debate, as a form of democratic procedure, when we hear the struggle to speak and the words themselves have disappeared?"
@@ -12,7 +11,6 @@ export default {
     {
       "purl": "on-the-back-of-silver-dragon",
       "title": "On the Back of Silver Dragon",
-      "year": "2024",
       "paragraphs": [
         "On the Back of Silver Dragon is a kinetic mixed-media installation combining AI-generated imagery, recycled materials, and miniature urban landscapes to explore class structure, instrumentalized vision, and vulnerability in contemporary life.",
         "The centerpiece of the work is a wind-driven sculpture resembling a silver dragon. Under the force of an electric fan, a sheet of plastic film flutters up and down, tossing the small figurines on it back and forth in chaotic motion. In contrast, larger figurines are positioned steadily on the dragon’s head, posed with deliberate gendered body language—offering an implicit critique of gender roles, class divisions, and systems of power.",
@@ -24,7 +22,6 @@ export default {
     {
       "purl": "make-a-friend-and-have-hotpot",
       "title": "Make a Friend and Have Hot Pot Together",
-      "year": "2025",
       "paragraphs": [
         "Make a Friend and Have Hotpot is a floor-based interactive installation in which audience members are invited to physically assemble disjointed, fragmented human bodies using modular cardboard blocks.",
         "The work explores how social proximity is constructed through fragmented recognition and embodied projection—inviting participants into a playful yet psychologically charged interaction. This process extends into larger questions of how bodies are culturally coded, socially accepted, or politically misrecognized.",
@@ -36,7 +33,6 @@ export default {
     {
       "purl": "find-hu-di",
       "title": "Find Hudi",
-      "year": "2024",
       "paragraphs": [
         "For one hundred days, I made my location visible on a public map. Flyers and online posts invited people to open the map through a QR code. To make myself recognizable in person, I wore a blue dot matching the marker that moved across their screens.",
         "The marker moved through my ordinary day. There was no scheduled performance for someone to attend. A viewer could check the map and close it, keep watching, or decide to go looking. Each action meant something different, and most were invisible to me.",
@@ -46,7 +42,6 @@ export default {
     {
       "purl": "the-wheels-never-go-backward",
       "title": "The Wheels Never Go Backwards",
-      "year": "2023",
       "paragraphs": [
         "The Wheels Never Go Backward is a kinetic installation that creates a surreal, microcosmic cityscape in perpetual motion. Built entirely from recycled materials, found objects, and toy components, the piece uses absurd scale shifts, ritualistic arrangements, and projected shadows to explore the socio-political tensions embedded in everyday systems.",
         "The sculpture contains a toy train that loops continuously through an assemblage of miniature city elements: frying pans, screws, hand tools, and makeshift architecture. The figures vary wildly in size—larger figures are poured into the city from a pan overhead, while smaller figures in the city have already entered into unconscious collective behavior. Gloved fingers from discarded rubber gloves become monuments to worship or submission. Cow models, disproportionately large, are pushed by the train’s cow-catcher as though the animals were debris in a mechanized system.",
