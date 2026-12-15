@@ -3894,7 +3894,7 @@ function route(h) {
     host.id = 'mit-portfolio';
     document.getElementById('main').append(host);
     window.scrollTo(0, 0);
-    import('./mit/outline.js?v=screen-pair').then(({mount}) => {
+    import('./mit/outline.js?v=outside-thumbnails').then(({mount}) => {
       if (host.isConnected) host.unmount = mount(host, pageMap, closeMobileNav);
     }).catch(() => { host.textContent = 'Unable to load the portfolio. Please reload the page.'; });
     return;

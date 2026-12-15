@@ -151,25 +151,44 @@ function outsideGallery(slides) {
   view.setAttribute('aria-label', 'Outside the tent')
   view.setAttribute('aria-roledescription', 'carousel')
   view.innerHTML = `
-    <div class="outside-track" tabindex="0" aria-label="Gallery photographs"></div>
+    <div class="outside-stage">
+      <div class="outside-track" tabindex="0" aria-label="Gallery photographs"></div>
+      <button type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+      </button>
+      <button type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+      </button>
+    </div>
+    <div class="outside-thumbs" role="group" aria-label="Choose a slide"></div>
     <div class="outside-controls">
       <span class="photo-credit"></span>
-      <button type="button" aria-label="Previous slide">←</button>
       <span aria-live="polite" aria-atomic="true"></span>
-      <button type="button" aria-label="Next slide">→</button>
     </div>`
-  const track = view.firstElementChild
-  const [prev, next] = view.querySelectorAll('button')
+  const track = view.querySelector('.outside-track')
+  const thumbs = view.querySelector('.outside-thumbs')
+  thumbs.style.setProperty('--slide-count', slides.length)
+  const [prev, next] = view.querySelectorAll('.outside-stage button')
   const count = view.querySelector('[aria-live]')
   const credit = view.querySelector('.photo-credit')
-  for (const photos of slides) {
+  for (const [index, photos] of slides.entries()) {
+    const thumb = document.createElement('button')
+    thumb.type = 'button'
+    thumb.setAttribute('aria-label', 'Show slide ' + (index + 1) + ' of ' + slides.length + '. ' + photos[0].name)
+    thumb.onclick = () => goTo(index)
+    thumbs.append(thumb)
     const slide = document.createElement('div')
     slide.className = 'outside-slide'
     for (const { url, name } of photos) {
+      const preview = document.createElement('img')
+      preview.alt = ''
+      preview.loading = 'lazy'
+      preview.src = url
+      thumb.append(preview)
       const figure = doorPhoto({ url, name })
       const img = figure.firstElementChild
       img.setAttribute('role', 'button')
-      img.tabIndex = 0
+      img.tabIndex = -1
       img.onkeydown = event => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
@@ -184,16 +203,30 @@ function outsideGallery(slides) {
   function update() {
     const index = Math.round(track.scrollLeft / track.getBoundingClientRect().width) || 0
     if (index === current || !slides[index]) return
+    if (current >= 0) {
+      thumbs.children[current].removeAttribute('aria-current')
+      track.children[current].querySelectorAll('img').forEach(img => img.tabIndex = -1)
+    }
+    track.children[index].querySelectorAll('img').forEach(img => img.tabIndex = 0)
     current = index
+    const active = thumbs.children[index]
+    active.setAttribute('aria-current', 'true')
+    if (active.offsetTop < thumbs.scrollTop || active.offsetTop + active.offsetHeight > thumbs.scrollTop + thumbs.clientHeight) {
+      thumbs.scrollTop = active.offsetTop - (thumbs.clientHeight - active.offsetHeight) / 2
+    }
     count.textContent = (index + 1) + ' / ' + slides.length
     credit.textContent = [...new Set(slides[index].map(photo => photo.credit))].join(' ')
   }
-  function move(step) {
-    const index = (current + step + slides.length) % slides.length
+  function goTo(index) {
     track.scrollTo({
       left: index * track.getBoundingClientRect().width,
       behavior: Math.abs(index - current) > 1 ? 'instant' : 'auto',
     })
+  }
+  function move(step) {
+    const index = (current + step + slides.length) % slides.length
+    goTo(index)
+    if (thumbs.contains(document.activeElement)) thumbs.children[index].focus({ preventScroll: true })
   }
   track.addEventListener('scroll', update, { passive: true })
   prev.onclick = () => move(-1)
@@ -400,7 +433,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=screen-pair">
+    <link rel="stylesheet" href="/mit/architecture.css?v=outside-thumbnails">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
