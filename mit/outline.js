@@ -33,6 +33,41 @@ function renderEcho(body) {
   body.lastElementChild.before(video)
   renderArchitecture(body)
   renderSpatialDesign(body)
+  renderObservations(body)
+}
+
+function renderObservations(body) {
+  const part = document.createElement('div')
+  part.className = 'observations'
+  part.innerHTML = `
+    <h2>Observations and Research Questions.</h2>
+    <p class="text-para"></p>
+    <div class="dialogue-logs">
+      <button type="button" aria-label="Enlarge the first dialogue log">
+        <img loading="lazy" src="/mit/pressure.png" width="1500" height="992" alt="Joint pressure and accommodation in the gallery dialogue">
+      </button>
+      <button type="button" aria-label="Enlarge the second dialogue log">
+        <img loading="lazy" src="/mit/mediation.png" width="1500" height="1190" alt="Rivalry and attempted mediation in two gallery exchanges">
+      </button>
+    </div>
+    <dialog aria-label="Enlarged gallery dialogue"><button type="button" aria-label="Close">×</button><img alt=""></dialog>`
+  part.querySelector('p').textContent = copy.patterns
+  const viewer = part.querySelector('dialog')
+  const full = viewer.querySelector('img')
+  for (const button of part.querySelectorAll('.dialogue-logs button')) {
+    button.onclick = () => {
+      full.src = button.firstElementChild.src
+      full.alt = button.firstElementChild.alt
+      viewer.showModal()
+      viewer.scrollTo(0, 0)
+    }
+  }
+  viewer.onclick = event => {
+    if (event.target === full) full.classList.toggle('actual')
+    else viewer.close()
+  }
+  viewer.onclose = () => full.classList.remove('actual')
+  body.append(part)
 }
 
 function renderSpatialDesign(body) {

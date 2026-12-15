@@ -1,5 +1,5 @@
 #mit-portfolio .architecture {container-type:inline-size}
-#mit-portfolio :is(.architecture,.spatial-design) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
+#mit-portfolio :is(.architecture,.spatial-design,.observations) h2 {font-size:1rem; font-weight:600; margin-bottom:.85em}
 #mit-portfolio .agent-pair {
   display:grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
@@ -105,3 +105,19 @@
   #mit-portfolio .route-views figure button {aspect-ratio:3/2}
 }
 #mit-portfolio .route-layer {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+#mit-portfolio .observations {margin-top:2.4rem}
+#mit-portfolio .dialogue-logs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3%;
+  align-items:start;
+  margin:1.5rem auto 0;
+  max-width:800px;
+}
+#mit-portfolio .dialogue-logs button {border:0; background:white; cursor:zoom-in}
+#mit-portfolio .dialogue-logs img {display:block; width:100%; height:auto}
+#mit-portfolio .observations dialog {margin:auto; border:0; max-width:96vw; max-height:94dvh; overscroll-behavior:contain}
+#mit-portfolio .observations dialog::backdrop {background:#000b}
+#mit-portfolio .observations dialog button {position:fixed; top:3dvh; right:2vw; width:40px; height:40px; background:white; border:0; font-size:26px; cursor:pointer}
+#mit-portfolio .observations dialog img {display:block; max-width:96vw; max-height:94dvh; cursor:zoom-in}
+#mit-portfolio .observations dialog img.actual {max-width:none; max-height:none; cursor:zoom-out}
