@@ -266,3 +266,4 @@
 @media (prefers-reduced-motion:no-preference) {
   .research-index .research-meta {transition:grid-template-rows .28s ease, opacity .2s ease}
 }
+#mit-portfolio .other-work .block-video {margin:2rem 0 0}

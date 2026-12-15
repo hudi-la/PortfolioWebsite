@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=work-tracking">
+    <link rel="stylesheet" href="/mit/architecture.css?v=other-videos">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -630,6 +630,19 @@ export function mount(host, pageMap, closeMobileNav) {
       }])
     }
     if (slides.length) article.append(photoGallery(slides, title))
+    for (const video of blocks.filter(block => block.type === 'video')) {
+      const wrap = document.createElement('div')
+      wrap.className = 'block-video'
+      const player = document.createElement('iframe')
+      player.title = title
+      player.loading = 'lazy'
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      player.allowFullscreen = true
+      player.referrerPolicy = 'strict-origin-when-cross-origin'
+      player.src = video.url
+      wrap.append(player)
+      article.append(wrap)
+    }
     selected.append(article)
     const item = document.createElement('li')
     subnav.append(item)
