@@ -226,9 +226,12 @@ function photoGallery(slides, label) {
     }
     track.append(slide)
   }
+  function slidePitch() {
+    return track.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap)
+  }
   let current = -1
   function update() {
-    const index = Math.round(track.scrollLeft / track.getBoundingClientRect().width) || 0
+    const index = Math.round(track.scrollLeft / slidePitch()) || 0
     if (index === current || !slides[index]) return
     if (current >= 0) {
       thumbs.children[current].removeAttribute('aria-current')
@@ -246,7 +249,7 @@ function photoGallery(slides, label) {
   }
   function goTo(index) {
     track.scrollTo({
-      left: index * track.getBoundingClientRect().width,
+      left: index * slidePitch(),
       behavior: Math.abs(index - current) > 1 ? 'instant' : 'auto',
     })
   }
@@ -460,7 +463,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=audience">
+    <link rel="stylesheet" href="/mit/architecture.css?v=slide-gap">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">

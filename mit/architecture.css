@@ -178,6 +178,8 @@
 #mit-portfolio .outside-stage {position:relative; min-width:0}
 #mit-portfolio .outside-track {
   display:flex;
+  /* Keep adjacent photos outside the viewport after fractional snap rounding. */
+  column-gap:6px;
   aspect-ratio:3/2;
   overflow-x:auto;
   scroll-snap-type:x mandatory;
