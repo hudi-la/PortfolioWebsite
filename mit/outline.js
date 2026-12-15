@@ -347,7 +347,6 @@ function renderObservations(body) {
     </div>
     <div class="dialogue-review">
       <p class="text-para">${copy.review}</p>
-      <p class="text-para">${copy.limits}</p>
       <table aria-label="Interaction patterns in one day of gallery dialogue" aria-describedby="dialogue-note">
         <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
         <tbody>${rows.map(([pattern, ...values]) => `
@@ -357,6 +356,7 @@ function renderObservations(body) {
         </tbody>
       </table>
       <p id="dialogue-note">${copy.note}</p>
+      <p class="text-para">${copy.limits}</p>
       <p class="text-para">${copy.audience}</p>
     </div>
     <dialog aria-label="Enlarged gallery dialogue"><button type="button" aria-label="Close">×</button><img alt=""></dialog>`
