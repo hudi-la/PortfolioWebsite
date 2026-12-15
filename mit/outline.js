@@ -68,6 +68,28 @@ function renderSpatialDesign(body) {
   group.innerHTML = `
     <button type="button" class="route-plan" aria-label="Enlarge floor plan showing the route from the input screen at A to the Laboratory Notebook at B">
       <img src="/mit/plan.png" loading="lazy" alt="Visitor route and sightline from A to B">
+      <svg class="route-layer" viewBox="0 0 534 610" aria-hidden="true">
+        <!-- Continue the printed route from the edge of the central area. -->
+        <path d="M188 213 Q199 200 212 190" fill="none" stroke="white" stroke-width="11"/>
+        <path d="M184 218 C201 197 205 157 236 139" fill="none" stroke="#096d73" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M241 136 L234 145 L229 137 Z" fill="#096d73"/>
+        <g fill="#628369">
+          <rect x="83" y="59" width="8" height="14" rx="1"/>
+          <rect x="101" y="76" width="7" height="11" rx="1"/>
+          <rect x="119" y="43" width="8" height="16" rx="1"/>
+          <rect x="143" y="54" width="7" height="10" rx="1"/>
+          <rect x="164" y="32" width="9" height="14" rx="1"/>
+          <rect x="94" y="117" width="8" height="15" rx="1"/>
+          <rect x="106" y="159" width="7" height="12" rx="1"/>
+          <rect x="307" y="32" width="8" height="14" rx="1"/>
+          <rect x="328" y="44" width="7" height="10" rx="1"/>
+          <rect x="347" y="36" width="8" height="16" rx="1"/>
+          <rect x="377" y="46" width="9" height="12" rx="1"/>
+          <rect x="368" y="100" width="7" height="15" rx="1"/>
+          <rect x="389" y="117" width="8" height="11" rx="1"/>
+          <rect x="376" y="167" width="8" height="15" rx="1"/>
+        </g>
+      </svg>
       <span class="route-marker" aria-hidden="true">A</span>
     </button>
     <figure>
