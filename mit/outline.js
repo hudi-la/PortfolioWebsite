@@ -462,7 +462,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=slide-gap">
+    <link rel="stylesheet" href="/mit/architecture.css?v=doc-works">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -553,7 +553,8 @@ export function mount(host, pageMap, closeMobileNav) {
     })
   }
 
-  const links = works.map(({title}, i) => {
+  function addLink(parent, title, target, heading) {
+    const i = links.length
     const link = document.createElement('a')
     link.href = location.pathname === '/research_portfolio' ? '/research_portfolio' : '/#/research_portfolio'
     link.textContent = title
@@ -561,12 +562,37 @@ export function mount(host, pageMap, closeMobileNav) {
       event.preventDefault()
       closeMobileNav()
       select(i)
-      sections[i].scrollIntoView({block:'start'})
-      sections[i].querySelector('h1').focus({preventScroll:true})
+      target.scrollIntoView({block:'start'})
+      heading.focus({preventScroll:true})
     })
-    index.append(link)
-    return link
-  })
+    parent.append(link)
+    links.push(link)
+  }
+
+  const links = []
+  works.forEach(({title}, i) => addLink(index, title, sections[i], sections[i].querySelector('h1')))
+
+  const otherWorks = [
+    'Peace Talk',
+    'On the Back of Silver Dragon',
+    'Make a Friend and Have Hot Pot Together',
+    'Find Hudi',
+    'The Wheels Never Go Backwards',
+  ]
+  const subnav = document.createElement('ul')
+  subnav.className = 'research-subnav'
+  index.append(subnav)
+  const selected = main.querySelector('#mit-selected').closest('section').querySelector('.proj-body')
+  for (const title of otherWorks) {
+    const heading = document.createElement('h2')
+    heading.className = 'other-work-title'
+    heading.tabIndex = -1
+    heading.textContent = title
+    selected.append(heading)
+    const item = document.createElement('li')
+    subnav.append(item)
+    addLink(item, title, heading, heading)
+  }
 
   select(0)
   placeIndex()
