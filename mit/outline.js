@@ -1,4 +1,4 @@
-import copy from './copy.js?v=private-thoughts'
+import copy from './copy.js?v=ongoing-research'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -82,15 +82,14 @@ const visitorDescriptions = {
 function exhibitionObservations(blocks) {
   const part = document.createElement('div')
   part.className = 'door-gallery exhibition-observations'
-  const title = document.createElement('h2')
-  title.textContent = 'Exhibition observations.'
+  appendTextBlock(part, copy.doorResearch)
   const files = [
     'visitors-159.jpg', 'tent-threshold.jpg', 'culturehub-923.jpg', 'visitors-79.jpg',
     'visitors-592.jpg', 'visitors-1087.jpg', 'visitors-203.jpg', 'visitors-818.jpg',
   ]
   const slides = files.map(file => projectImage(blocks, file, visitorDescriptions[file]))
     .filter(Boolean).map(image => [image])
-  if (slides.length) part.append(title, photoGallery(slides, 'Exhibition observations'))
+  if (slides.length) part.append(photoGallery(slides, copy.doorResearch.title))
   return part
 }
 
