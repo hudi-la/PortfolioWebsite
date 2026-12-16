@@ -62,6 +62,13 @@ export default {
     "paragraphs": [
       "We Talked a Door Into Being was presented at CultureHub LA from November 10 to 21, 2026.",
       "During the exhibition, familiar relational dynamics and patterns from Echo Chamber Realms persisted, while new behaviors also emerged, including the characters' curiosity about the world beyond the installation. Based on the changes to the system's underlying architecture, I have developed several hypotheses about these observations.",
+      {
+        "items": [
+          "The persistence of earlier relational patterns suggests that character dispositions shape relationships across different system architectures.",
+          "Spoken input allows the characters to overhear conversations outside the tent. Richer early memories also give them more to talk about. Meanwhile, visitors increasingly follow the characters’ conversations and share information rather than test their capabilities. These changes may help explain their growing curiosity about the outside world.",
+          "The characters now display different degrees of knowledge. An unfamiliar word, such as “Athens,” can lead to prolonged speculation and mutual correction. This uneven knowledge, which may arise from their different relational strategies, provides conditions for sustained social interaction."
+        ]
+      },
       "Throughout this period, I collected conversation logs and observed how visitors interacted with the characters. These records have yet to be systematically analyzed."
     ]
   },

@@ -1,4 +1,4 @@
-import copy from './copy.js?v=review-order'
+import copy from './copy.js?v=door-hypotheses'
 import photos from './photos.js'
 import { agentFlow } from './agent-flow.js'
 
@@ -280,6 +280,17 @@ function appendTextBlock(body, { title, paragraphs }) {
     text.append(heading)
   }
   for (const paragraph of paragraphs) {
+    if (paragraph.items) {
+      const list = document.createElement('ul')
+      list.className = 'block-list'
+      for (const item of paragraph.items) {
+        const li = document.createElement('li')
+        li.textContent = item
+        list.append(li)
+      }
+      text.append(list)
+      continue
+    }
     const p = document.createElement('p')
     p.className = 'text-para'
     p.textContent = paragraph
