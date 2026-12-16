@@ -259,5 +259,5 @@
   margin-block:1.3em;
 }
 #mit-portfolio .research-hypotheses li {padding-inline-start:.55em}
-#mit-portfolio .research-hypotheses li::marker {color:#555}
+#mit-portfolio .research-hypotheses li::marker {color:var(--g)}
 #mit-portfolio .research-hypotheses li + li {margin-top:.85em}
