@@ -656,7 +656,7 @@ export function mount(host, pageMap, closeMobileNav) {
 
   const note = document.createElement('footer')
   note.className = 'ai-use-note'
-  note.innerHTML = `<strong>Note on AI use:</strong> AI was used to assist with translation and to ensure that the English wording accurately reflects the author's intended meaning.`
+  note.innerHTML = `<strong>Note on AI use:</strong> AI assistance in refining the English wording and checking that it accurately conveys the author's intended meaning.`
   main.append(note)
 
   // Follow the last heading to reach the reading area below the fixed header.
