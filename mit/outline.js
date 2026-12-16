@@ -480,7 +480,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=green-circles">
+    <link rel="stylesheet" href="/mit/architecture.css?v=ai-note">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
@@ -653,6 +653,11 @@ export function mount(host, pageMap, closeMobileNav) {
     subnav.append(item)
     addLink(item, title, article, heading)
   }
+
+  const note = document.createElement('footer')
+  note.className = 'ai-use-note'
+  note.innerHTML = `<strong>Note on AI use:</strong> AI was used to assist with translation and to ensure that the English wording accurately reflects the author's intended meaning.`
+  main.append(note)
 
   // Follow the last heading to reach the reading area below the fixed header.
   function syncIndex() {

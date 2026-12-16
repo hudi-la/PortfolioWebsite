@@ -261,3 +261,10 @@
 #mit-portfolio .research-hypotheses li {padding-inline-start:.55em}
 #mit-portfolio .research-hypotheses li::marker {color:var(--g)}
 #mit-portfolio .research-hypotheses li + li {margin-top:.85em}
+
+#mit-portfolio .ai-use-note {
+  margin-top:3rem;
+  color:#737373;
+  font-size:.8rem;
+  line-height:1.55;
+}
