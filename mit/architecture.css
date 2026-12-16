@@ -252,3 +252,5 @@
 #m-nav .research-index a {display:block; white-space:normal; line-height:1.4; padding:.65rem 0; color:#777}
 #m-nav .research-index a.active {color:var(--g); font-weight:700; text-decoration:none}
 :is(#mit-portfolio,#echo-detail) .other-work .block-video {margin:2rem 0 0}
+
+#mit-portfolio .block-list.text-para > li {font-size:inherit; line-height:inherit}

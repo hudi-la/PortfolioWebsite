@@ -282,7 +282,7 @@ function appendTextBlock(body, { title, paragraphs }) {
   for (const paragraph of paragraphs) {
     if (paragraph.items) {
       const list = document.createElement('ul')
-      list.className = 'block-list'
+      list.className = 'block-list text-para'
       for (const item of paragraph.items) {
         const li = document.createElement('li')
         li.textContent = item
@@ -480,7 +480,7 @@ function renderArchitecture(body) {
   const part = document.createElement('div')
   part.className = 'architecture'
   part.innerHTML = `
-    <link rel="stylesheet" href="/mit/architecture.css?v=reading-gap">
+    <link rel="stylesheet" href="/mit/architecture.css?v=research-type">
     <h2>Agent architecture.</h2>
     <p class="text-para">${copy.architecture}</p>
     <div class="agent-pair">
