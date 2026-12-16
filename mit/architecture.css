@@ -254,10 +254,10 @@
 :is(#mit-portfolio,#echo-detail) .other-work .block-video {margin:2rem 0 0}
 
 #mit-portfolio .research-hypotheses {
-  list-style:decimal outside;
-  padding-inline-start:1.25em;
+  list-style:circle outside;
+  padding-inline-start:clamp(2.15em, 4vw, 3.25em);
   margin-block:1.3em;
 }
 #mit-portfolio .research-hypotheses li {padding-inline-start:.55em}
-#mit-portfolio .research-hypotheses li::marker {color:#707070; font-weight:600}
+#mit-portfolio .research-hypotheses li::marker {color:#555}
 #mit-portfolio .research-hypotheses li + li {margin-top:.85em}
